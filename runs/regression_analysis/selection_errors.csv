@@ -1,0 +1,5 @@
+family,false_positive,false_negative,recovered_vs_proximity,lost_vs_proximity
+baseline,279,365,0,0
+title_only,281,341,70,42
+title_abstract,295,324,44,45
+inner_selected,294,326,69,27

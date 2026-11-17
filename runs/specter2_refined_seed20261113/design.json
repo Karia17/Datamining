@@ -1,0 +1,162 @@
+{
+  "experiment": "refined_recall_blend",
+  "grid": [
+    {
+      "kind": "recall_target_svr",
+      "C": 3.0,
+      "worthwhile_bonus": 0.0,
+      "target_index": 0,
+      "lexical_fraction": 0.25
+    },
+    {
+      "kind": "recall_target_svr",
+      "C": 3.0,
+      "worthwhile_bonus": 0.0,
+      "target_index": 0,
+      "lexical_fraction": 0.4
+    },
+    {
+      "kind": "recall_target_svr",
+      "C": 3.0,
+      "worthwhile_bonus": 0.0,
+      "target_index": 0,
+      "lexical_fraction": 0.55
+    },
+    {
+      "kind": "recall_target_svr",
+      "C": 3.0,
+      "worthwhile_bonus": 0.25,
+      "target_index": 1,
+      "lexical_fraction": 0.25
+    },
+    {
+      "kind": "recall_target_svr",
+      "C": 3.0,
+      "worthwhile_bonus": 0.25,
+      "target_index": 1,
+      "lexical_fraction": 0.4
+    },
+    {
+      "kind": "recall_target_svr",
+      "C": 3.0,
+      "worthwhile_bonus": 0.25,
+      "target_index": 1,
+      "lexical_fraction": 0.55
+    },
+    {
+      "kind": "recall_target_svr",
+      "C": 3.0,
+      "worthwhile_bonus": 0.5,
+      "target_index": 2,
+      "lexical_fraction": 0.25
+    },
+    {
+      "kind": "recall_target_svr",
+      "C": 3.0,
+      "worthwhile_bonus": 0.5,
+      "target_index": 2,
+      "lexical_fraction": 0.4
+    },
+    {
+      "kind": "recall_target_svr",
+      "C": 3.0,
+      "worthwhile_bonus": 0.5,
+      "target_index": 2,
+      "lexical_fraction": 0.55
+    },
+    {
+      "kind": "recall_target_svr",
+      "C": 10.0,
+      "worthwhile_bonus": 0.0,
+      "target_index": 3,
+      "lexical_fraction": 0.25
+    },
+    {
+      "kind": "recall_target_svr",
+      "C": 10.0,
+      "worthwhile_bonus": 0.0,
+      "target_index": 3,
+      "lexical_fraction": 0.4
+    },
+    {
+      "kind": "recall_target_svr",
+      "C": 10.0,
+      "worthwhile_bonus": 0.0,
+      "target_index": 3,
+      "lexical_fraction": 0.55
+    },
+    {
+      "kind": "recall_target_svr",
+      "C": 10.0,
+      "worthwhile_bonus": 0.25,
+      "target_index": 4,
+      "lexical_fraction": 0.25
+    },
+    {
+      "kind": "recall_target_svr",
+      "C": 10.0,
+      "worthwhile_bonus": 0.25,
+      "target_index": 4,
+      "lexical_fraction": 0.4
+    },
+    {
+      "kind": "recall_target_svr",
+      "C": 10.0,
+      "worthwhile_bonus": 0.25,
+      "target_index": 4,
+      "lexical_fraction": 0.55
+    },
+    {
+      "kind": "recall_target_svr",
+      "C": 10.0,
+      "worthwhile_bonus": 0.5,
+      "target_index": 5,
+      "lexical_fraction": 0.25
+    },
+    {
+      "kind": "recall_target_svr",
+      "C": 10.0,
+      "worthwhile_bonus": 0.5,
+      "target_index": 5,
+      "lexical_fraction": 0.4
+    },
+    {
+      "kind": "recall_target_svr",
+      "C": 10.0,
+      "worthwhile_bonus": 0.5,
+      "target_index": 5,
+      "lexical_fraction": 0.55
+    }
+  ],
+  "weights": [
+    0.1,
+    0.25,
+    0.375,
+    0.5,
+    1.0
+  ],
+  "thresholds": [
+    -0.6,
+    -0.5,
+    -0.4,
+    -0.35,
+    -0.3,
+    -0.25,
+    -0.2,
+    -0.1,
+    0.0
+  ],
+  "source_sha256": {
+    "C:\\Users\\khanh\\Documents\\Workspace\\Hcmut\\261\\Data_mining\\Datamining_codex\\evaluate_refined_blend.py": "fc3615f273cd48defa4b8802206ae40cde58c167182e43f5785a8e5d5aa55d44",
+    "evaluate_recall_target.py": "7d54e27e3667531ce30cc5dfed6f5fb9025e1c927a46d9e95c56badbed3718f4",
+    "evaluate_specter2.py": "1c2f3ce8ce0bb3ec76a3b438fffe1cb11757f04121b114d66484d98fd70e55d1",
+    "evaluate_dual_adapter.py": "8785c267ccd8b0d58f549b38f600fa255b08720b18df626346fea50664afaefa",
+    "optimize_ensemble.py": "3a7c50e7c15bc422254d9784b6b4167eab1ce9ebf267728fabfa961cdaead230"
+  },
+  "proximity_cache_sha256": "54c55002d7d01b4ae390c06ccfc6abdcfb54316268c7c017bdfa835450a40866",
+  "regression_cache_sha256": "218d2feccfac60353d7cae5582c58eec38238df9d64630f61328d7e9aecbea8c",
+  "rationale": "Round 12 improved Q but reduced R; test more precise cutoffs and lexical/dense mixing rather than keeping the original baseline mix fixed.",
+  "controlled": "Same data, frozen caches, target models, fixed outer folds, train-only z normalization.",
+  "blend": "w*SPECTER2 + (1-w)*(f*TFIDF_Ridge + (0.9-f)*MiniLM_SVR + 0.1*MPNet_SVR)",
+  "development_caveat": "Adaptive development CV. All per-fold and final choices use inner CV."
+}

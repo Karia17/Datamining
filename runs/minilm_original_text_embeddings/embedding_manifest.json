@@ -1,0 +1,24 @@
+{
+  "complete": true,
+  "rows": 3090,
+  "dimensions": 384,
+  "papers_path": "runs/specter2_preparation/papers.csv",
+  "papers_sha256": "fe600ce0030745ac5eeea72a5c7f974920a9409b8a7eb3a7ea875a13901db4ba",
+  "input_sha256": {
+    "train.csv": "d591c126e1a7554895a72749f04ea95be199526d1b05ebe42803783d8be4822a",
+    "test_clean.csv": "9694388afface36cdb178991c7b89c6a1e236108a620ebf1d35be50113cb75d5"
+  },
+  "embedding_sha256": "131e5ec90dffb243616ff95d7f29fe3904b4fb75554be24d116e948461f2ba3d",
+  "title_cache_sha256": "90c8401cef9f1624d4e719088e2eaa165526272a141b1ee5a66f5db1fe4b7611",
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "model_sha256": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21",
+  "tokenizer_sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+  "encoder_source_sha256": "3a7c50e7c15bc422254d9784b6b4167eab1ce9ebf267728fabfa961cdaead230",
+  "source_sha256": "fd16aa25dfe3d2e92ec9808fa4d15bb9e41e70f4ad39e3846439662d53f42d3a",
+  "pooling": "attention-masked mean and row L2 normalization",
+  "max_length": 256,
+  "text_format": "baseline-cleaned title + two newlines + verified abstract",
+  "abstracts": 1604,
+  "missing_policy": "Reuse exact baseline title embedding",
+  "test_metadata_use": "Frozen per-record encoding of public text only; no fitting on test."
+}

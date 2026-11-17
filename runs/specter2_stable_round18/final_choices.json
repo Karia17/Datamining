@@ -1,0 +1,26 @@
+{
+  "baseline": {
+    "model": "baseline",
+    "weight": 0.0,
+    "threshold": -0.3,
+    "inner_S": 0.6450274047916527
+  },
+  "title_only": {
+    "model": "title_only:1",
+    "weight": 0.5,
+    "threshold": -0.3,
+    "inner_S": 0.6507220430508738,
+    "robust_inner_score": 0.004422848207260036,
+    "inner_delta_sd": 0.002543580103922056,
+    "selection_penalty": 0.5
+  },
+  "title_abstract": {
+    "model": "title_abstract:0",
+    "weight": 0.1,
+    "threshold": -0.3,
+    "inner_S": 0.6475015075075861,
+    "robust_inner_score": 0.0009661458288985254,
+    "inner_delta_sd": 0.0030159137740697526,
+    "selection_penalty": 0.5
+  }
+}

@@ -1,0 +1,14 @@
+.venv/
+.venv_specter/
+__pycache__/
+cache/
+*.pyc
+runs/colab_setup_check/env/
+runs/colab_setup_check/app-data/
+.secrets/
+.env
+tmp/
+*.log
+specter2_cache.zip
+specter2_regression_cache.zip
+colab_inputs/*.zip

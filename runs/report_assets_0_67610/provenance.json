@@ -1,0 +1,30 @@
+{
+  "source_runs": [
+    "runs/specter2_title_focus_round19",
+    "runs/specter2_title_focus_seed20261113"
+  ],
+  "source_sha256": {
+    "runs\\specter2_title_focus_round19\\oof.csv": "eb62609a0bbc10a2e7870e048c526915db4221c19afd73da6be2038383f7df64",
+    "runs\\specter2_title_focus_round19\\fold_scores.csv": "b2759b767e02bb5347de57fa34da7db69be491eed76a7037419374d3ddbc26f7",
+    "runs\\specter2_title_focus_seed20261113\\oof.csv": "2a93a354309e6e39c74bd96211ceb4367c0069902ec1c7958b80aa72389b19b7",
+    "runs\\specter2_title_focus_seed20261113\\fold_scores.csv": "5d55e3e8282b17866dc8a9e50fca312b255d8600184b46388017629480bef834"
+  },
+  "script_sha256": "9a4084e438d3ed147d029a2a6659a3fb460eeb490ed3396afbec37fdbd27c715",
+  "output_sha256": {
+    "data_audit.csv": "df5fb417e99f48522b077dd8ebe76646adf7c172eb4541e53b6546007cf06828",
+    "fold_scores.csv": "a1a23e682998ebefa50d728f1ecf0afc82724c016e2b077cb4ebd0895b369d02",
+    "label_distribution.csv": "5c770c9f8211a586b29012d4d066daffeebb29e5343dd27e4de552897fb619c8",
+    "local_comparison.csv": "acf3b1afd9fa44e710642cfe9e51dead10d65ca2dd405b343d843668c3e57619",
+    "oof_error_examples.csv": "88e5c4f85edb2a69f28b5627c205a69b521b38dfa326232a278f68122fb38a72",
+    "oof_venue_metrics.csv": "0b09c81fe01d440c1ba46c26805f42f66a0f99a7eb37ab3e8ac6852a0d02a8f0",
+    "selection_by_label.csv": "ebd016e5b23c0c02b22b1a6cbc5e3f263315d07757ac16ab34c703626841595f",
+    "venue_distribution.csv": "cedae70a08e52795a08b5523521fbcbcf415b86404de6a561c7a2560cf1bf104"
+  },
+  "notes": [
+    "No training or parameter selection.",
+    "Mean of per-fold metrics; not metric on pooled cross-fold rankings.",
+    "Representative cases: top two selected Label-1 and highest-label excluded papers per primary fold.",
+    "Venue scores rerank within each fold/venue; they are diagnostics, not additive score components.",
+    "Both seeds are development CV; public feedback is not an independent generalization test."
+  ]
+}

@@ -1,0 +1,177 @@
+[
+  {
+    "fold": 0,
+    "rules": {
+      "baseline": {
+        "model": "baseline",
+        "weight": 0.0,
+        "threshold": -0.3,
+        "inner_S": 0.6351049119078556
+      },
+      "title_only": {
+        "model": "title_only:0",
+        "weight": 0.25,
+        "threshold": -0.3,
+        "inner_S": 0.6415577057622853
+      },
+      "title_abstract": {
+        "model": "title_abstract:6",
+        "weight": 0.1,
+        "threshold": -0.3,
+        "inner_S": 0.6376851688672509
+      },
+      "inner_selected": {
+        "model": "title_only:0",
+        "weight": 0.25,
+        "threshold": -0.3,
+        "inner_S": 0.6415577057622853,
+        "selected_family": "title_only"
+      },
+      "abstract_same_title_rule": {
+        "model": "title_abstract:0",
+        "weight": 0.25,
+        "threshold": -0.3
+      }
+    }
+  },
+  {
+    "fold": 1,
+    "rules": {
+      "baseline": {
+        "model": "baseline",
+        "weight": 0.0,
+        "threshold": -0.3,
+        "inner_S": 0.6437695844340029
+      },
+      "title_only": {
+        "model": "title_only:4",
+        "weight": 0.25,
+        "threshold": -0.3,
+        "inner_S": 0.649678110821092
+      },
+      "title_abstract": {
+        "model": "title_abstract:3",
+        "weight": 0.1,
+        "threshold": -0.3,
+        "inner_S": 0.6494673732968356
+      },
+      "inner_selected": {
+        "model": "title_only:4",
+        "weight": 0.25,
+        "threshold": -0.3,
+        "inner_S": 0.649678110821092,
+        "selected_family": "title_only"
+      },
+      "abstract_same_title_rule": {
+        "model": "title_abstract:4",
+        "weight": 0.25,
+        "threshold": -0.3
+      }
+    }
+  },
+  {
+    "fold": 2,
+    "rules": {
+      "baseline": {
+        "model": "baseline",
+        "weight": 0.0,
+        "threshold": -0.3,
+        "inner_S": 0.6354645215816973
+      },
+      "title_only": {
+        "model": "title_only:2",
+        "weight": 0.25,
+        "threshold": -0.2,
+        "inner_S": 0.645695052765396
+      },
+      "title_abstract": {
+        "model": "title_abstract:0",
+        "weight": 0.25,
+        "threshold": -0.3,
+        "inner_S": 0.6417055559874819
+      },
+      "inner_selected": {
+        "model": "title_only:2",
+        "weight": 0.25,
+        "threshold": -0.2,
+        "inner_S": 0.645695052765396,
+        "selected_family": "title_only"
+      },
+      "abstract_same_title_rule": {
+        "model": "title_abstract:2",
+        "weight": 0.25,
+        "threshold": -0.2
+      }
+    }
+  },
+  {
+    "fold": 3,
+    "rules": {
+      "baseline": {
+        "model": "baseline",
+        "weight": 0.0,
+        "threshold": -0.3,
+        "inner_S": 0.63702433758794
+      },
+      "title_only": {
+        "model": "title_only:2",
+        "weight": 0.25,
+        "threshold": -0.4,
+        "inner_S": 0.6467486498100387
+      },
+      "title_abstract": {
+        "model": "title_abstract:0",
+        "weight": 0.25,
+        "threshold": -0.4,
+        "inner_S": 0.6427268527582877
+      },
+      "inner_selected": {
+        "model": "title_only:2",
+        "weight": 0.25,
+        "threshold": -0.4,
+        "inner_S": 0.6467486498100387,
+        "selected_family": "title_only"
+      },
+      "abstract_same_title_rule": {
+        "model": "title_abstract:2",
+        "weight": 0.25,
+        "threshold": -0.4
+      }
+    }
+  },
+  {
+    "fold": 4,
+    "rules": {
+      "baseline": {
+        "model": "baseline",
+        "weight": 0.0,
+        "threshold": -0.3,
+        "inner_S": 0.6434733928878557
+      },
+      "title_only": {
+        "model": "title_only:4",
+        "weight": 0.1,
+        "threshold": -0.3,
+        "inner_S": 0.6487107831734943
+      },
+      "title_abstract": {
+        "model": "title_abstract:3",
+        "weight": 0.25,
+        "threshold": -0.3,
+        "inner_S": 0.64732510095497
+      },
+      "inner_selected": {
+        "model": "title_only:4",
+        "weight": 0.1,
+        "threshold": -0.3,
+        "inner_S": 0.6487107831734943,
+        "selected_family": "title_only"
+      },
+      "abstract_same_title_rule": {
+        "model": "title_abstract:4",
+        "weight": 0.1,
+        "threshold": -0.3
+      }
+    }
+  }
+]

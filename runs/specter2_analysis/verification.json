@@ -1,0 +1,29 @@
+{
+  "audits": {
+    "specter2_round1": {
+      "oof_metric_max_difference": 0.0,
+      "submissions_valid": true
+    },
+    "specter2_seed20261113": {
+      "oof_metric_max_difference": 0.0,
+      "submissions_valid": true
+    },
+    "specter2_joint_round2": {
+      "oof_metric_max_difference": 0.0,
+      "submissions_valid": true
+    },
+    "specter2_author_round3": {
+      "oof_metric_max_difference": 0.0,
+      "submissions_valid": true
+    },
+    "specter2_round1_replay": {
+      "oof_metric_max_difference": 0.0,
+      "submissions_valid": true
+    }
+  },
+  "replay_byte_equal": {
+    "fold_scores.csv": true,
+    "oof.csv": true,
+    "submission_candidate.csv": true
+  }
+}

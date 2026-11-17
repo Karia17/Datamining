@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "sha256": {
+    "papers.csv": "fe600ce0030745ac5eeea72a5c7f974920a9409b8a7eb3a7ea875a13901db4ba",
+    "abstract_manifest.json": "2fda1ad570e8c8705d54ce25241e879ad8b940a5b2bbb2dc37e4bc58629a12a8",
+    "model_lock.json": "65f0990785409a669eb5b8a8ae04bb9045dc9a0b6d3764b7cd5e3c649b51252b"
+  }
+}

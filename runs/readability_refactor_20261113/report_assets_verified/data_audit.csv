@@ -1,0 +1,3 @@
+split,rows,missing_authors,missing_titles,duplicate_normalized_title_rows,year_min,year_max
+train,2494,192,0,16,2016,2026
+test,596,41,0,0,2016,2025

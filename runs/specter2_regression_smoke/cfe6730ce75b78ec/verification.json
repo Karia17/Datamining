@@ -1,0 +1,13 @@
+{
+  "shape": [
+    3,
+    768
+  ],
+  "finite": true,
+  "missing_abstract_matches": true,
+  "max_diff_by_record": [
+    0.0,
+    1.0219995975494385,
+    0.3485255837440491
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "input_sha256": {
+    "train.csv": "d591c126e1a7554895a72749f04ea95be199526d1b05ebe42803783d8be4822a",
+    "test_clean.csv": "9694388afface36cdb178991c7b89c6a1e236108a620ebf1d35be50113cb75d5"
+  },
+  "papers_sha256": "4967e6253e951a5cd3e60e4f2e57cec7ce98ef01ca582354d0c57dcf21364ebf",
+  "total": 3090,
+  "abstract_count": 1784,
+  "coverage": {
+    "train": {
+      "total": 2494,
+      "with_abstract": 1457
+    },
+    "test": {
+      "total": 596,
+      "with_abstract": 327
+    }
+  },
+  "title_searches": 1506,
+  "deferred_title_queries": 991,
+  "max_new_searches": 150,
+  "request_interval": 3.2,
+  "workers": 1,
+  "failures": [
+    {
+      "phase": "title_prefetch",
+      "url": "https://api.openalex.org/works?search=ASP-Based+Large+Neighborhood+Prioritized+Search+for+Course+Timetabling.&per_page=5",
+      "error": "HTTP 504; Retry-After=None; {\"error\":\"Gateway timeout\",\"message\":\"Your query took longer than 9 seconds and was stopped before completing. This usually means a very broad search (e.g. many OR/AND/NOT terms). Please narrow the query and try again. You were not charged for this request.\",\"reason\":\"query_timeout\",\"timeout_seconds\":9}"
+    },
+    {
+      "phase": "title_prefetch",
+      "url": "https://api.openalex.org/works?search=Proofgold%3A+Blockchain+for+Formal+Methods.&per_page=5",
+      "error": "HTTP 504; Retry-After=None; {\"error\":\"Gateway timeout\",\"message\":\"Your query took longer than 9 seconds and was stopped before completing. This usually means a very broad search (e.g. many OR/AND/NOT terms). Please narrow the query and try again. You were not charged for this request.\",\"reason\":\"query_timeout\",\"timeout_seconds\":9}"
+    },
+    {
+      "phase": "title_prefetch",
+      "url": "https://api.openalex.org/works?search=Reachability+Analysis+for+AWS-Based+Networks.&per_page=5",
+      "error": "HTTP 504; Retry-After=None; {\"error\":\"Gateway timeout\",\"message\":\"Your query took longer than 9 seconds and was stopped before completing. This usually means a very broad search (e.g. many OR/AND/NOT terms). Please narrow the query and try again. You were not charged for this request.\",\"reason\":\"query_timeout\",\"timeout_seconds\":9}"
+    },
+    {
+      "phase": "title",
+      "split": "test",
+      "id": "1296",
+      "error": "Lookup failed during prefetch; retained title-only fallback."
+    },
+    {
+      "phase": "title",
+      "split": "test",
+      "id": "1698",
+      "error": "Lookup failed during prefetch; retained title-only fallback."
+    },
+    {
+      "phase": "title",
+      "split": "test",
+      "id": "1964",
+      "error": "Lookup failed during prefetch; retained title-only fallback."
+    }
+  ],
+  "source": "https://api.openalex.org",
+  "authenticated": true,
+  "matching": "Exact normalized title and year difference <= 1; DOI checked when supplied. Ambiguous title hits rejected.",
+  "test_metadata_use": "Public title/DOI/year used only to resolve bibliographic text; frozen encoder per record. No test labels or membership.",
+  "missing_policy": "Use title alone; never generate abstracts.",
+  "retrieved_utc": "2026-11-13T07:12:11.057105+00:00"
+}

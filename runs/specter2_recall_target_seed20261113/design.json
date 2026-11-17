@@ -1,0 +1,47 @@
+{
+  "experiment": "recall_adjusted_training_target",
+  "grid": [
+    {
+      "kind": "recall_target_svr",
+      "C": 3.0,
+      "worthwhile_bonus": 0.0
+    },
+    {
+      "kind": "recall_target_svr",
+      "C": 3.0,
+      "worthwhile_bonus": 0.25
+    },
+    {
+      "kind": "recall_target_svr",
+      "C": 3.0,
+      "worthwhile_bonus": 0.5
+    },
+    {
+      "kind": "recall_target_svr",
+      "C": 10.0,
+      "worthwhile_bonus": 0.0
+    },
+    {
+      "kind": "recall_target_svr",
+      "C": 10.0,
+      "worthwhile_bonus": 0.25
+    },
+    {
+      "kind": "recall_target_svr",
+      "C": 10.0,
+      "worthwhile_bonus": 0.5
+    }
+  ],
+  "source_sha256": {
+    "C:\\Users\\khanh\\Documents\\Workspace\\Hcmut\\261\\Data_mining\\Datamining_codex\\evaluate_recall_target.py": "7d54e27e3667531ce30cc5dfed6f5fb9025e1c927a46d9e95c56badbed3718f4",
+    "evaluate_specter2.py": "1c2f3ce8ce0bb3ec76a3b438fffe1cb11757f04121b114d66484d98fd70e55d1",
+    "evaluate_dual_adapter.py": "8785c267ccd8b0d58f549b38f600fa255b08720b18df626346fea50664afaefa",
+    "optimize_ensemble.py": "3a7c50e7c15bc422254d9784b6b4167eab1ce9ebf267728fabfa961cdaead230"
+  },
+  "proximity_cache_sha256": "54c55002d7d01b4ae390c06ccfc6abdcfb54316268c7c017bdfa835450a40866",
+  "regression_cache_sha256": "218d2feccfac60353d7cae5582c58eec38238df9d64630f61328d7e9aecbea8c",
+  "kernel": "Equal proximity/regression mixture, gamma factor 1",
+  "target": "(gain + bonus * (gain > 0)) / (1 + bonus)",
+  "rationale": "Round-6 OOF misses 200/514 label-2 papers but only 4/272 label-5. Test a smooth shared recall/gain target, with bonus=0 control.",
+  "development_caveat": "Adaptive development CV; target bonus and all choices selected in inner folds, never outer labels."
+}

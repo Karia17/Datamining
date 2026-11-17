@@ -1,0 +1,54 @@
+{
+  "experiment": "joint_lexical_semantic_kernel",
+  "kernel_weights": {
+    "tfidf": 0.4,
+    "minilm": 0.3,
+    "specter2": 0.3
+  },
+  "gamma_factor": 2,
+  "grid": [
+    {
+      "kind": "joint_svr",
+      "C": 0.3,
+      "recall_weight": 0.0
+    },
+    {
+      "kind": "joint_svr",
+      "C": 0.3,
+      "recall_weight": 0.25
+    },
+    {
+      "kind": "joint_svr",
+      "C": 1.0,
+      "recall_weight": 0.0
+    },
+    {
+      "kind": "joint_svr",
+      "C": 1.0,
+      "recall_weight": 0.25
+    },
+    {
+      "kind": "joint_svr",
+      "C": 3.0,
+      "recall_weight": 0.0
+    },
+    {
+      "kind": "joint_svr",
+      "C": 3.0,
+      "recall_weight": 0.25
+    },
+    {
+      "kind": "joint_ridge",
+      "alpha": 0.1,
+      "recall_weight": 0.0
+    },
+    {
+      "kind": "joint_ridge",
+      "alpha": 1.0,
+      "recall_weight": 0.0
+    }
+  ],
+  "source_sha256": "9d9f0c26007aeccdd478a56555f8c27240c1a9f699524c57a6d72b9e56f876d4",
+  "rationale": "Joint fitting and optional worthwhile target to address OOF false negatives; all tuning in inner CV.",
+  "development_caveat": "Adaptive experiment after inspecting round1 OOF; not an independent test."
+}

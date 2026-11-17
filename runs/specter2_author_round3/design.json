@@ -1,0 +1,58 @@
+{
+  "experiment": "joint_author_content_kernel",
+  "grid": [
+    {
+      "kind": "author_joint_svr",
+      "C": 0.3,
+      "author_weight": 0.0
+    },
+    {
+      "kind": "author_joint_svr",
+      "C": 0.3,
+      "author_weight": 0.1
+    },
+    {
+      "kind": "author_joint_svr",
+      "C": 0.3,
+      "author_weight": 0.25
+    },
+    {
+      "kind": "author_joint_svr",
+      "C": 1.0,
+      "author_weight": 0.0
+    },
+    {
+      "kind": "author_joint_svr",
+      "C": 1.0,
+      "author_weight": 0.1
+    },
+    {
+      "kind": "author_joint_svr",
+      "C": 1.0,
+      "author_weight": 0.25
+    },
+    {
+      "kind": "author_joint_svr",
+      "C": 3.0,
+      "author_weight": 0.0
+    },
+    {
+      "kind": "author_joint_svr",
+      "C": 3.0,
+      "author_weight": 0.1
+    },
+    {
+      "kind": "author_joint_svr",
+      "C": 3.0,
+      "author_weight": 0.25
+    }
+  ],
+  "source_sha256": "56246bdd08d38721729876190fe069d94aede5f4462f24fa9a396e73f313a4b3",
+  "content_weights": {
+    "tfidf": 0.4,
+    "minilm": 0.3,
+    "specter2": 0.3
+  },
+  "rationale": "Test whether author identity complements text for personal reading preference; zero author weight is a control.",
+  "development_caveat": "Adaptive development CV; report both seeds before promoting."
+}

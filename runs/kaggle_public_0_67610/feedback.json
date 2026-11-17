@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-13",
+  "public_score": 0.6761,
+  "previous_public_score": 0.66969,
+  "historical_public_score": 0.65785,
+  "improvement_previous": 0.00641,
+  "improvement_historical": 0.01825,
+  "target": 0.67,
+  "public_target_achieved": true,
+  "kaggle_filename": "submission(8).csv",
+  "local_file": "submission_next_067_20261113.csv",
+  "sha256": "80ad8ac82e59291762793ec4c9fba771ea4272a0237c4b83b8cf65496867f63d",
+  "source_run": "runs/specter2_title_focus_round19",
+  "primary_local_S": 0.6537722484225925,
+  "secondary_local_S": 0.6522262989375351,
+  "local_target": 0.666,
+  "local_target_achieved": false,
+  "evidence": "User-provided Kaggle Submissions screenshot",
+  "association": "User reports the latest exported candidate; remote bytes not independently available.",
+  "submitted_by": "user",
+  "used_for_training_or_label_inference": false,
+  "snapshot_hashes": {
+    "design.json": "25870c71092c0e4e447793fb5925353ad6de418d720630f49714ec9a5db9e8b9",
+    "final_choices.json": "0a8c89c1d1ebe13b0da407b2b5d4f2bcb44768484ec0a5f15903f116bf4e4f88",
+    "choices.json": "8fc62b352c6655c3808d966a115a65432e08445b82336415cafc77f230d4a771",
+    "run_manifest.json": "bfe8bad5e9f84dbbea1a8923a8e51f8da6dbd5cbe72fd9db6a7b63d6c84619cc",
+    "fold_scores.csv": "b2759b767e02bb5347de57fa34da7db69be491eed76a7037419374d3ddbc26f7"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "passed": 16,
+  "commands": [
+    "python -m unittest test_metadata_credentials test_specter_pipeline test_minilm_abstracts -v (15 tests before adding recall-target check)",
+    "python -m unittest test_specter_pipeline.CacheTests.test_recall_target_validation_labels_do_not_change_predictions -v (1 test)"
+  ]
+}

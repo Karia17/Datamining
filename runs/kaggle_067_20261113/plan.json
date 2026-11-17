@@ -1,0 +1,53 @@
+{
+  "reference_main": "runs/specter2_recall_target_round12",
+  "reference_secondary": "runs/specter2_recall_target_seed20261113",
+  "reported_public_score": 0.66969,
+  "public_target": 0.67,
+  "experiments": [
+    {
+      "main": "runs/specter2_aligned_round14",
+      "secondary": "runs/specter2_aligned_seed20261113",
+      "script": "evaluate_aligned_target.py"
+    },
+    {
+      "main": "runs/specter2_average_round15",
+      "secondary": "runs/specter2_average_seed20261113",
+      "script": "evaluate_target_average.py"
+    },
+    {
+      "main": "runs/specter2_epsilon_round16",
+      "secondary": "runs/specter2_epsilon_seed20261113",
+      "script": "evaluate_kernel_loss.py",
+      "args": [
+        "--loss",
+        "svr"
+      ]
+    },
+    {
+      "main": "runs/specter2_kernelridge_round17",
+      "secondary": "runs/specter2_kernelridge_seed20261113",
+      "script": "evaluate_kernel_loss.py",
+      "args": [
+        "--loss",
+        "ridge"
+      ]
+    },
+    {
+      "main": "runs/specter2_stable_round18",
+      "secondary": "runs/specter2_stable_seed20261113",
+      "script": "evaluate_stable_selection.py",
+      "rationale": "Inner selection sensitivity seen in previous folds; fixed penalty 0.5 on SD of paired inner-fold gain over baseline."
+    },
+    {
+      "main": "runs/specter2_title_focus_round19",
+      "secondary": "runs/specter2_title_focus_seed20261113",
+      "script": "evaluate_title_focus.py",
+      "rationale": "Explicit title-only procedure: no outer maximum substituted for inner_selected; title-only restriction development-selected from prior OOF evidence."
+    }
+  ],
+  "promotion": "Evaluate secondary seed if main improves. Only promote procedures improving inner_selected S over reference on both seeds. If more than one qualifies, maximize two-seed mean S. Full-train choices use inner CV, primary seed. Replay promoted procedure.",
+  "feedback_use": "Record the user's aggregate score only. Do not infer hidden labels, Public/Private membership, or per-record contributions.",
+  "automatic_kaggle_submission": false,
+  "local_target_unchanged": 0.666,
+  "extension_rationale": "Round14 and round15 primary S below reference; next test error tolerance and loss on the existing dual kernel."
+}

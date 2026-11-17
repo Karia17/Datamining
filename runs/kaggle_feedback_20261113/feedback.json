@@ -1,0 +1,12 @@
+{
+  "public_score": 0.66969,
+  "previous_public_score": 0.65785,
+  "kaggle_filename": "submission(7).csv",
+  "local_file": "submission_best_20261113.csv",
+  "sha256": "ac403f88e3746b66f9aff02d26687320f01228eb57e1093e1b71a658b89eaab9",
+  "association": "User reports this is the file exported in the preceding turn; remote bytes not independently available.",
+  "evidence": "User screenshot of Kaggle Submissions",
+  "date": "2026-11-13",
+  "used_for_training_or_label_inference": false,
+  "submitted_by": "user"
+}

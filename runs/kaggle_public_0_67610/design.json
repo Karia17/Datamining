@@ -1,0 +1,125 @@
+{
+  "experiment": "title_only_epsilon",
+  "grid": [
+    {
+      "kind": "svr_epsilon",
+      "C": 3.0,
+      "worthwhile_bonus": 0.0,
+      "epsilon": 0.01
+    },
+    {
+      "kind": "svr_epsilon",
+      "C": 3.0,
+      "worthwhile_bonus": 0.0,
+      "epsilon": 0.05
+    },
+    {
+      "kind": "svr_epsilon",
+      "C": 3.0,
+      "worthwhile_bonus": 0.0,
+      "epsilon": 0.1
+    },
+    {
+      "kind": "svr_epsilon",
+      "C": 3.0,
+      "worthwhile_bonus": 0.25,
+      "epsilon": 0.01
+    },
+    {
+      "kind": "svr_epsilon",
+      "C": 3.0,
+      "worthwhile_bonus": 0.25,
+      "epsilon": 0.05
+    },
+    {
+      "kind": "svr_epsilon",
+      "C": 3.0,
+      "worthwhile_bonus": 0.25,
+      "epsilon": 0.1
+    },
+    {
+      "kind": "svr_epsilon",
+      "C": 3.0,
+      "worthwhile_bonus": 0.5,
+      "epsilon": 0.01
+    },
+    {
+      "kind": "svr_epsilon",
+      "C": 3.0,
+      "worthwhile_bonus": 0.5,
+      "epsilon": 0.05
+    },
+    {
+      "kind": "svr_epsilon",
+      "C": 3.0,
+      "worthwhile_bonus": 0.5,
+      "epsilon": 0.1
+    },
+    {
+      "kind": "svr_epsilon",
+      "C": 10.0,
+      "worthwhile_bonus": 0.0,
+      "epsilon": 0.01
+    },
+    {
+      "kind": "svr_epsilon",
+      "C": 10.0,
+      "worthwhile_bonus": 0.0,
+      "epsilon": 0.05
+    },
+    {
+      "kind": "svr_epsilon",
+      "C": 10.0,
+      "worthwhile_bonus": 0.0,
+      "epsilon": 0.1
+    },
+    {
+      "kind": "svr_epsilon",
+      "C": 10.0,
+      "worthwhile_bonus": 0.25,
+      "epsilon": 0.01
+    },
+    {
+      "kind": "svr_epsilon",
+      "C": 10.0,
+      "worthwhile_bonus": 0.25,
+      "epsilon": 0.05
+    },
+    {
+      "kind": "svr_epsilon",
+      "C": 10.0,
+      "worthwhile_bonus": 0.25,
+      "epsilon": 0.1
+    },
+    {
+      "kind": "svr_epsilon",
+      "C": 10.0,
+      "worthwhile_bonus": 0.5,
+      "epsilon": 0.01
+    },
+    {
+      "kind": "svr_epsilon",
+      "C": 10.0,
+      "worthwhile_bonus": 0.5,
+      "epsilon": 0.05
+    },
+    {
+      "kind": "svr_epsilon",
+      "C": 10.0,
+      "worthwhile_bonus": 0.5,
+      "epsilon": 0.1
+    }
+  ],
+  "source_sha256": {
+    "C:\\Users\\khanh\\Documents\\Workspace\\Hcmut\\261\\Data_mining\\Datamining_codex\\evaluate_title_focus.py": "d71463ac92d254660036db5b19137034099955c764c4e0947c0820b02e2bcdbe",
+    "evaluate_kernel_loss.py": "17169938b736280178262db0717cbb99230c3b012e54d83b1f5048e3795cf19b",
+    "evaluate_specter2.py": "1c2f3ce8ce0bb3ec76a3b438fffe1cb11757f04121b114d66484d98fd70e55d1",
+    "evaluate_dual_adapter.py": "8785c267ccd8b0d58f549b38f600fa255b08720b18df626346fea50664afaefa",
+    "optimize_ensemble.py": "3a7c50e7c15bc422254d9784b6b4167eab1ce9ebf267728fabfa961cdaead230"
+  },
+  "proximity_cache_sha256": "54c55002d7d01b4ae390c06ccfc6abdcfb54316268c7c017bdfa835450a40866",
+  "regression_cache_sha256": "218d2feccfac60353d7cae5582c58eec38238df9d64630f61328d7e9aecbea8c",
+  "rationale": "Abstract selection repeatedly hurts development folds. Commit to title-only and evaluate the entire restricted pipeline against baseline; tune C/bonus/epsilon/weight/cutoff only in inner CV.",
+  "development_caveat": "Title-only restriction chosen after observing OOF. Both seeds are development comparisons, not independent holdout confirmation.",
+  "family_policy": "Baseline control or title-only, chosen by inner CV. No abstract-family selection or ablation."
+}

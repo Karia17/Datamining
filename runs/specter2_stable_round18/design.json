@@ -1,0 +1,49 @@
+{
+  "experiment": "stable_inner_improvement_selection",
+  "grid": [
+    {
+      "kind": "recall_target_svr",
+      "C": 3.0,
+      "worthwhile_bonus": 0.0
+    },
+    {
+      "kind": "recall_target_svr",
+      "C": 3.0,
+      "worthwhile_bonus": 0.25
+    },
+    {
+      "kind": "recall_target_svr",
+      "C": 3.0,
+      "worthwhile_bonus": 0.5
+    },
+    {
+      "kind": "recall_target_svr",
+      "C": 10.0,
+      "worthwhile_bonus": 0.0
+    },
+    {
+      "kind": "recall_target_svr",
+      "C": 10.0,
+      "worthwhile_bonus": 0.25
+    },
+    {
+      "kind": "recall_target_svr",
+      "C": 10.0,
+      "worthwhile_bonus": 0.5
+    }
+  ],
+  "penalty": 0.5,
+  "source_sha256": {
+    "C:\\Users\\khanh\\Documents\\Workspace\\Hcmut\\261\\Data_mining\\Datamining_codex\\evaluate_stable_selection.py": "5e08f4e0aa5b2b18d11c084811697940d166730b9a51a4cf1a642aee8a1d9604",
+    "evaluate_recall_target.py": "7d54e27e3667531ce30cc5dfed6f5fb9025e1c927a46d9e95c56badbed3718f4",
+    "evaluate_specter2.py": "1c2f3ce8ce0bb3ec76a3b438fffe1cb11757f04121b114d66484d98fd70e55d1",
+    "evaluate_dual_adapter.py": "8785c267ccd8b0d58f549b38f600fa255b08720b18df626346fea50664afaefa",
+    "optimize_ensemble.py": "3a7c50e7c15bc422254d9784b6b4167eab1ce9ebf267728fabfa961cdaead230"
+  },
+  "proximity_cache_sha256": "54c55002d7d01b4ae390c06ccfc6abdcfb54316268c7c017bdfa835450a40866",
+  "regression_cache_sha256": "218d2feccfac60353d7cae5582c58eec38238df9d64630f61328d7e9aecbea8c",
+  "rationale": "Averaging and broader blend searches improve some outer folds but lose others. Prefer configurations with consistent improvement over baseline within the existing inner folds.",
+  "rule": "Within each family, maximize mean(inner S minus baseline S) - 0.5 * sample SD of paired differences.",
+  "family_choice": "Preserve mean actual inner S for selecting family. Report inner_S as the actual mean, not the penalized criterion.",
+  "development_caveat": "Adaptive local CV; penalty fixed before this run; no outer/test label use in selection."
+}

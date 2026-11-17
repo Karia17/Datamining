@@ -1,0 +1,72 @@
+{
+  "specter2_regression_round4": {
+    "metrics_recomputed": true,
+    "max_metric_difference": 0.0,
+    "submissions_valid": true
+  },
+  "specter2_regression_seed20261113": {
+    "metrics_recomputed": true,
+    "max_metric_difference": 0.0,
+    "submissions_valid": true
+  },
+  "specter2_whitened_round5": {
+    "metrics_recomputed": true,
+    "max_metric_difference": 0.0,
+    "submissions_valid": true
+  },
+  "specter2_dual_round6": {
+    "metrics_recomputed": true,
+    "max_metric_difference": 0.0,
+    "submissions_valid": true
+  },
+  "specter2_dual_seed20261113": {
+    "metrics_recomputed": true,
+    "max_metric_difference": 0.0,
+    "submissions_valid": true
+  },
+  "specter2_dual_round6_replay": {
+    "metrics_recomputed": true,
+    "max_metric_difference": 0.0,
+    "submissions_valid": true
+  },
+  "abstract_tfidf_round7": {
+    "metrics_recomputed": true,
+    "max_metric_difference": 0.0,
+    "submissions_valid": true
+  },
+  "specter2_twohead_round8": {
+    "metrics_recomputed": true,
+    "max_metric_difference": 0.0,
+    "submissions_valid": true
+  },
+  "expanded_abstract_tfidf_round9": {
+    "metrics_recomputed": true,
+    "max_metric_difference": 0.0,
+    "submissions_valid": true
+  },
+  "specter2_capacity_round10": {
+    "metrics_recomputed": true,
+    "max_metric_difference": 0.0,
+    "submissions_valid": true
+  },
+  "minilm_abstract_round11": {
+    "metrics_recomputed": true,
+    "max_metric_difference": 0.0,
+    "submissions_valid": true
+  },
+  "specter2_recall_target_round12": {
+    "metrics_recomputed": true,
+    "max_metric_difference": 0.0,
+    "submissions_valid": true
+  },
+  "specter2_recall_target_seed20261113": {
+    "metrics_recomputed": true,
+    "max_metric_difference": 0.0,
+    "submissions_valid": true
+  },
+  "specter2_recall_target_round12_replay": {
+    "metrics_recomputed": true,
+    "max_metric_difference": 0.0,
+    "submissions_valid": true
+  }
+}

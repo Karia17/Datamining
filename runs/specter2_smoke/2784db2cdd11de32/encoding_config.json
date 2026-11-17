@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "papers_sha256": "fcb8ef5e5e69bd4bed7a68758031984a5e34d12eb3c5ab327fd8cc1bbc114c27",
+  "lock": {
+    "base": {
+      "repo": "allenai/specter2_base",
+      "revision": "3447645e1def9117997203454fa4495937bfbd83"
+    },
+    "adapter": {
+      "repo": "allenai/specter2",
+      "revision": "2081559630a80fc5851d8f798a05ba81e9468089"
+    }
+  },
+  "rows": 3,
+  "pooling": "CLS",
+  "max_length": 512,
+  "dtype": "float32",
+  "normalization": "none",
+  "batch_size": 8,
+  "chunk_size": 128,
+  "device": "cpu",
+  "hardware": "CPU",
+  "packages": {
+    "torch": "2.8.0",
+    "adapters": "1.2.0",
+    "transformers": "4.51.3",
+    "numpy": "2.3.5",
+    "huggingface-hub": "0.34.4",
+    "tokenizers": "0.21.4"
+  }
+}

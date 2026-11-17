@@ -1,0 +1,51 @@
+{
+  "checks_passed": 18,
+  "source_run": "runs/specter2_title_focus_round19",
+  "scores": {
+    "runs/specter2_title_focus_round19": {
+      "S": 0.6537722484225925,
+      "Q": 0.5678333942502958,
+      "R": 0.7718628170425991,
+      "max_metric_error": 0.0
+    },
+    "runs/specter2_title_focus_seed20261113": {
+      "S": 0.6522262989375351,
+      "Q": 0.5580431448872515,
+      "R": 0.7856263345025303,
+      "max_metric_error": 0.0
+    }
+  },
+  "rows": 596,
+  "positive": 336,
+  "zero": 260,
+  "submission_sha256": "80ad8ac82e59291762793ec4c9fba771ea4272a0237c4b83b8cf65496867f63d",
+  "saved_replay_matches": {
+    "fold_scores.csv": true,
+    "oof.csv": true,
+    "submission_candidate.csv": true
+  },
+  "environment": {
+    "expected": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scipy": "1.17.0",
+      "scikit-learn": "1.8.0",
+      "onnxruntime": "1.23.2",
+      "tokenizers": "0.22.2",
+      "threadpoolctl": "3.6.0"
+    },
+    "actual": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scipy": "1.17.0",
+      "scikit-learn": "1.8.0",
+      "onnxruntime": "1.23.2",
+      "tokenizers": "0.22.2",
+      "threadpoolctl": "3.6.0"
+    },
+    "match": true,
+    "python": "3.12.10"
+  },
+  "report_public_score": 0.6761,
+  "public_evidence": "User screenshot; remote file bytes not independently verified."
+}

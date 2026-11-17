@@ -1,0 +1,10 @@
+{
+  "base": {
+    "repo": "allenai/specter2_base",
+    "revision": "3447645e1def9117997203454fa4495937bfbd83"
+  },
+  "adapter": {
+    "repo": "allenai/specter2_regression",
+    "revision": "a9d105def7a081c8f7c5a88ab4145646901c6003"
+  }
+}

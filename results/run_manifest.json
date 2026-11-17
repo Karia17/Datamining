@@ -1,0 +1,11 @@
+{
+  "winner": "hybrid_kernel",
+  "seconds": 294.1783347129822,
+  "public_score": null,
+  "protocol": "5 outer x 3 inner; final 4-fold; baseline fixed from past tuning",
+  "seed": 20261111,
+  "input_sha256": {
+    "train.csv": "d591c126e1a7554895a72749f04ea95be199526d1b05ebe42803783d8be4822a",
+    "test_clean.csv": "9694388afface36cdb178991c7b89c6a1e236108a620ebf1d35be50113cb75d5"
+  }
+}

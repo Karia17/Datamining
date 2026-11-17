@@ -1,0 +1,13 @@
+{
+  "shape": [
+    3,
+    768
+  ],
+  "max_abs_by_record": [
+    0.0,
+    0.4673926830291748,
+    0.6156284213066101
+  ],
+  "missing_abstract_fallback_matches": true,
+  "abstract_changes_embedding": true
+}

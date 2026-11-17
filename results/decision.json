@@ -1,0 +1,6 @@
+{
+  "decision": "retain_previous_0.65785",
+  "reason": "No robust improvement: venue gains on initial folds reverse on alternate seed; other families and inner-selected procedure underperform baseline.",
+  "do_not_promote": "submission_candidate.csv is the highest full-train inner CV candidate (hybrid_kernel), not recommended after outer validation.",
+  "new_public_score": null
+}

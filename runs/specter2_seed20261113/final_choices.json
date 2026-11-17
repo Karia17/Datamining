@@ -1,0 +1,20 @@
+{
+  "baseline": {
+    "model": "baseline",
+    "weight": 0.0,
+    "threshold": -0.3,
+    "inner_S": 0.6448078744729513
+  },
+  "title_only": {
+    "model": "title_only:6",
+    "weight": 0.5,
+    "threshold": -0.3,
+    "inner_S": 0.6503348025158502
+  },
+  "title_abstract": {
+    "model": "title_abstract:8",
+    "weight": 0.25,
+    "threshold": -0.3,
+    "inner_S": 0.6475334386824814
+  }
+}

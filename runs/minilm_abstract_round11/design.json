@@ -1,0 +1,55 @@
+{
+  "experiment": "minilm_abstract_ablation",
+  "grid": [
+    {
+      "kind": "ridge",
+      "alpha": 1.0
+    },
+    {
+      "kind": "ridge",
+      "alpha": 10.0
+    },
+    {
+      "kind": "ridge",
+      "alpha": 100.0
+    },
+    {
+      "kind": "svr",
+      "C": 0.3,
+      "gamma_factor": 1.0
+    },
+    {
+      "kind": "svr",
+      "C": 0.3,
+      "gamma_factor": 2.0
+    },
+    {
+      "kind": "svr",
+      "C": 1.0,
+      "gamma_factor": 1.0
+    },
+    {
+      "kind": "svr",
+      "C": 1.0,
+      "gamma_factor": 2.0
+    },
+    {
+      "kind": "svr",
+      "C": 3.0,
+      "gamma_factor": 1.0
+    },
+    {
+      "kind": "svr",
+      "C": 3.0,
+      "gamma_factor": 2.0
+    }
+  ],
+  "source_sha256": {
+    "C:\\Users\\khanh\\Documents\\Workspace\\Hcmut\\261\\Data_mining\\Datamining_codex\\evaluate_minilm_abstracts.py": "4b5d17c7dfa9f1ae92976f13a8d0ef24583230952e6dc1092034af5d7f866e4e",
+    "evaluate_specter2.py": "1c2f3ce8ce0bb3ec76a3b438fffe1cb11757f04121b114d66484d98fd70e55d1",
+    "optimize_ensemble.py": "3a7c50e7c15bc422254d9784b6b4167eab1ce9ebf267728fabfa961cdaead230"
+  },
+  "embedding_manifest_sha256": "16ac3564584689e04e2836fc1f2d781e51ed101aaeea8a761594e3e2293e7432",
+  "rationale": "The existing MiniLM title branch is strong; test whether this encoder uses the same verified abstracts better than SPECTER2.",
+  "development_caveat": "Adaptive development CV; all fitting and selection inside training folds."
+}

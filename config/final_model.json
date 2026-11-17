@@ -1,0 +1,30 @@
+{
+  "status": "frozen_for_group_report",
+  "decision_date": "2026-11-13",
+  "reason": "User accepted Public 0.67610 and closed model optimization.",
+  "source_run": "runs/specter2_title_focus_round19",
+  "secondary_run": "runs/specter2_title_focus_seed20261113",
+  "saved_replay": "runs/specter2_title_focus_round19_replay",
+  "selected_family": "title_only",
+  "submission": "submissions/submission_next_067_20261113.csv",
+  "snapshot_submission": "runs/kaggle_public_0_67610/submission_public_0_67610.csv",
+  "submission_sha256": "80ad8ac82e59291762793ec4c9fba771ea4272a0237c4b83b8cf65496867f63d",
+  "reported_public_score": 0.6761,
+  "public_evidence": "runs/kaggle_public_0_67610/feedback.json",
+  "primary_local_S": 0.6537722484225925,
+  "secondary_local_S": 0.6522262989375351,
+  "local_target_achieved": false,
+  "final_rule": {
+    "model": "title_only:6",
+    "weight": 0.5,
+    "threshold": -0.3,
+    "inner_S": 0.6508510823213103
+  },
+  "evidence_sha256": {
+    "runs/specter2_title_focus_round19/final_choices.json": "0a8c89c1d1ebe13b0da407b2b5d4f2bcb44768484ec0a5f15903f116bf4e4f88",
+    "runs/specter2_title_focus_round19/design.json": "25870c71092c0e4e447793fb5925353ad6de418d720630f49714ec9a5db9e8b9",
+    "runs/specter2_title_focus_round19/run_manifest.json": "bfe8bad5e9f84dbbea1a8923a8e51f8da6dbd5cbe72fd9db6a7b63d6c84619cc",
+    "runs/specter2_title_focus_seed20261113/run_manifest.json": "252ca646f1823560686c6f4e8eeaa4b4ddb759cad6800dec78ec96ebdc70ede1",
+    "runs/specter2_title_focus_seed20261113/final_choices.json": "f4040608b01a02ee1b8e814d5b0ea9bf217dcf782e8a900f6d28dce25af38375"
+  }
+}

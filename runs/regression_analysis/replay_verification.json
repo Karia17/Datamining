@@ -1,0 +1,5 @@
+{
+  "fold_scores.csv": true,
+  "oof.csv": true,
+  "submission_candidate.csv": true
+}

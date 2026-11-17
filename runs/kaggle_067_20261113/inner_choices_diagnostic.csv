@@ -1,0 +1,16 @@
+run,fold,model,weight,threshold,inner_S,selected_family
+specter2_recall_target_round12,0,title_only:2,0.5,-0.3,0.6407655816939043,title_only
+specter2_recall_target_round12,1,title_only:0,0.25,-0.3,0.6482181128896084,title_only
+specter2_recall_target_round12,2,title_only:4,0.25,-0.2,0.6462411862029164,title_only
+specter2_recall_target_round12,3,title_only:5,0.5,-0.3,0.6473437335790616,title_only
+specter2_recall_target_round12,4,title_only:3,0.25,-0.3,0.6486299162020464,title_only
+specter2_aligned_round14,0,title_only:2,0.5,-0.3,0.6407784256426438,title_only
+specter2_aligned_round14,1,title_only:4,0.25,-0.3,0.6485647978940235,title_only
+specter2_aligned_round14,2,title_only:4,0.25,-0.2,0.6451480376209062,title_only
+specter2_aligned_round14,3,title_only:1,0.5,-0.3,0.646872778124974,title_only
+specter2_aligned_round14,4,title_only:3,0.25,-0.3,0.6486299162020464,title_only
+specter2_average_round15,0,title_only:0,0.5,-0.4,0.6402221334307522,title_only
+specter2_average_round15,1,title_only:2,0.25,-0.3,0.6471098727076482,title_only
+specter2_average_round15,2,title_only:1,0.25,-0.2,0.6455557997578666,title_only
+specter2_average_round15,3,title_only:1,0.5,-0.3,0.6464292926710672,title_only
+specter2_average_round15,4,title_only:0,0.1,-0.3,0.6483109967191395,title_only

@@ -1,0 +1,33 @@
+{
+  "input_sha256": {
+    "train.csv": "d591c126e1a7554895a72749f04ea95be199526d1b05ebe42803783d8be4822a",
+    "test_clean.csv": "9694388afface36cdb178991c7b89c6a1e236108a620ebf1d35be50113cb75d5"
+  },
+  "papers_sha256": "3e60353888363a0cf92a130db0dd7022bd8dd70c48f69df22b1cac2bbc8bb7ad",
+  "parent_papers_sha256": "fe600ce0030745ac5eeea72a5c7f974920a9409b8a7eb3a7ea875a13901db4ba",
+  "added": 111,
+  "abstract_count": 1715,
+  "total": 3090,
+  "source_inputs": {
+    "runs\\openalex_paced_round10\\papers.csv": "cc8c37f32f277902dbe14baef88a03fab302bfbbf406b94a14157e553e3cf4a9",
+    "runs\\abstract_expansion\\papers.csv": "7a05a5f7f49fa1e100a520c2ef7b120c1265f8b9da7422a998fdfd83a8e35eff"
+  },
+  "coverage": {
+    "train": {
+      "total": 2494,
+      "with_abstract": 1401
+    },
+    "test": {
+      "total": 596,
+      "with_abstract": 314
+    }
+  },
+  "matching": "Exact normalized title and publication year difference <= 1; identifiers used where available.",
+  "preserved_original_abstracts": true,
+  "missing_policy": "Title-only fallback",
+  "sources": [
+    "https://help.openalex.org/api/",
+    "https://api.semanticscholar.org/api-docs/graph"
+  ],
+  "test_metadata_use": "Public text lookup only; no test labels, memberships or fitted test statistics."
+}
