@@ -1,15 +1,21 @@
 """Audit local repeatability and OOF errors without modifying historical results."""
 import json
 import platform
+import sys
 from pathlib import Path
+
+# Cho phép chạy trực tiếp từ gốc repo sau khi tách thư mục validation.
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
 import numpy as np
 import pandas as pd
 import onnxruntime as ort
 from threadpoolctl import threadpool_limits
 import optimize_ensemble as b
-import compare_mpnet as c
-from venue_models import predictions
-from advanced_search import priority
+from scripts.preparation import compare_mpnet as c
+from scripts.experiments.venue_models import predictions
+from scripts.experiments.advanced_search import priority
 
 
 def run():

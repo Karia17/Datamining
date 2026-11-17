@@ -1,8 +1,14 @@
 """Audit the next experiments and export only a candidate passing both local seeds."""
 import json
+import sys
 from pathlib import Path
+
+# Cho phép import công cụ validation khi chạy trực tiếp từ gốc repo.
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
 import pandas as pd
-from export_kaggle_candidate import audit_run,validate_csv,write_immutable,sha
+from scripts.validation.export_kaggle_candidate import audit_run,validate_csv,write_immutable,sha
 
 ROOT=Path('runs/kaggle_067_20261113')
 

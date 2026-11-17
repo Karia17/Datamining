@@ -11,7 +11,7 @@ from threadpoolctl import threadpool_limits
 from model.data import load_data, read_json, save_submission, settings_for_rules
 from model.evaluation import calculate_metrics
 from model.pipeline import make_priorities, predict_components
-from scripts.analysis import project_support as support
+from scripts.validation import project_support as support
 
 
 def prepare_run(output):
@@ -25,7 +25,7 @@ def prepare_run(output):
 
 def record_source(output_folder):
     """Lưu dấu vết code mới, không sửa hash lịch sử."""
-    paths = [Path("run_model.py"), Path("scripts/analysis/project_support.py")]
+    paths = [Path("run_model.py"), Path("scripts/validation/project_support.py")]
     paths.extend(sorted(Path("model").glob("*.py")))
     hashes = {}
     for path in paths:

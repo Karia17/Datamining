@@ -26,7 +26,7 @@ Nhóm có nhiều file vì đã thử nhiều cách. Bản đã chốt Public 0.
 | 7 | `model/data.py` | Vector được ghép với bài báo nào, kiểm tra cache ra sao? |
 | 8 | `run_model.py` | Lệnh terminal gọi vào hàm nào? |
 
-Vòng đọc đầu chỉ cần bước 1–5. `scripts/analysis/project_support.py` là kiểm tra hash, phiên bản và bảng report; có thể đọc sau. Các thí nghiệm trong `scripts/experiments/` dùng khi muốn tìm hiểu lịch sử chọn phương pháp.
+Vòng đọc đầu chỉ cần bước 1–5. `scripts/validation/project_support.py` là kiểm tra hash, phiên bản và bảng report; có thể đọc sau. Các thí nghiệm trong `scripts/experiments/` dùng khi muốn tìm hiểu lịch sử chọn phương pháp.
 
 ## 3. Phân biệt các loại dữ liệu
 
@@ -161,6 +161,8 @@ Mean S của 5 folds được tính sau khi chấm riêng từng fold. Không x�
 
 Metric không có title similarity. Public 0.67610 là điểm từ ảnh người dùng cung cấp; máy local không có nhãn ẩn để tự tính lại. CV phát triển vẫn là 0.6537722484 và 0.6522262989.
 
+Người phụ trách metric đọc cả `model/evaluation.py` (metric/chọn rule dùng trong pipeline) và `scripts/validation/` (audit, hash và reproducibility). Các script tổng hợp thử nghiệm cũ ở `scripts/history/`; không gọi các hàm `run()` lịch sử chỉ để kiểm tra imports vì chúng có thể ghi lại artifact cũ. Khu vực EDA/clustering/error analysis của nhóm ở `analysis/`, hiện mới có README hướng dẫn.
+
 ## 10. Lần theo một lần chạy thực tế
 
 ```powershell
@@ -194,7 +196,7 @@ Trong VS Code, đặt breakpoint tại dòng `predictions = predict_components(.
 
 | Khu vực | Khi nào cần? |
 |---|---|
-| `scripts/analysis/project_support.py` | Muốn hiểu hash, kiểm tra artifact, xuất bảng report |
+| `scripts/validation/project_support.py` | Muốn hiểu hash, kiểm tra artifact, xuất bảng report |
 | `model/data.py` phần ZIP/provenance | Muốn hiểu tính toàn vẹn và ghép cache |
 | 5 module model gốc | Đối chiếu thuật toán hoặc lịch sử thử nghiệm |
 | `scripts/experiments/` | Tìm hiểu các phương án không chọn cuối |

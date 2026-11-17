@@ -37,7 +37,11 @@ Các mục bên dưới ghi cả code gốc để tra cứu lịch sử. Năm mo
 | `notebooks/`, `colab_inputs/`, `doc/colab/` | Tạo lại cache GPU từ gói dữ liệu cũ | Chỉ khi thiếu cache | Mô tả feature extraction |
 | `scripts/preparation/` | Chuẩn bị embedding/văn bản/notebook | `prepare-baseline` dùng hai script | Nguồn/cách chuẩn bị |
 | `scripts/experiments/` | Các runner khảo sát trước khi chốt | Không | Giải thích thí nghiệm |
-| `scripts/analysis/` | Audit, tổng hợp và export lịch sử | `run_model.py` dùng `export_kaggle_candidate.audit_run` | Bằng chứng lịch sử |
+| `scripts/validation/` | Audit, reproducibility, verification và exporter | CLI dùng `project_support` và `export_kaggle_candidate.audit_run` | Kiểm chứng bằng chứng |
+| `scripts/history/` | Tổng hợp kết quả các giai đoạn thử nghiệm cũ | Không | Bằng chứng lịch sử |
+| `analysis/eda/` | Khu vực thành viên EDA, hiện có README | Không | Thành viên bổ sung implementation/insights |
+| `analysis/patterns_clustering/` | Khu vực thành viên itemset/clustering, hiện có README | Không | Nhóm xác nhận phạm vi trước khi triển khai |
+| `analysis/error_analysis/` | Khu vực diễn giải lỗi OOF, hiện có README | Không | Thành viên bổ sung phân tích |
 | `tests/` | Kiểm thử pipeline | Khi chạy `test` | Mô tả kiểm tra |
 | `doc/archive/`, `archive/logs/` | Tài liệu và log cũ | Không | Chỉ tham khảo lịch sử |
 | `.venv/`, `.venv_specter/`, `tmp/`, `__pycache__/` | Môi trường và file tạm trên máy | `.venv` chạy local | Không đưa vào report/Git |
@@ -61,7 +65,25 @@ Giữ vị trí và bytes của năm module vì design lịch sử kiểm tra SH
 
 52 file được di chuyển và kiểm tra hash ngay sau khi chuyển. Mapping nằm trong [file_moves.json](../runs/project_handoff_20261113/file_moves.json). Các manifest/run đã hoàn tất giữ nguyên nên có thể chứa đường dẫn cũ; dùng mapping khi tra cứu. Một test được cập nhật đường dẫn notebook. Các công cụ dựng notebook trong `scripts/preparation/` được cập nhật đường dẫn thư mục mới; không sửa encoder nhúng trong notebook hay model lõi.
 
-Các runner lịch sử trong `scripts/experiments/` và `scripts/analysis/` có thể tham chiếu tên file cũ hoặc output đã hoàn tất. Chúng được giữ để đọc và đối chiếu lịch sử; điểm chạy được hỗ trợ cho bản chốt là `run_model.py`. Không chạy toàn bộ thư mục này theo thứ tự.
+Các runner lịch sử trong `scripts/experiments/`, `scripts/history/` và các hàm `run()` audit/export trong `scripts/validation/` có thể tham chiếu tên file cũ hoặc ghi output đã hoàn tất. Chúng được giữ để đọc và đối chiếu lịch sử; điểm chạy được hỗ trợ cho bản chốt là `run_model.py`. Không chạy toàn bộ thư mục này theo thứ tự.
+
+`model/evaluation.py` giữ Q/R/S và chọn rule trong pipeline ML; `scripts/validation/` chứa công cụ audit và reproducibility. Người phụ trách metric kiểm tra cả hai phần. Ba khu vực `analysis/` chưa có implementation chính thức, chưa thể coi là hoàn thành nhiệm vụ EDA/clustering/error analysis.
+
+### Mapping bổ sung ngày 17/11/2026
+
+Các file được chuyển bằng `git mv`. Bảng dưới đây bổ sung cho mapping bàn giao ngày 13/11; không thay đổi nội dung manifest/source snapshots cũ. Những reference cũ trong `runs/` là lịch sử hợp lệ, không phải entry point hiện hành.
+
+| Đường dẫn cũ | Đường dẫn hiện tại |
+|---|---|
+| `scripts/analysis/audit_baseline.py` | `scripts/validation/audit_baseline.py` |
+| `scripts/analysis/audit_regression_runs.py` | `scripts/validation/audit_regression_runs.py` |
+| `scripts/analysis/verify_baseline.py` | `scripts/validation/verify_baseline.py` |
+| `scripts/analysis/project_support.py` | `scripts/validation/project_support.py` |
+| `scripts/analysis/export_kaggle_candidate.py` | `scripts/validation/export_kaggle_candidate.py` |
+| `scripts/analysis/report_kaggle_067.py` | `scripts/history/report_kaggle_067.py` |
+| `scripts/analysis/summarize_continuation.py` | `scripts/history/summarize_continuation.py` |
+| `scripts/analysis/summarize_specter_runs.py` | `scripts/history/summarize_specter_runs.py` |
+| `Ban_giao_Datamining_cho_Codex.docx` | `doc/archive/Ban_giao_Datamining_cho_Codex.docx` |
 
 ## Bảng report
 

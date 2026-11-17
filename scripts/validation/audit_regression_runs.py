@@ -1,6 +1,12 @@
 """Recompute saved metrics and validate submissions from the regression follow-ups."""
 import json
+import sys
 from pathlib import Path
+
+# Cho phép import module gốc khi chạy trực tiếp script này.
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
 import numpy as np
 import pandas as pd
 import optimize_ensemble as b

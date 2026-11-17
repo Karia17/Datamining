@@ -1,8 +1,10 @@
 # Bàn giao theo phân công nhóm 5 người
 
-**Cập nhật code dễ đọc:** gửi thêm thư mục `model/` và `scripts/analysis/project_support.py` cùng `run_model.py`. Hai người làm model nên đọc [Hướng dẫn đọc code](HUONG_DAN_DOC_CODE.md) và `model/pipeline.py` trước. Năm module gốc tiếp tục được giữ để audit/đối chiếu.
+**Cập nhật code dễ đọc:** gửi thêm thư mục `model/` và `scripts/validation/project_support.py` cùng `run_model.py`. Hai người làm model nên đọc [Hướng dẫn đọc code](HUONG_DAN_DOC_CODE.md) và `model/pipeline.py` trước. Năm module gốc tiếp tục được giữ để audit/đối chiếu.
 
 Đối chiếu ảnh phân công người dùng cung cấp: **2 người model (TF-IDF/embedding/kNN), 1 người itemset/clustering + error analysis, 1 người EDA + báo cáo dữ liệu, 1 người metric/validation/repo**. Ảnh không cung cấp đầy đủ danh tính/MSSV, nên tài liệu này không gán công lao cá nhân.
+
+Khu vực làm việc sau refactor ngày 17/11/2026: [EDA](../analysis/eda/README.md), [itemset/clustering](../analysis/patterns_clustering/README.md), [error analysis](../analysis/error_analysis/README.md). Ba nơi này mới có README bàn giao, chưa có implementation chính thức. Người metric kiểm tra `model/evaluation.py` (Q/R/S và chọn rule cho pipeline) cùng `scripts/validation/` (audit/reproducibility); các script tổng hợp cũ nằm ở `scripts/history/`. Hai người model tiếp tục dùng `model/`.
 
 ## Đã làm tới đâu?
 

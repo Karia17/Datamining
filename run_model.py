@@ -5,7 +5,7 @@ import sys
 import unittest
 
 from model.workflows import predict, replay
-from scripts.analysis import project_support as support
+from scripts.validation import project_support as support
 
 
 def run_tests():

@@ -19,7 +19,7 @@ CONFIG = ROOT / 'config/final_model.json'
 def setup():
     """Thiết lập đường dẫn cho các công cụ kiểm chứng lịch sử."""
     os.chdir(ROOT)
-    for folder in ['scripts/analysis', 'scripts/experiments', 'scripts/preparation', 'tests']:
+    for folder in ['scripts/validation', 'scripts/history', 'scripts/experiments', 'scripts/preparation', 'tests']:
         sys.path.insert(0, str(ROOT / folder))
     sys.path.insert(0, str(ROOT))
 
@@ -61,7 +61,7 @@ def verify():
     import numpy as np
     import pandas as pd
     import optimize_ensemble as b
-    from export_kaggle_candidate import audit_run
+    from scripts.validation.export_kaggle_candidate import audit_run
     cfg = read_json(CONFIG)
     source = Path(cfg['source_run'])
     manifest = read_json(source / 'run_manifest.json')

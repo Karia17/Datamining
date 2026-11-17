@@ -2,6 +2,8 @@
 
 Ngày 13/11/2026, người phụ trách model chốt bản người dùng đã nộp với **Public 0.67610** (`submission(8).csv` trên ảnh Kaggle). Trạng thái hiện tại là bàn giao model và chuẩn bị report. Điểm Private chưa có; CV phát triển là **0.6537722484 / 0.6522262989** trên hai seed. Mục tiêu local cũ >0.66600 chưa đạt và đã dừng tối ưu theo quyết định của người dùng.
 
+Bài toán là đề xuất và sắp thứ tự đọc bài báo theo sở thích của một nhà nghiên cứu. Model học nhãn 1–5 từ train để tạo `priority` cho test: 0 nghĩa là không đề xuất, số dương lớn hơn được đọc trước.
+
 ## Đọc gì trước?
 
 **Mới học code model:** bắt đầu với [Hướng dẫn đọc code](doc/HUONG_DAN_DOC_CODE.md), rồi đọc [model/pipeline.py](model/pipeline.py). Phần thuật toán đã được viết lại bằng hàm rõ tên và comment tiếng Việt. `run_model.py` chỉ còn điều phối lệnh; `predict` và `replay` dùng code mới trong `model/`.
@@ -50,7 +52,12 @@ submissions/              CSV đã nộp/giữ lại, bất biến
 scripts/
   preparation/            Chuẩn bị văn bản, encoder, notebook và cache
   experiments/            Các phương án đã khảo sát
-  analysis/               Công cụ audit và tổng hợp lịch sử
+  validation/             Audit, reproducibility, verification và exporter
+  history/                Script tổng hợp các giai đoạn thử nghiệm cũ
+analysis/
+  eda/                    Khu vực thành viên EDA, có README bàn giao
+  patterns_clustering/    Khu vực thành viên itemset/clustering, có README
+  error_analysis/         Khu vực phân tích lỗi, có README bàn giao
 tests/                    Kiểm thử cache, fold isolation, phép trộn, Colab
 runs/                     Kết quả từng vòng + bằng chứng mới
 results/                  Baseline lịch sử, giữ nguyên
@@ -59,6 +66,18 @@ archive/logs/             Log cũ
 ```
 
 Năm module gốc (`evaluate_title_focus.py`, `evaluate_kernel_loss.py`, `evaluate_dual_adapter.py`, `evaluate_specter2.py`, `optimize_ensemble.py`) giữ nguyên để audit và đối chiếu bản đã nộp. Phần fit/predict/replay hiện dùng bản dễ đọc trong `model/`. Hai CSV và hai ZIP cache SPECTER2 vẫn giữ vị trí cũ. Dùng `run_model.py` làm điểm chạy chính; không cần đọc hoặc chạy toàn bộ lịch sử thử nghiệm.
+
+`config/final_model.json`, cache ZIP/NPY, `cache/`, `results/`, `runs/` đã hoàn tất và `submissions/` là bằng chứng cần giữ nguyên. Refactoring cấu trúc không ghi output mới vào các khu vực này. DOCX bàn giao ban đầu nằm trong [doc/archive/](doc/archive/Ban_giao_Datamining_cho_Codex.docx).
+
+| Nhóm phụ trách | Khu vực làm việc và đọc code |
+|---|---|
+| Model 1 | `model/pipeline.py`: TF-IDF/Ridge; đối chiếu năm module gốc |
+| Model 2 | `model/pipeline.py`: embedding/SVR/ensemble; `model/data.py`, `model/workflows.py` |
+| Metric/validation/repo | `model/evaluation.py`: Q/R/S và chọn rule trong pipeline; `scripts/validation/`: audit/reproducibility; `tests/` |
+| EDA | [analysis/eda/](analysis/eda/README.md) |
+| Itemset/clustering và error analysis | [analysis/patterns_clustering/](analysis/patterns_clustering/README.md), [analysis/error_analysis/](analysis/error_analysis/README.md) |
+
+Người metric kiểm tra cả `model/evaluation.py` và `scripts/validation/`. Ba thư mục trong `analysis/` mới có README hướng dẫn, chưa có implementation chính thức; nhóm xác nhận danh tính và đóng góp thực tế.
 
 ## Dữ liệu và môi trường
 

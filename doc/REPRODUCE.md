@@ -1,6 +1,6 @@
 # Chạy lại model đã chốt và lấy số liệu report
 
-**Cập nhật cách tổ chức code:** `predict/replay` dùng bản dễ đọc trong `model/`. Cần chuyển thêm toàn bộ thư mục này và `scripts/analysis/project_support.py` khi bàn giao. Các lệnh và phương pháp giữ nguyên; audit vẫn sử dụng các module và bằng chứng gốc. Xem [Hướng dẫn đọc code](HUONG_DAN_DOC_CODE.md).
+**Cập nhật cách tổ chức code:** `predict/replay` dùng bản dễ đọc trong `model/`. Cần chuyển thêm toàn bộ thư mục này và `scripts/validation/project_support.py` khi bàn giao. Các lệnh và phương pháp giữ nguyên; audit vẫn sử dụng các module và bằng chứng gốc. Xem [Hướng dẫn đọc code](HUONG_DAN_DOC_CODE.md).
 
 ## 1. Các mức tái lập
 
@@ -14,6 +14,8 @@
 | `prepare-baseline` | Sinh MiniLM/MPNet embedding nếu thiếu | Encoder pretrained đóng băng, không học nhãn |
 
 Model được chốt theo quyết định người dùng. Không cần chạy lại search hoặc thu thập abstract để viết report.
+
+Từ ngày 17/11/2026, audit/export nằm trong `scripts/validation/`, script tổng hợp cũ ở `scripts/history/`; xem [mapping](PROJECT_MAP.md#mapping-bổ-sung-ngày-17112026). `model/evaluation.py` vẫn chứa metric/chọn rule cho pipeline. Người phụ trách metric cần kiểm tra cả file này và công cụ validation. Khi refactor, không chạy các hàm `run()` lịch sử vì chúng có thể ghi artifact/cache cũ; `verify` và `test` là hai lệnh kiểm chứng hiện hành.
 
 ## 2. Cài môi trường
 
@@ -38,7 +40,7 @@ Phiên bản đã kiểm tra: Python 3.12.10, numpy 2.3.5, pandas 2.2.3, scipy 1
 - `train.csv`, `test_clean.csv`.
 - `cache/minilm_74ac9e973bcd0e15.npy`, `cache/mpnet_74ac9e973bcd0e15.npy`.
 - `specter2_cache.zip`, `specter2_regression_cache.zip` ở gốc.
-- `config/final_model.json`, năm module lõi, `run_model.py`, `scripts/analysis/export_kaggle_candidate.py`.
+- `config/final_model.json`, năm module lõi, `run_model.py`, `scripts/validation/export_kaggle_candidate.py`.
 - `results/run_manifest.json`, `results/fold_manifest.json`.
 - Các thư mục `runs/specter2_title_focus_round19/`, `runs/specter2_title_focus_seed20261113/`, `runs/specter2_title_focus_round19_replay/`, `runs/kaggle_public_0_67610/`.
 - `runs/specter2_preparation/model_lock.json`, `runs/specter2_regression_preparation/model_lock.json`.
