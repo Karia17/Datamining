@@ -6,4 +6,4 @@
 - **Output dự kiến:** notebook/script, bảng và diễn giải lỗi mới trong thư mục này, ghi rõ fold và nguồn dữ liệu.
 - **Trạng thái:** chưa có implementation chính thức trong khu vực này. Ví dụ lỗi và bảng chẩn đoán đã có là đầu vào bàn giao, cần thành viên kiểm tra và diễn giải.
 
-Đọc [phần model](../../doc/MODEL_REPORT.md) và [bàn giao nhóm](../../doc/TEAM_HANDOFF.md). Không suy hidden test labels hoặc membership từ Public score; không ghi đè OOF hay kết quả lịch sử.
+Đọc [phần model](../../doc/04_BAO_CAO_MODEL.md) và [bàn giao nhóm](../../doc/05_BAN_GIAO_NHOM.md). Không suy hidden test labels hoặc membership từ Public score; không ghi đè OOF hay kết quả lịch sử.

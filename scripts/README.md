@@ -7,8 +7,8 @@
 
 Điểm chạy chuẩn cho model cuối là [run_model.py](../run_model.py) với lệnh `verify`, `predict`, `replay`, `report-assets`, `test`. CLI thiết lập import paths cần thiết. Năm module lõi vẫn ở gốc để bảo toàn nguồn đã khóa.
 
-Không chạy tất cả script theo thứ tự. Đọc [PROJECT_MAP.md](../doc/PROJECT_MAP.md) và [REPRODUCE.md](../doc/REPRODUCE.md) trước. Toàn bộ kết quả cũ được giữ trong `runs/` và `results/`.
+Không chạy tất cả script theo thứ tự. Đọc [01_TONG_QUAN_DU_AN.md](../doc/01_TONG_QUAN_DU_AN.md) và [03_HUONG_DAN_CHAY.md](../doc/03_HUONG_DAN_CHAY.md) trước. Toàn bộ kết quả cũ được giữ trong `runs/` và `results/`.
 
 Các script được di chuyển vẫn hiểu đường dẫn dữ liệu tương đối từ **gốc repo**; imports hỗ trợ cả package và chạy trực tiếp bằng đường dẫn file. Khi refactor, chỉ kiểm tra compile/import, không chạy các hàm audit/export/tổng hợp lịch sử vì chúng có thể ghi `runs/`, CSV hoặc cache cũ.
 
-`model/evaluation.py` chứa metric/chọn rule trong pipeline ML, còn `validation/` kiểm chứng và tái lập bằng chứng. Người phụ trách metric cần kiểm tra cả hai. Công việc EDA, itemset/clustering và error analysis có khu vực riêng tại [analysis/](../analysis/), không chuyển code model vào đó.
+`model/evaluation.py` chứa metric Q/R/S; `history/rule_selection.py` giữ phép chọn rule trong inner CV lịch sử. `validation/workflow_checks.py` kiểm chứng CSV và ghi bằng chứng cho predict/replay. Người phụ trách metric cần kiểm tra cả metric và `validation/`. Công việc EDA, itemset/clustering và error analysis có khu vực riêng tại [analysis/](../analysis/).

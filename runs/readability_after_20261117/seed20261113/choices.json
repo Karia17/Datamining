@@ -1,0 +1,122 @@
+[
+  {
+    "fold": 0,
+    "rules": {
+      "baseline": {
+        "model": "baseline",
+        "weight": 0.0,
+        "threshold": -0.3,
+        "inner_S": 0.6414103218391453
+      },
+      "title_only": {
+        "model": "title_only:8",
+        "weight": 0.25,
+        "threshold": -0.3,
+        "inner_S": 0.6481224914568179
+      },
+      "inner_selected": {
+        "model": "title_only:8",
+        "weight": 0.25,
+        "threshold": -0.3,
+        "inner_S": 0.6481224914568179,
+        "selected_family": "title_only"
+      }
+    }
+  },
+  {
+    "fold": 1,
+    "rules": {
+      "baseline": {
+        "model": "baseline",
+        "weight": 0.0,
+        "threshold": -0.3,
+        "inner_S": 0.6411209504351799
+      },
+      "title_only": {
+        "model": "title_only:0",
+        "weight": 0.25,
+        "threshold": -0.3,
+        "inner_S": 0.648190517378657
+      },
+      "inner_selected": {
+        "model": "title_only:0",
+        "weight": 0.25,
+        "threshold": -0.3,
+        "inner_S": 0.648190517378657,
+        "selected_family": "title_only"
+      }
+    }
+  },
+  {
+    "fold": 2,
+    "rules": {
+      "baseline": {
+        "model": "baseline",
+        "weight": 0.0,
+        "threshold": -0.3,
+        "inner_S": 0.6402061628477225
+      },
+      "title_only": {
+        "model": "title_only:1",
+        "weight": 0.5,
+        "threshold": -0.4,
+        "inner_S": 0.6499733354666077
+      },
+      "inner_selected": {
+        "model": "title_only:1",
+        "weight": 0.5,
+        "threshold": -0.4,
+        "inner_S": 0.6499733354666077,
+        "selected_family": "title_only"
+      }
+    }
+  },
+  {
+    "fold": 3,
+    "rules": {
+      "baseline": {
+        "model": "baseline",
+        "weight": 0.0,
+        "threshold": -0.3,
+        "inner_S": 0.632054489385735
+      },
+      "title_only": {
+        "model": "title_only:1",
+        "weight": 0.5,
+        "threshold": -0.3,
+        "inner_S": 0.6416461348365035
+      },
+      "inner_selected": {
+        "model": "title_only:1",
+        "weight": 0.5,
+        "threshold": -0.3,
+        "inner_S": 0.6416461348365035,
+        "selected_family": "title_only"
+      }
+    }
+  },
+  {
+    "fold": 4,
+    "rules": {
+      "baseline": {
+        "model": "baseline",
+        "weight": 0.0,
+        "threshold": -0.3,
+        "inner_S": 0.6480010835602147
+      },
+      "title_only": {
+        "model": "title_only:6",
+        "weight": 0.25,
+        "threshold": -0.3,
+        "inner_S": 0.6527811976692991
+      },
+      "inner_selected": {
+        "model": "title_only:6",
+        "weight": 0.25,
+        "threshold": -0.3,
+        "inner_S": 0.6527811976692991,
+        "selected_family": "title_only"
+      }
+    }
+  }
+]

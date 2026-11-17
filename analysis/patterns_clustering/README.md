@@ -6,4 +6,4 @@
 - **Output dự kiến:** notebook/script, mô tả phương pháp, bảng patterns/cluster và diễn giải trong thư mục này.
 - **Trạng thái:** chưa có implementation chính thức; đây là khu vực chuẩn bị cho thành viên phụ trách.
 
-Model đã chốt không có clustering hoặc itemset. Nhóm cần thống nhất phần khám phá trước khi triển khai; không tự đưa kết quả này vào pipeline tạo priority. Xem [bàn giao nhóm](../../doc/TEAM_HANDOFF.md).
+Model đã chốt không có clustering hoặc itemset. Nhóm cần thống nhất phần khám phá trước khi triển khai; không tự đưa kết quả này vào pipeline tạo priority. Xem [bàn giao nhóm](../../doc/05_BAN_GIAO_NHOM.md).

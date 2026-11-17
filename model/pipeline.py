@@ -11,16 +11,16 @@ from sklearn.linear_model import Ridge
 from sklearn.metrics.pairwise import rbf_kernel
 from sklearn.svm import SVR
 
-
 def standardize_predictions(train_predictions, new_predictions):
-    """Đưa đầu ra các model về cùng thang đo trước khi trộn."""
+    """Đưa điểm các nhánh về cùng thang đo bằng mean/std của dự đoán train."""
     mean = train_predictions.mean()
+    # Tránh chia cho 0 khi mọi dự đoán train bằng nhau.
     standard_deviation = max(train_predictions.std(), 1e-12)
     # Chỉ lấy mean/std từ dự đoán train để tránh rò rỉ dữ liệu.
     return (new_predictions - mean) / standard_deviation
 
 
-def predict_with_tfidf(train_titles, new_titles, train_gain):
+def predict_with_tfidf(train_titles, titles_to_predict, train_gain):
     """Nhánh 1: tiêu đề -> TF-IDF -> Ridge -> điểm chuẩn hóa."""
     word_vectorizer = TfidfVectorizer(
         ngram_range=(1, 1),
@@ -37,14 +37,17 @@ def predict_with_tfidf(train_titles, new_titles, train_gain):
         max_features=40000,
     )
 
-    # fit_transform học từ vựng/IDF; transform chỉ dùng từ vựng đã học.
+    # Học từ điển trên tập train, sau đó áp dụng lên tập cần dự đoán
     train_word = word_vectorizer.fit_transform(train_titles)
-    new_word = word_vectorizer.transform(new_titles)
+    word_features_to_predict = word_vectorizer.transform(titles_to_predict)
+
     train_character = character_vectorizer.fit_transform(train_titles)
-    new_character = character_vectorizer.transform(new_titles)
+    character_features_to_predict = character_vectorizer.transform(titles_to_predict)
 
     train_features = sparse.hstack([train_word, train_character], format="csr")
-    new_features = sparse.hstack([new_word, new_character], format="csr")
+    new_features = sparse.hstack(
+        [word_features_to_predict, character_features_to_predict], format="csr"
+    )
 
     model = Ridge(alpha=12, solver="lsqr", tol=1e-7)
     model.fit(train_features, train_gain)
@@ -55,6 +58,7 @@ def predict_with_tfidf(train_titles, new_titles, train_gain):
 
 def predict_with_embedding(train_vectors, new_vectors, train_gain):
     """Nhánh MiniLM hoặc MPNet: embedding có sẵn -> SVR."""
+    # RBF đo độ tương đồng giữa vector; gamma chỉ tính từ vector train.
     number_of_dimensions = train_vectors.shape[1]
     gamma = 2 / (number_of_dimensions * train_vectors.var())
 
@@ -66,32 +70,53 @@ def predict_with_embedding(train_vectors, new_vectors, train_gain):
 
 
 def make_specter_kernels(combined_vectors, train_indices, new_indices):
-    """Tính độ tương đồng bằng hai adapter, rồi lấy trung bình kernel."""
-    training_kernels = []
-    prediction_kernels = []
+    """Tạo kernel train–train và dự đoán–train từ hai adapter SPECTER2."""
+    # 1. Tách 1536 chiều thành 768 proximity và 768 regression.
+    proximity_vectors, regression_vectors = np.split(combined_vectors, 2, axis=1)
 
-    # 1536 chiều = 768 proximity + 768 regression, không phải một encoder mới.
-    adapter_vectors = np.split(combined_vectors, 2, axis=1)
-    for vectors in adapter_vectors:
-        train_vectors = vectors[train_indices]
-        new_vectors = vectors[new_indices]
-        gamma = 1 / (train_vectors.shape[1] * train_vectors.var())
+    # 2. Lấy vector proximity của tập train và tập cần dự đoán.
+    train_proximity = proximity_vectors[train_indices]
+    proximity_to_predict = proximity_vectors[new_indices]
 
-        # Code gốc truyền hai mảng riêng; giữ cách này để khớp cả sai số số học.
-        # Nếu dùng cùng một object, sklearn có thể xử lý đường chéo khác đi.
-        reference_vectors = train_vectors.copy()
-        training_kernel = rbf_kernel(train_vectors, reference_vectors, gamma=gamma)
-        prediction_kernel = rbf_kernel(new_vectors, train_vectors, gamma=gamma)
-        training_kernels.append(training_kernel)
-        prediction_kernels.append(prediction_kernel)
+    # Gamma chỉ tính từ train để tránh rò rỉ dữ liệu.
+    proximity_dimensions = train_proximity.shape[1]
+    proximity_variance = train_proximity.var()
+    proximity_gamma = 1 / (proximity_dimensions * proximity_variance)
 
-    train_kernel = (training_kernels[0] + training_kernels[1]) / 2
-    new_kernel = (prediction_kernels[0] + prediction_kernels[1]) / 2
-    return train_kernel, new_kernel
+    # Dùng bản sao riêng để giữ kết quả số học giống code gốc.
+    proximity_reference = train_proximity.copy()
+    proximity_train_kernel = rbf_kernel(
+        train_proximity, proximity_reference, gamma=proximity_gamma
+    )
+    proximity_prediction_kernel = rbf_kernel(
+        proximity_to_predict, train_proximity, gamma=proximity_gamma
+    )
+
+    # 3. Làm tương tự với vector regression.
+    train_regression = regression_vectors[train_indices]
+    regression_to_predict = regression_vectors[new_indices]
+
+    regression_dimensions = train_regression.shape[1]
+    regression_variance = train_regression.var()
+    regression_gamma = 1 / (regression_dimensions * regression_variance)
+
+    regression_reference = train_regression.copy()
+    regression_train_kernel = rbf_kernel(
+        train_regression, regression_reference, gamma=regression_gamma
+    )
+    regression_prediction_kernel = rbf_kernel(
+        regression_to_predict, train_regression, gamma=regression_gamma
+    )
+
+    # 4. Lấy trung bình kernel của hai adapter, mỗi adapter đóng góp một nửa.
+    train_kernel = (proximity_train_kernel + regression_train_kernel) / 2
+    prediction_kernel = (proximity_prediction_kernel + regression_prediction_kernel) / 2
+    return train_kernel, prediction_kernel
 
 
 def predict_with_specter(train_kernel, new_kernel, train_gain, settings):
     """Nhánh SPECTER2: kernel đã tính -> một SVR -> điểm chuẩn hóa."""
+    # Bài có nhãn 2–5 là worthwhile; bonus tăng tín hiệu chọn các bài này.
     bonus = settings["worthwhile_bonus"]
     worthwhile = train_gain > 0
     target = (train_gain + bonus * worthwhile) / (1 + bonus)
@@ -115,11 +140,14 @@ def predict_components(data, train_indices, new_indices, settings_by_name):
     settings_by_name chứa cấu hình SPECTER2 cần tính, ví dụ title_only:6.
     Hàm dùng được cho cả một fold và lần fit toàn bộ train.
     """
+    # 1. Lấy đúng hàng cần học và cần dự đoán; chỉ đọc nhãn train.
     train_titles = data["titles"].iloc[train_indices]
-    new_titles = data["titles"].iloc[new_indices]
+    titles_to_predict = data["titles"].iloc[new_indices]
     train_gain = (data["labels"][train_indices] - 1) / 4
 
-    lexical_scores = predict_with_tfidf(train_titles, new_titles, train_gain)
+    # Gain đổi nhãn 1–5 thành 0, 0.25, 0.5, 0.75, 1.
+    # 2. Tính điểm ba nhánh baseline (mỗi nhánh đã chuẩn hóa điểm).
+    lexical_scores = predict_with_tfidf(train_titles, titles_to_predict, train_gain)
     minilm_scores = predict_with_embedding(
         data["minilm"][train_indices], data["minilm"][new_indices], train_gain
     )
@@ -127,11 +155,13 @@ def predict_components(data, train_indices, new_indices, settings_by_name):
         data["mpnet"][train_indices], data["mpnet"][new_indices], train_gain
     )
 
+    # 3. Trộn baseline theo trọng số đã chốt.
     baseline_scores = (
         0.4 * lexical_scores + 0.5 * minilm_scores + 0.1 * mpnet_scores
     )
     predictions = {"baseline": baseline_scores}
 
+    # 4. Tính thêm SPECTER2 khi rule yêu cầu; dùng chung kernel giữa các cấu hình.
     if settings_by_name:
         train_kernel, new_kernel = make_specter_kernels(
             data["specter"], train_indices, new_indices

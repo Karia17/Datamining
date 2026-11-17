@@ -1,0 +1,45 @@
+{
+  "csv_byte_matches": {
+    "refit\\submission.csv": true,
+    "seed20261111\\comparison.csv": true,
+    "seed20261111\\fold_deltas.csv": true,
+    "seed20261111\\fold_scores.csv": true,
+    "seed20261111\\oof.csv": true,
+    "seed20261111\\submission_baseline.csv": true,
+    "seed20261111\\submission_candidate.csv": true,
+    "seed20261111\\submission_title_only.csv": true,
+    "seed20261113\\comparison.csv": true,
+    "seed20261113\\fold_deltas.csv": true,
+    "seed20261113\\fold_scores.csv": true,
+    "seed20261113\\oof.csv": true,
+    "seed20261113\\submission_baseline.csv": true,
+    "seed20261113\\submission_candidate.csv": true,
+    "seed20261113\\submission_title_only.csv": true
+  },
+  "verification_matches_excluding_timing": {
+    "refit\\verification.json": true,
+    "seed20261111\\replay_verification.json": true,
+    "seed20261113\\replay_verification.json": true
+  },
+  "model_file_lines": {
+    "data.py": {
+      "before": 121,
+      "after": 121
+    },
+    "pipeline.py": {
+      "before": 182,
+      "after": 188
+    },
+    "evaluation.py": {
+      "before": 66,
+      "after": 36
+    },
+    "workflows.py": {
+      "before": 211,
+      "after": 119
+    }
+  },
+  "tests_passed": 36,
+  "tolerance_used_for_before_after": false,
+  "submission_sha256": "80ad8ac82e59291762793ec4c9fba771ea4272a0237c4b83b8cf65496867f63d"
+}

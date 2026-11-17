@@ -41,6 +41,9 @@ def read_arguments():
     for name in ["predict", "replay", "report-assets"]:
         command = commands.add_parser(name)
         command.add_argument("--out", required=True, help="Thư mục MỚI trong runs/.")
+        if name == "predict":
+            command.add_argument("--allow-numerical-match", action="store_true",
+                                 help="Chấp nhận sai số <=1e-10 nếu giữ nguyên chọn/bỏ và thứ tự đọc.")
         if name == "replay":
             command.add_argument("--seed", type=int, choices=[20261111, 20261113], default=20261111)
     return parser.parse_args()
@@ -55,7 +58,7 @@ def main():
     args = read_arguments()
 
     if args.command == "predict":
-        result = predict(args.out)
+        result = predict(args.out, allow_numerical_match=args.allow_numerical_match)
     elif args.command == "replay":
         result = replay(args.out, args.seed)
     elif args.command == "verify":

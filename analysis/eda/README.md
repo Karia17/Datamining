@@ -6,4 +6,4 @@
 - **Output dự kiến:** notebook/script, biểu đồ và bảng EDA mới trong thư mục này, kèm nguồn và cách tái lập.
 - **Trạng thái:** chưa có implementation chính thức trong khu vực này. Các bảng mô tả đã có chưa thay thế EDA hoàn chỉnh.
 
-Đọc [bàn giao nhóm](../../doc/TEAM_HANDOFF.md). Giữ nguyên dữ liệu, cache và artifact lịch sử; không ghi output vào các thư mục đã được bảo vệ.
+Đọc [bàn giao nhóm](../../doc/05_BAN_GIAO_NHOM.md). Giữ nguyên dữ liệu, cache và artifact lịch sử; không ghi output vào các thư mục đã được bảo vệ.

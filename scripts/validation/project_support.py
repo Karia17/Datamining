@@ -61,6 +61,7 @@ def verify():
     import numpy as np
     import pandas as pd
     import optimize_ensemble as b
+    from model.data import SPECTER_PROXIMITY_ZIP, SPECTER_REGRESSION_ZIP
     from scripts.validation.export_kaggle_candidate import audit_run
     cfg = read_json(CONFIG)
     source = Path(cfg['source_run'])
@@ -69,8 +70,8 @@ def verify():
     checks = {}
     files = dict(manifest['input_sha256'])
     files.update({str(Path('cache') / k): v for k, v in manifest['baseline_embedding_sha256'].items()})
-    files.update({'specter2_cache.zip': design['proximity_cache_sha256'],
-                  'specter2_regression_cache.zip': design['regression_cache_sha256'],
+    files.update({SPECTER_PROXIMITY_ZIP: design['proximity_cache_sha256'],
+                  SPECTER_REGRESSION_ZIP: design['regression_cache_sha256'],
                   cfg['submission']: cfg['submission_sha256'],
                   'results/fold_manifest.json': manifest['fold_manifest_sha256']})
     # Historical design records one absolute Windows source path. Match its
