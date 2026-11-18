@@ -1,4 +1,4 @@
-# CO3029 · Đồ án Khai phá dữ liệu
+# CO3029 · BTL Khai phá dữ liệu
 
 Model dự đoán mức ưu tiên đọc bài báo từ tiêu đề. `priority = 0` nghĩa là bỏ qua, điểm dương cao hơn được đọc trước. Model đã chốt ngày 13/11/2026 với Kaggle Public **0.67610** do người dùng báo qua ảnh. Xem [REPORT.md](REPORT.md) để lấy phương pháp, kết quả và nguồn cho report nhóm.
 
