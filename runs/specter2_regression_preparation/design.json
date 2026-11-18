@@ -1,6 +1,0 @@
-{
-  "hypothesis": "Regression-specific scientific representation may suit downstream preference regression better than proximity adapter.",
-  "controlled": "Same 3090 records, abstracts, base encoder, CLS pooling, max_length, fold protocol and model grids.",
-  "source": "https://huggingface.co/allenai/specter2_regression",
-  "status": "prepared_not_evaluated"
-}

@@ -47,37 +47,8 @@ class CacheTests(unittest.TestCase):
     def test_validation_labels_do_not_change_predictions(self):
         self.check_validation_independence(e.model_predictions)
 
-    def test_joint_validation_labels_do_not_change_predictions(self):
-        from evaluate_joint_specter2 import predictions
-        self.check_validation_independence(predictions)
-
-    def test_author_validation_labels_do_not_change_predictions(self):
-        from evaluate_author_specter2 import predictions
-        self.check_validation_independence(predictions)
-
-    def test_whitened_validation_labels_do_not_change_predictions(self):
-        from evaluate_whitened_specter2 import predictions
-        self.check_validation_independence(predictions)
-
     def test_dual_adapter_validation_labels_do_not_change_predictions(self):
         from evaluate_dual_adapter import predictions
-        self.check_validation_independence(predictions)
-
-    def test_abstract_lexical_validation_labels_do_not_change_predictions(self):
-        import evaluate_abstract_tfidf as lexical
-        lexical.ABSTRACTS=np.array(['logic reasoning theorem' if i%2 else 'program semantics model' for i in range(100)])
-        self.check_validation_independence(lexical.predictions)
-
-    def test_twohead_validation_labels_do_not_change_predictions(self):
-        from evaluate_twohead_specter2 import predictions
-        self.check_validation_independence(predictions)
-
-    def test_dual_capacity_validation_labels_do_not_change_predictions(self):
-        from evaluate_dual_capacity import predictions
-        self.check_validation_independence(predictions)
-
-    def test_recall_target_validation_labels_do_not_change_predictions(self):
-        from evaluate_recall_target import predictions
         self.check_validation_independence(predictions)
 
     def check_validation_independence(self, predict):

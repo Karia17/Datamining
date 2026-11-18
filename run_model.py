@@ -37,7 +37,6 @@ def read_arguments():
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("verify", help="Kiểm tra dữ liệu và kết quả đã lưu; không train.")
     commands.add_parser("test", help="Kiểm thử pipeline và so sánh code mới với code gốc.")
-    commands.add_parser("prepare-baseline", help="Tạo cache baseline nếu thiếu; cần mạng.")
     for name in ["predict", "replay", "report-assets"]:
         command = commands.add_parser(name)
         command.add_argument("--out", required=True, help="Thư mục MỚI trong runs/.")
@@ -65,12 +64,8 @@ def main():
         result = support.verify()
     elif args.command == "report-assets":
         result = support.report_assets(args.out)
-    elif args.command == "test":
-        result = run_tests()
     else:
-        from prepare_embeddings import run
-        run("train.csv", "test_clean.csv", "cache")
-        result = {"cache": "cache", "next": "run_model.py verify"}
+        result = run_tests()
 
     print(json.dumps(result, indent=2, ensure_ascii=False))
 

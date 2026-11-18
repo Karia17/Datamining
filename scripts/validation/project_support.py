@@ -8,7 +8,6 @@ import importlib.metadata
 import json
 import os
 import platform
-import sys
 from pathlib import Path, PureWindowsPath
 
 
@@ -17,11 +16,8 @@ CONFIG = ROOT / 'config/final_model.json'
 
 
 def setup():
-    """Thiết lập đường dẫn cho các công cụ kiểm chứng lịch sử."""
+    """Chạy với đường dẫn tương đối từ thư mục gốc của repo."""
     os.chdir(ROOT)
-    for folder in ['scripts/validation', 'scripts/history', 'scripts/experiments', 'scripts/preparation', 'tests']:
-        sys.path.insert(0, str(ROOT / folder))
-    sys.path.insert(0, str(ROOT))
 
 
 def read_json(path):

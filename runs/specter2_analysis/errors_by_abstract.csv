@@ -1,7 +1,0 @@
-family,has_abstract,n,false_positive,false_negative
-baseline,False,1192,126,170
-baseline,True,1302,153,195
-title_only,False,1192,122,168
-title_only,True,1302,144,201
-title_abstract,False,1192,139,140
-title_abstract,True,1302,161,183

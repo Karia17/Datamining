@@ -1,9 +1,0 @@
-{
-  "failure_observed": "Colab Python 3.13: stdlib venv exits 1; original stderr absent in screenshot",
-  "fix": "virtualenv 21.7.12 bundled pip, fresh specter2_env_v2, captured subprocess stdout/stderr",
-  "local_environment_creation_passed": true,
-  "local_seeded_pip_works": true,
-  "notebook_cells_compile": true,
-  "colab_gpu_retested": false,
-  "input_bundle_changed": false
-}
