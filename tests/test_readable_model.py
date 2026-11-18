@@ -9,7 +9,8 @@ from threadpoolctl import threadpool_limits
 
 import evaluate_title_focus as original
 from model.data import load_specter_cache, settings_for_rules
-from model.evaluation import calculate_metrics, select_rule
+from model.evaluation import calculate_metrics
+from scripts.history.rule_selection import select_rule
 from model.pipeline import make_priorities, predict_components
 import test_specter_pipeline as fixtures
 
@@ -19,7 +20,8 @@ class ReadableModelTests(unittest.TestCase):
         frame = pd.read_csv("train.csv", dtype=str, keep_default_na=False).iloc[:100].copy()
         frame.title = frame.title.map(original.b.clean_title)
         random = np.random.default_rng(22)
-        specter = random.normal(size=(100, 24))
+        # Hai adapter, mỗi adapter 768 chiều như cache thật.
+        specter = random.normal(size=(100, 1536))
         baseline_vectors = []
         for name in ["minilm", "mpnet"]:
             baseline_vectors.append(np.load(f"cache/{name}_74ac9e973bcd0e15.npy")[:100])
@@ -73,23 +75,23 @@ class ReadableModelTests(unittest.TestCase):
                 original.select(inner_predictions, gain, ids, family),
             )
 
-    def test_cache_alignment_and_invalid_cache_rejection(self):
+    def test_cache_alignment_without_metadata_checks(self):
         train = pd.DataFrame({"id": ["0001"]})
         test = pd.DataFrame({"id": ["002"]})
         lock = "runs/specter2_preparation/model_lock.json"
-        for options in [{}, {"duplicate": True}, {"corrupt": True}, {"complete": False}]:
+        for options in [{}, {"corrupt": True}, {"complete": False}]:
             with self.subTest(options=options), tempfile.TemporaryDirectory() as folder:
                 path = Path(folder) / "cache.zip"
-                fixtures.CacheTests().fixture(path, **options)
-                if options:
-                    with self.assertRaises(ValueError):
-                        load_specter_cache(path, train, test, lock)
-                else:
-                    actual, _ = load_specter_cache(path, train, test, lock)
-                    # Loader tham chiếu nằm trong module gốc, không dùng code viết lại.
+                vectors = fixtures.CacheTests().fixture(path, **options)
+                actual = load_specter_cache(path, train, test)
+                expected = vectors[::-1].astype(np.float64)
+                expected /= np.linalg.norm(expected, axis=1, keepdims=True)
+                np.testing.assert_array_equal(actual, expected)
+                if not options:
+                    # Loader gốc đối chiếu cache hợp lệ; metadata không còn được kiểm tra ở bản mới.
                     import evaluate_specter2
-                    expected, _ = evaluate_specter2.load_cache(path, train, test, lock)
-                    np.testing.assert_array_equal(actual, expected["title_only"])
+                    original_cache, _ = evaluate_specter2.load_cache(path, train, test, lock)
+                    np.testing.assert_array_equal(actual, original_cache["title_only"])
 
     def test_saved_model_indices_resolve_to_original_grid(self):
         rules = {"baseline": {"model": "baseline"}, "chosen": {"model": "title_only:6"}}

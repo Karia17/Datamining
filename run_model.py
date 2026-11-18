@@ -5,7 +5,7 @@ import sys
 import unittest
 
 from model.workflows import predict, replay
-from scripts.analysis import project_support as support
+from scripts.validation import project_support as support
 
 
 def run_tests():
@@ -37,10 +37,12 @@ def read_arguments():
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("verify", help="Kiểm tra dữ liệu và kết quả đã lưu; không train.")
     commands.add_parser("test", help="Kiểm thử pipeline và so sánh code mới với code gốc.")
-    commands.add_parser("prepare-baseline", help="Tạo cache baseline nếu thiếu; cần mạng.")
     for name in ["predict", "replay", "report-assets"]:
         command = commands.add_parser(name)
         command.add_argument("--out", required=True, help="Thư mục MỚI trong runs/.")
+        if name == "predict":
+            command.add_argument("--allow-numerical-match", action="store_true",
+                                 help="Chấp nhận sai số <=1e-10 nếu giữ nguyên chọn/bỏ và thứ tự đọc.")
         if name == "replay":
             command.add_argument("--seed", type=int, choices=[20261111, 20261113], default=20261111)
     return parser.parse_args()
@@ -55,19 +57,15 @@ def main():
     args = read_arguments()
 
     if args.command == "predict":
-        result = predict(args.out)
+        result = predict(args.out, allow_numerical_match=args.allow_numerical_match)
     elif args.command == "replay":
         result = replay(args.out, args.seed)
     elif args.command == "verify":
         result = support.verify()
     elif args.command == "report-assets":
         result = support.report_assets(args.out)
-    elif args.command == "test":
-        result = run_tests()
     else:
-        from prepare_embeddings import run
-        run("train.csv", "test_clean.csv", "cache")
-        result = {"cache": "cache", "next": "run_model.py verify"}
+        result = run_tests()
 
     print(json.dumps(result, indent=2, ensure_ascii=False))
 

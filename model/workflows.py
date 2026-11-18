@@ -1,6 +1,4 @@
-"""Các bước chạy: fit toàn train hoặc replay các folds đã lưu."""
-import os
-import platform
+"""Hai luồng chạy: predict toàn train và replay các fold đã lưu."""
 import time
 from pathlib import Path
 
@@ -11,35 +9,19 @@ from threadpoolctl import threadpool_limits
 from model.data import load_data, read_json, save_submission, settings_for_rules
 from model.evaluation import calculate_metrics
 from model.pipeline import make_priorities, predict_components
-from scripts.analysis import project_support as support
+from scripts.validation import workflow_checks as validation
 
 
-def prepare_run(output):
-    """Kiểm tra dữ liệu/bằng chứng trước khi tạo kết quả mới."""
-    evidence = support.verify()
-    support.require(evidence["environment"]["match"], "Cần đúng phiên bản requirements.txt.")
-    output_folder = support.fresh_output(output)
-    config = read_json(support.CONFIG)
-    return output_folder, config
-
-
-def record_source(output_folder):
-    """Lưu dấu vết code mới, không sửa hash lịch sử."""
-    paths = [Path("run_model.py"), Path("scripts/analysis/project_support.py")]
-    paths.extend(sorted(Path("model").glob("*.py")))
-    hashes = {}
-    for path in paths:
-        hashes[path.as_posix()] = support.sha(path)
-    support.write_json(output_folder / "readable_source.json", hashes)
-
-
-def predict(output):
-    output_folder, config = prepare_run(output)
+def predict(output, allow_numerical_match=False):
+    """Fit toàn train theo rule cuối và tạo submission cho test."""
+    output_folder, config = validation.prepare_run(output)
+    # 1. Đọc cấu hình đã chốt, không tìm tham số mới.
     source_folder = Path(config["source_run"])
     manifest = read_json(source_folder / "run_manifest.json")
     rules = read_json(source_folder / "final_choices.json")
     final_rule = rules[config["selected_family"]]
 
+    # 2. Nạp dữ liệu: train đứng trước, test đứng sau.
     started = time.perf_counter()
     data = load_data()
     number_of_train_rows = len(data["train"])
@@ -47,43 +29,30 @@ def predict(output):
     test_indices = np.arange(number_of_train_rows, len(data["titles"]))
     settings = settings_for_rules({"final": final_rule}, manifest["grid"])
 
-    # Chỉ fit cấu hình đã chọn; không cần fit 17 ứng viên không được dùng.
+    # 3. Fit các nhánh theo cấu hình đã chọn; chỉ học nhãn train.
     with threadpool_limits(limits=1):
         predictions = predict_components(data, train_indices, test_indices, settings)
+        # 4. Trộn điểm, áp ngưỡng và chuyển thành priority.
         priorities = make_priorities(predictions, final_rule)
+        # 5. Ghi kết quả theo đúng thứ tự ID test.
         save_submission(data["test"].id, priorities, output_folder / "submission.csv")
 
-    actual_hash = support.sha(output_folder / "submission.csv")
-    result = {
-        "operation": "refit_frozen_rule_on_all_train",
-        "implementation": "readable_model",
-        "source_run": config["source_run"],
-        "rule": final_rule,
-        "seconds_cache_load_and_fit_predict": time.perf_counter() - started,
-        "submission_sha256": actual_hash,
-        "matches_selected_submission": actual_hash == config["submission_sha256"],
-        "rows": len(priorities),
-        "positive": int(np.count_nonzero(priorities)),
-        "environment": support.versions(),
-        "platform": platform.platform(),
-        "processor": platform.processor(),
-        "logical_cpus": os.cpu_count(),
-        "training_threads": 1,
-        "timing_scope": "Đọc cache + fit + predict; không gồm tạo embedding, verify hoặc search.",
-    }
-    support.write_json(output_folder / "verification.json", result)
-    record_source(output_folder)
-    support.require(result["matches_selected_submission"], "CSV mới khác bản đã chốt; xem verification.json.")
-    return result
+    # 6. Kiểm chứng được đặt riêng để luồng model dễ theo dõi.
+    return validation.verify_prediction(
+        output_folder, config, final_rule, priorities, started, allow_numerical_match
+    )
 
 
 def replay(output, seed):
-    output_folder, config = prepare_run(output)
+    """Chạy lại các fold/rule đã lưu, sau đó fit toàn train; không search."""
+    # 1. Chọn lần chạy nguồn theo seed.
+    output_folder, config = validation.prepare_run(output)
     if seed == 20261111:
         source_folder = Path(config["source_run"])
     else:
         source_folder = Path(config["secondary_run"])
 
+    # 2. Đọc fold, rule và dữ liệu để tái lập đúng lần chạy nguồn.
     manifest = read_json(source_folder / "run_manifest.json")
     folds = read_json(source_folder / "fold_manifest.json")
     saved_choices = read_json(source_folder / "choices.json")
@@ -98,6 +67,7 @@ def replay(output, seed):
     score_rows = []
     started = time.perf_counter()
 
+    # 3. Mỗi outer fold: học trên fit, dự đoán và chấm trên valid.
     with threadpool_limits(limits=1):
         for fold in folds:
             fold_number = fold["fold"]
@@ -120,7 +90,7 @@ def replay(output, seed):
                 oof.loc[valid_indices, family] = priorities
             oof.loc[valid_indices, "fold"] = fold_number
 
-        # Sau đánh giá, fit toàn train để đối chiếu cả CSV của seed này.
+        # 4. Sau đánh giá, fit toàn train để đối chiếu cả CSV của seed này.
         train_indices = np.arange(len(train))
         test_indices = np.arange(len(train), len(data["titles"]))
         settings = settings_for_rules(final_rules, manifest["grid"])
@@ -129,6 +99,7 @@ def replay(output, seed):
             priorities = make_priorities(predictions, rule)
             save_submission(data["test"].id, priorities, output_folder / f"submission_{family}.csv")
 
+    # 5. Lưu submission được chọn, OOF và các bảng điểm.
     winner = max(final_rules, key=lambda family: final_rules[family]["inner_S"])
     chosen_csv = output_folder / f"submission_{winner}.csv"
     (output_folder / "submission_candidate.csv").write_bytes(chosen_csv.read_bytes())
@@ -142,24 +113,7 @@ def replay(output, seed):
     comparison["delta_vs_baseline"] = comparison.S_mean - comparison.loc["baseline", "S_mean"]
     comparison.to_csv(output_folder / "comparison.csv")
 
-    # Lưu quy tắc được dùng, đồng thời phân biệt nguồn lịch sử với code mới.
-    for filename in ["choices.json", "final_choices.json", "fold_manifest.json", "design.json"]:
-        (output_folder / filename).write_bytes((source_folder / filename).read_bytes())
-    new_manifest = dict(manifest)
-    new_manifest.update(implementation="readable_model", replay_source=source_folder.as_posix())
-    support.write_json(output_folder / "run_manifest.json", new_manifest)
-    deltas = scores.pivot(index="fold", columns="family", values="S")
-    deltas.subtract(deltas.baseline, axis=0).to_csv(output_folder / "fold_deltas.csv")
-
-    checks = {}
-    for filename in ["fold_scores.csv", "oof.csv", "submission_candidate.csv"]:
-        checks[filename] = support.sha(output_folder / filename) == support.sha(source_folder / filename)
-    result = {
-        "source_run": source_folder.as_posix(), "seed": seed, "checks": checks,
-        "seconds": time.perf_counter() - started, "environment": support.versions(),
-        "implementation": "readable_model",
-    }
-    support.write_json(output_folder / "replay_verification.json", result)
-    record_source(output_folder)
-    support.require(all(checks.values()), "Replay khác bản gốc; xem replay_verification.json.")
-    return result
+    # 6. Lưu bằng chứng và kiểm tra kết quả có khớp lần chạy gốc không.
+    return validation.verify_replay(
+        output_folder, source_folder, manifest, scores, seed, started
+    )
