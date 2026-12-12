@@ -1,10 +1,9 @@
-# CO3029 · BTL Khai phá dữ liệu
+# CO3029 · Data Mining Assignment
 
-Model dự đoán mức ưu tiên đọc bài báo từ tiêu đề. `priority = 0` nghĩa là bỏ qua, điểm dương cao hơn được đọc trước. Model đã chốt ngày 13/11/2026 với Kaggle Public **0.67610** do người dùng báo qua ảnh. Xem [REPORT.md](REPORT.md) để lấy phương pháp, kết quả và nguồn cho report nhóm.
+The model ranks research papers by reading priority using their titles. A priority of `0` means skip the paper. Higher positive values mean higher reading priority. The model was finalized on November 13, 2026, with a Kaggle Public leaderboard score of **0.67610**, as reported in a screenshot. 
+## Run on Windows
 
-## Chạy trên Windows
-
-Từ thư mục gốc repo, dùng Python 3.12. Dữ liệu và bốn file cache embedding đã có trong nhánh này.
+Run these commands from the repository root with Python 3.12. This branch includes the datasets and all four embedding cache files.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -14,9 +13,11 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe run_model.py predict --out runs/local_predict
 ```
 
-Trên Linux hoặc macOS, dùng `python3.12 -m venv .venv` và thay đường dẫn executable bằng `./.venv/bin/python`. Dự đoán mặc định yêu cầu CSV khớp byte. Nếu nền tảng khác tạo sai số số học nhỏ, `predict --allow-numerical-match` chấp nhận sai số tuyệt đối tối đa `1e-10` khi ID, quyết định chọn/bỏ và thứ tự đọc đều khớp.
+On Linux or macOS, create the virtual environment with `python3.12 -m venv .venv` and use `./.venv/bin/python` as the Python executable. By default, the generated CSV must match the saved submission byte for byte. For small numerical differences across platforms, `predict --allow-numerical-match` accepts an absolute difference of up to `1e-10` when the IDs, selection decisions, and reading order all match.
 
-`predict` fit trên toàn train và ghi `submission.csv` cùng kết quả kiểm chứng. Bản chốt có **596 ID**, trong đó **336** priority dương và **260** bằng 0. Nếu cần chạy lại validation hoặc xuất bảng từ OOF:
+`predict` fits the model on the full training set and writes `submission.csv` and the verification results. The saved submission contains **596 paper IDs**, with **336** positive priorities and **260** zero priorities.
+
+Use the following commands to replay validation or export tables from out-of-fold (OOF) predictions.
 
 ```powershell
 .\.venv\Scripts\python.exe run_model.py replay --seed 20261111 --out runs/local_replay_primary
@@ -24,17 +25,19 @@ Trên Linux hoặc macOS, dùng `python3.12 -m venv .venv` và thay đường d�
 .\.venv\Scripts\python.exe run_model.py report-assets --out runs/local_report_assets
 ```
 
-Chọn thư mục `runs/local_*` mới mỗi lần. Replay dùng folds và rule đã lưu, kiểm tra scores, OOF và submission theo SHA-256. Dự đoán mới và bảng tạo lại nằm trong các thư mục output riêng.
+Use a fresh `runs/local_*` output directory for each run. `replay` refits the model using the folds and rules saved in `fold_manifest.json`, `choices.json`, and `final_choices.json`. It verifies the fold scores, OOF predictions, and submission against the saved SHA-256 hashes. The commands write predictions and report tables to their respective output directories.
 
-## Đọc và làm phần của nhóm
+To rerun selection of the hyperparameters, ensemble weight, and selection threshold, use [`evaluate_title_focus.py`](evaluate_title_focus.py) without `--replay`. The experiment script expects `specter2_cache.zip` in the repository root. The bundled file is in `cache/`. Resolve the cache path before rerunning the search.
 
-| Phần | Bắt đầu ở đâu |
+## Team Guide
+
+| Area | Where to start |
 |---|---|
-| Model (2 người) | [model/pipeline.py](model/pipeline.py) chứa thuật toán. Đọc [model/data.py](model/data.py) để hiểu cách nạp dữ liệu và [model/workflows.py](model/workflows.py) để theo dõi predict/replay. Cấu hình chốt ở [final_model.json](config/final_model.json). |
-| EDA | [Train](train.csv), [test](test_clean.csv) và [bảng phân tích](runs/report_assets_0_67610). Từ đó làm missingness, phân bố nhãn/năm/venue, trùng tiêu đề và khác biệt train–test. |
-| Itemset/clustering và phân tích lỗi | Dùng hai CSV cho khám phá. Dùng [OOF seed chính](runs/specter2_title_focus_round19/oof.csv), cột `inner_selected`, và [bảng ví dụ lỗi](runs/report_assets_0_67610/oof_error_examples.csv) để phân tích chọn sai và bỏ sót. |
-| Metric/validation/repo | [model/evaluation.py](model/evaluation.py), [mã kiểm chứng](scripts/validation), [điểm từng fold](runs/report_assets_0_67610/fold_scores.csv) và [so sánh baseline](runs/report_assets_0_67610/local_comparison.csv). Kiểm tra lại bằng `verify` và `replay`. |
+| Model (2 team members) | [model/pipeline.py](model/pipeline.py) implements the model. See [model/data.py](model/data.py) for data loading and [model/workflows.py](model/workflows.py) for the prediction and replay workflows. The final configuration is in [final_model.json](config/final_model.json). |
+| Exploratory data analysis | Use the [training data](train.csv), [test data](test_clean.csv), and [report tables](runs/report_assets_0_67610) to examine missing values, label, year, and venue distributions, duplicate titles, and differences between the training and test sets. |
+| Error analysis (OOF) | `report-assets` joins `train.csv` with the [OOF predictions for the primary seed](runs/specter2_title_focus_round19/oof.csv) by `id`. It uses the `inner_selected` column to export [false-positive and false-negative examples](runs/report_assets_0_67610/oof_error_examples.csv) for each fold. |
+| Metrics, validation, and repository | See [model/evaluation.py](model/evaluation.py), the [verification code](scripts/validation), the [fold scores](runs/report_assets_0_67610/fold_scores.csv), and the [baseline comparison](runs/report_assets_0_67610/local_comparison.csv). Use `verify` and `replay` to check the results. |
 
-Đọc `id` dưới dạng chuỗi khi ghép dữ liệu. Hai CSV có `id`, `title`, `venue`, `year`, `authors`, `doi`. Train có thêm `Label` từ 1 đến 5. Nhóm tự điền tên, MSSV và đóng góp thực tế khi ghép report.
+Read `id` as a string when joining data. Both CSV files contain `id`, `title`, `venue`, `year`, `authors`, and `doi`. The training CSV also contains `Label`, with values from 1 to 5. When assembling the report, add each team member's name, student ID, and contributions.
 
-[CSV chốt](submissions/submission_next_067_20261113.csv) · [Bằng chứng Public](runs/kaggle_public_0_67610/feedback.json) · [Lịch sử phát triển](https://github.com/Karia17/Datamining_codex/tree/refactor/repo-by-task-20261117)
+[Final submission](submissions/submission_next_067_20261113.csv) · [Kaggle Public score evidence](runs/kaggle_public_0_67610/feedback.json) · [Development history](https://github.com/Karia17/Datamining_codex/tree/refactor/repo-by-task-20261117)
