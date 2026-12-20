@@ -1,0 +1,10 @@
+\section{Observations}
+\label{sec:observations}
+
+Chapter~\ref{chap:data-analysis} identifies three patterns relevant to personalized recommendation.
+
+\paragraph{Selective, topic-dependent preferences.} The substantial share of Label 1 papers and the concentration of domain terms such as \emph{answer set} among highly rated titles indicate that ranking alone is insufficient. A selection threshold is needed to balance relevance and coverage. The patterns reflect one reader's preferences, not scientific quality.
+
+\paragraph{Distribution shift.} The absence of ICLP in the test set and differences in venue and publication-year composition weaken the case for relying on metadata as a stable preference signal. Topic and venue may be confounded; these descriptive differences do not establish a change in the rating mechanism.
+
+\paragraph{Incomplete information.} Titles are complete, but author metadata is partly missing and DOI-field values are not always unique. Conflicting ratings for identical normalized titles also indicate a limitation of title-only prediction. Exact duplicates need grouped validation.

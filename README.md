@@ -1,6 +1,6 @@
 # CO3029 Data Mining · Paper Reading Priority
 
-[Assignment report](report/final-1.0.pdf) · [Final configuration](config/final_model.json) · [Selected submission](submissions/submission_next_067_20261113.csv) · [Validation results](runs/report_assets_0_67610/local_comparison.csv)
+[Assignment report](report/final-1.4.pdf) · [Final configuration](config/final_model.json) · [Selected submission](submissions/submission_next_067_20261113.csv) · [Validation results](runs/report_assets_0_67610/local_comparison.csv)
 
 ## 1. Project overview
 

@@ -1,0 +1,11 @@
+\section{Assumptions}
+\label{sec:assumptions}
+
+The proposed solution relies on the following assumptions, which are not established by descriptive analysis alone.
+
+\begin{enumerate}
+    \item \textbf{Preference transfer.} The reader's topical preferences learned from training titles remain sufficiently informative for unseen papers. This can be assessed through grouped cross-validation and venue-level OOF analysis. However, neither can guarantee transfer to the shifted test distribution.
+    \item \textbf{Title sufficiency and complementary representations.} Lexical features and pretrained semantic embeddings capture different aspects of title relevance. Their predictive value must be assessed by comparing the lexical/semantic baseline with the SPECTER2-augmented ensemble on the same validation partitions.
+    \item \textbf{Ordinal gain and selection.} The gain $g=(y-1)/4$ follows the evaluation definition and treats adjacent ratings as equally spaced in gain. We assume that a continuous regression score, combined with a validation-selected threshold, can approximate both the ranking and selection objectives. The assumption is assessed using relevance $Q$, coverage $R$, and their harmonic mean $S$.
+    \item \textbf{Validation representativeness.} Keeping identical normalized titles in the same fold reduces exact-duplicate leakage, but near-duplicates and shifts in venue composition may remain. Results across different development seeds provide a stability check, not an independent estimate of private leaderboard performance.
+\end{enumerate}

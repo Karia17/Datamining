@@ -1,0 +1,26 @@
+\section{Dataset Overview}
+\label{sec:dataset-overview}
+
+The dataset consists of 2,494 labeled training papers and 596 unlabeled test papers, for a total of 3,090 records. Each record contains bibliographic metadata, while the training set additionally contains a reading preference rating assigned by a single reader. Table~\ref{tab:eda-schema} summarizes the available attributes. Neither abstracts nor full-text content are provided in the input files.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Dataset attributes and availability.}
+\label{tab:eda-schema}
+\begin{tabularx}{\linewidth}{@{}lXcc@{}}
+\toprule
+Attribute & Description & Train & Test \\
+\midrule
+\texttt{id} & Unique paper record identifier & Yes & Yes \\
+\texttt{title} & Paper title & Yes & Yes \\
+\texttt{venue} & Publication venue & Yes & Yes \\
+\texttt{year} & Publication year & Yes & Yes \\
+\texttt{authors} & Author list & Yes & Yes \\
+\texttt{doi} & DOI or reference URL & Yes & Yes \\
+\texttt{Label} & Reading preference rating (1--5) & Yes & No \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The analysis uses \texttt{train.csv} and \texttt{test\_clean.csv}, the input files of the final pipeline. Preference-related statistics are calculated exclusively from training labels. Comparisons involving the test set use only its available metadata.
