@@ -1,0 +1,11 @@
+
+\section{Use of Test Metadata}
+\label{sec:test-metadata-disclosure}
+
+The predictive model uses paper titles only. It does not use venue, publication year, authors, or DOI as model features when generating paper priorities.
+
+Test titles are used to generate or retrieve the title representations required by the fitted regression models.
+
+Test paper IDs are used to match the corresponding representations to the correct paper records and to construct the final submission file.
+
+In particular, test-set venue or other metadata does not provide additional ranking context to the predictive model.

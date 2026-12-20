@@ -1,0 +1,51 @@
+\section{Inputs, Outputs and Constraints}
+\label{sec:inputs-outputs}
+
+\subsection{Inputs}
+
+Each record describes one paper with the fields \texttt{id}, \texttt{title},
+\texttt{venue}, \texttt{year}, \texttt{authors} and \texttt{doi}. The 2{,}494 training
+papers additionally carry a \texttt{Label} from 1 to 5. The 596 test papers have no
+label. Neither abstracts, full texts nor citation data are provided, so the content of
+a paper is visible mainly through its title.
+
+\subsection{Output}
+
+The output is a CSV file with the columns \texttt{id} and \texttt{priority}, with one
+row for each of the 596 test papers. A priority of 0 means that the paper is not
+recommended. A positive priority means that it is recommended, and a larger value
+places it earlier in the reading order. Only the selection and the resulting order are
+evaluated; the numerical scale of the priorities has no other meaning. Equal
+priorities are ordered by \texttt{id} in ascending \emph{string} order, so that, for
+example, \texttt{1000} precedes \texttt{979}.
+
+\subsection{Task formulation}
+
+Let $x_i$ be the metadata of paper $i$ and $y_i \in \{1,\dots,5\}$ its rating. Using
+the labelled training pairs $(x_i, y_i)$, we seek a function $f$ that assigns each
+test paper a priority $p_i = f(x_i) \geq 0$ maximising the score of
+Section~\ref{sec:evaluation-metric}. This combines two decisions: a binary one
+and a ranking of the recommended papers. It can be approached with
+classification or regression on the ratings, followed by a selection threshold.
+
+\subsection{Constraints}
+
+\begin{itemize}
+    \item \textbf{Small, single-user data.} Only 2{,}494 labelled papers are available,
+    all rated by one person, with short texts. Conclusions need not carry over to
+    other readers or research areas.
+    \item \textbf{Public/Private split.} The test set is divided into 298 Public and
+    298 Private papers, and the membership of each paper is unknown. With so few
+    papers, small differences in leaderboard score may be noise, so methods are
+    compared by cross-validation on the training data.
+    \item \textbf{No use of test labels.} Test labels must not be obtained, rebuilt,
+    annotated by hand or inferred from leaderboard feedback, and no attempt may be
+    made to identify the Public/Private membership.
+    \item \textbf{External resources.} External data and pretrained models are allowed
+    if their sources are stated and their use is explained.
+    \item \textbf{Test metadata.} Fitting unsupervised representations on test
+    metadata must be disclosed in the report.
+    \item \textbf{Method and reproducibility.} The solution must genuinely build on at
+    least one of classification, regression, clustering or itemset and association
+    rule mining, and the submitted file must be reproducible from the code.
+\end{itemize}

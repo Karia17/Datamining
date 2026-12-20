@@ -1,0 +1,13 @@
+\section{Label Distribution}
+\label{sec:label-distribution}
+
+Figure~\ref{fig:eda-labels} shows the distribution of training ratings. Label 1 is the largest category, accounting for 903 papers (36.21\%). The remaining 1,591 papers (63.79\%) have labels of at least 2 and are considered worthwhile under the evaluation metric. Labels 4 and 5 together account for 639 papers (25.62\%), and the mean rating is 2.435.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{eda_label_distribution.png}
+\caption{Distribution of reading preference labels in the training set.}
+\label{fig:eda-labels}
+\end{figure}
+
+This imbalance highlights the need to distinguish recommendation selection from ranking. Including low-rated papers may reduce relevance $Q$, whereas excluding worthwhile papers reduces coverage $R$. The recommendation threshold should therefore be selected against the combined validation score rather than imposing the observed training proportion of Label 1 on the test set.

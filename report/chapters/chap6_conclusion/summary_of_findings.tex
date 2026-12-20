@@ -1,0 +1,29 @@
+\section{Summary of Findings}
+\label{sec:summary-findings}
+
+The aim was to turn one researcher's past ratings into a reading list that selects,
+orders and covers the papers worth reading, using little more than their titles.
+
+\paragraph{Titles carry a usable preference signal.} Terms related to answer set
+programming, probabilistic reasoning and neural methods are much more common among
+highly rated papers, while proceedings and front-matter entries are rated 1 in the
+training data. A model can therefore filter and rank papers without abstracts.
+
+\paragraph{Semantic representations give a modest gain.} Adding a SPECTER2 branch to
+the ensemble of TF-IDF, MiniLM and MPNet raised the mean cross-validation score from
+about 0.647 to 0.652--0.654. The improvement appeared in both seeds, but it is small
+compared with the variation between folds.
+
+\paragraph{Relevance is the lower term of the score.} The final procedure recovers about
+77--79\% of the worthwhile papers, with a relevance of 0.56--0.57. The two values are
+on different scales: $Q$ is a weighted average gain and reaches 1 only if every
+selected paper is rated 5. For the reader, the list misses roughly one worthwhile
+paper in five and still contains some papers of little interest.
+
+\paragraph{Errors differ by topic and venue.} In the out-of-fold predictions, almost
+all papers rated 5 are selected, whereas many papers rated 2 are missed. Areas that
+the reader tends to like attract false positives, while verification and formal
+theory papers are more often missed.
+
+On the Kaggle Public leaderboard the submitted file scored 0.67610, above the
+instructor's baseline of 0.60953. The result on the Private set is not known.

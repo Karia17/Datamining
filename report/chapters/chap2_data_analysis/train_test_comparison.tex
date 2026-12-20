@@ -1,0 +1,40 @@
+\section{Train/Test Comparison}
+\label{sec:train-test}
+
+The venue distributions differ between the two splits (Figure~\ref{fig:eda-venues}). ICLP accounts for 456 training papers (18.28\%) but is absent from the test set. Conversely, CAV increases from 26.34\% of training records to 37.08\% of test records, while LICS increases from 24.22\% to 31.38\%.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{eda_venue_distribution.png}
+\caption{Relative venue distributions in the training and test sets.}
+\label{fig:eda-venues}
+\end{figure}
+
+Training ratings also vary by venue (Table~\ref{tab:eda-venue-ratings}). LPNMR, ICLP and KR have higher mean ratings than CAV and LICS. These differences describe the observed reader preferences rather than the academic quality of the venues. The shift in venue proportions suggests that a model relying heavily on venue-specific preferences may generalize poorly to the test distribution.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Venue counts and training preference statistics.}
+\label{tab:eda-venue-ratings}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Venue & Train & Test & Mean rating & Labels 4--5 \\
+\midrule
+KR & 661 & 151 & 2.73 & 33.0\% \\
+CAV & 657 & 221 & 2.12 & 17.2\% \\
+LICS & 604 & 187 & 1.94 & 11.3\% \\
+ICLP & 456 & 0 & 2.94 & 40.8\% \\
+LPNMR & 116 & 37 & 3.14 & 46.6\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Publication years range from 2016 to 2026 in training and from 2016 to 2025 in testing (Figure~\ref{fig:eda-years}). Papers published in 2023 or later account for 34.92\% of training records, compared with 21.64\% of test records. This difference indicates a temporal distribution shift in addition to the venue shift. Neither observation alone establishes a change in predictive performance.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{eda_year_distribution.png}
+\caption{Relative publication year distributions in the training and test sets.}
+\label{fig:eda-years}
+\end{figure}
