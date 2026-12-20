@@ -14,11 +14,10 @@ adapters averaged in kernel space. The standardized scores are combined, and pap
 below a threshold selected by inner cross-validation receive priority 0. Titles that are
 identical after normalization are kept in the same fold, and no test labels are used.
 
-In grouped cross-validation, the final procedure scores slightly higher than the
-baseline ensemble, and the submitted file scores above the instructor's baseline on the
-Kaggle Public leaderboard. The gain is small compared with the variation between folds,
-and design choices were made after inspecting these folds, so it should be read as
-indicative.
+In grouped cross-validation, adding SPECTER2 raised mean S on both partitions.
+The gain was small compared with the variation between folds. We used these folds
+to guide model design, so the results are development estimates. The team reported
+a Kaggle Public score of 0.67610.
 
 Titles carry a usable preference signal, but the model errs in a patterned way. It
 selects almost every paper the reader rated highest, and also many low-rated papers in
