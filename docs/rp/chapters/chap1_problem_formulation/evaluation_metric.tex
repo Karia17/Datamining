@@ -1,0 +1,71 @@
+\section{Evaluation Metric}
+\label{sec:evaluation-metric}
+
+Each rating $y$ is first converted into a gain
+\[
+    g = \frac{y-1}{4} \in \{0,\ 0.25,\ 0.5,\ 0.75,\ 1\}.
+\]
+Only papers with positive priority are recommended. They are sorted by descending
+priority, with ties broken by ascending \texttt{id} as a string, and receive ranks
+$r = 1, 2, \dots, K$.
+
+\paragraph{Relevance $Q$.} Relevance is the weighted average gain of the recommended
+papers,
+\[
+    Q = \frac{\sum_{r=1}^{K} w_r\, g_r}{\sum_{r=1}^{K} w_r},
+    \qquad w_r = \frac{1}{\log_2(r+1)},
+\]
+where $g_r$ is the gain of the paper at rank $r$. Earlier positions weigh more, which
+rewards placing the best papers first. A recommended paper with rating 1 adds nothing
+to the numerator but still adds its weight to the denominator, so it lowers $Q$.
+
+\paragraph{Coverage $R$.} Coverage is the recall of the worthwhile papers, defined as
+those rated 2 or higher:
+\[
+    R = \frac{\text{number of recommended papers with } y \geq 2}
+             {\text{number of papers with } y \geq 2}.
+\]
+Order does not affect $R$, and ratings 2 to 5 count equally. In the training data,
+1{,}591 of the 2{,}494 papers are worthwhile in this sense.
+
+\paragraph{Score $S$.} The final score is the harmonic mean
+\[
+    S = \frac{2QR}{Q+R},
+\]
+with $S = 0$ if no paper is recommended. The harmonic mean is pulled towards the
+smaller of the two values, so a list must be both relevant and reasonably complete.
+For instance, $Q = 0.80$ and $R = 0.60$ give $S \approx 0.6857$, below their
+arithmetic mean of 0.70.
+
+\subsection{Worked example}
+
+Consider four papers A, B, C and D with ratings 5, 1, 3 and 2, that is, gains 1, 0,
+0.5 and 0.25. Table~\ref{tab:metric-example} compares two reading lists.
+
+\begin{table}[H]
+\centering
+\caption{Effect of the selection on $Q$, $R$ and $S$.}
+\label{tab:metric-example}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Reading list & $Q$ & $R$ & $S$ \\
+\midrule
+A, B, C & 0.587 & 0.667 & 0.624 \\
+A, C, D & 0.676 & 1.000 & 0.807 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first list recommends the rating-1 paper B and misses D, which lowers both $Q$ and
+$R$. The second list contains exactly the three worthwhile papers in order of rating.
+Even then $Q$ is below 1, because $Q$ averages the gains themselves and is not
+normalised by the best achievable ordering.
+
+\subsection{Consequences for the solution}
+
+The metric has two practical consequences. First, recommended papers should be ordered
+by the expected gain $\mathbb{E}[(y-1)/4]$ rather than only by the most probable
+rating. Second, the boundary between recommended and excluded papers directly trades
+$Q$ against $R$, so it should be chosen on validation data by the score $S$ itself.
+$Q$ and $R$ are also reported separately, since the same $S$ can result from quite
+different reading lists.

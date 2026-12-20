@@ -1,0 +1,221 @@
+\section{Frequent Itemset Mining and Association Analysis}
+\label{sec:frequent-itemset-mining}
+
+\subsection{Setup}
+\label{subsec:itemset-setup}
+
+Titles were cleaned by HTML unescaping and whitespace normalization (\texttt{clean\_title}),
+then lowercased and tokenized with the pattern \texttt{[a-z][a-z0-9-]\{1,\}}. English
+and academic stopwords were removed, including terms such as \emph{using}, \emph{based},
+\emph{approach}, \emph{analysis}, \emph{framework}, \emph{method}, and \emph{system}.
+Regular plurals were lightly normalized (for example, \emph{programs} to \emph{program},
+\emph{models} to \emph{model}, \emph{logics} to \emph{logic}, and \emph{sets} to
+\emph{set}). Itemsets and association rules were mined with Eclat/Apriori over three
+transaction collections:
+
+\begin{itemize}
+    \item \textbf{Joint corpus} ($N=3{,}090$): title keywords and venue; minimum support
+    20 for keyword-only itemsets and 15 for keyword--venue rules.
+    \item \textbf{Training preference} ($N=2{,}494$): title keywords and venue, with
+    consequents \texttt{pref:worthwhile} (Label $\geq 2$) or \texttt{pref:skip}
+    (Label $=1$); minimum support 15.
+    \item \textbf{OOF error patterns} ($N=2{,}494$): title keywords and venue, with
+    consequents \texttt{err:FP} or \texttt{err:FN}; minimum support 5.
+\end{itemize}
+
+\subsection{Frequent Keyword Itemsets}
+\label{subsec:frequent-keyword-itemsets}
+
+With minimum support 20 in the joint corpus, 124 distinct one-itemsets were frequent.
+The most frequent are shown in Table~\ref{tab:frequent-keyword-singletons}. There were
+also 74 frequent two-itemsets and 92 frequent three-itemsets. Selected examples in
+Table~\ref{tab:frequent-keyword-pairs} show both research-topic co-occurrence and
+metadata/front-matter patterns.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Most frequent keyword one-itemsets in the joint corpus ($N=3{,}090$).}
+\label{tab:frequent-keyword-singletons}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Keyword & Count & Support \\
+\midrule
+logic & 404 & 13.07\% \\
+programming & 207 & 6.70\% \\
+model & 203 & 6.57\% \\
+reasoning & 191 & 6.18\% \\
+set & 170 & 5.50\% \\
+verification & 169 & 5.47\% \\
+program & 163 & 5.28\% \\
+answer & 147 & 4.76\% \\
+probabilistic & 132 & 4.27\% \\
+synthesis & 124 & 4.01\% \\
+learning & 121 & 3.92\% \\
+semantics & 101 & 3.27\% \\
+argumentation & 99 & 3.20\% \\
+knowledge & 94 & 3.04\% \\
+theory & 94 & 3.04\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Selected frequent keyword itemsets in the joint corpus ($N=3{,}090$).}
+\label{tab:frequent-keyword-pairs}
+\begin{tabular}{@{}p{0.69\textwidth}rr@{}}
+\toprule
+Itemset & Count & Support \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Research-topic patterns}} \\
+\{answer, set\} & 145 & 4.69\% \\
+\{answer, set, programming\} & 100 & 3.24\% \\
+\{logic, programming\} & 85 & 2.75\% \\
+\{neural, network\} & 56 & 1.81\% \\
+\{model, checking\} & 50 & 1.62\% \\
+\{logic, program\} & 39 & 1.26\% \\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{Metadata/front-matter patterns}} \\
+\{conference, international\} & 63 & 2.04\% \\
+\{proceedings, international\} & 62 & 2.01\% \\
+\{conference, proceedings, international\} & 59 & 1.91\% \\
+\{th, proceedings, international\} & 51 & 1.65\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Keyword--Venue Association Rules}
+\label{subsec:keyword-venue-rules}
+
+Among selected high-lift rules (minimum support 15), several keyword patterns were
+strongly associated with particular venue labels. Table~\ref{tab:keyword-venue-rules}
+reports support as a share of the full joint corpus; confidence is the share of
+antecedent transactions containing the consequent.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Selected keyword--venue association rules ($N=3{,}090$).}
+\label{tab:keyword-venue-rules}
+\begin{tabular}{@{}p{0.37\textwidth}lrrr@{}}
+\toprule
+Antecedent & Consequent & Support & Confidence & Lift \\
+\midrule
+\{prolog\} & venue:iclp & 0.65\% (20) & 95.2\% (20/21) & 6.45 \\
+\{logic, programming\} & venue:iclp & 2.10\% (65) & 76.5\% (65/85) & 5.18 \\
+\{logic, program\} & venue:iclp & 0.81\% (25) & 64.1\% (25/39) & 4.34 \\
+\{programming, set\} & venue:iclp & 1.97\% (61) & 61.0\% (61/100) & 4.13 \\
+\{answer, programming\} & venue:iclp & 1.97\% (61) & 61.0\% (61/100) & 4.13 \\
+\{asp\} & venue:iclp & 1.55\% (48) & 57.8\% (48/83) & 3.92 \\
+\{theory, type\} & venue:lics & 1.04\% (32) & 100.0\% (32/32) & 3.91 \\
+\{categories\} & venue:lics & 0.55\% (17) & 100.0\% (17/17) & 3.91 \\
+\{answer, set\} & venue:iclp & 2.69\% (83) & 57.2\% (83/145) & 3.88 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Preference Association Rules}
+\label{subsec:preference-association-rules}
+
+The worthwhile and skip consequents had base rates of 63.79\% and 36.21\%,
+respectively. The strongest selected rules are listed in
+Table~\ref{tab:preference-rules}; counts are antecedent transactions supporting the
+consequent, and lift is relative to the corresponding base rate. The
+\{answer, set\} rule also has support 4.97\% (124 of 2,494 transactions).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Selected preference association rules ($N=2{,}494$; minimum support 15).}
+\label{tab:preference-rules}
+\begin{tabular}{@{}p{0.48\textwidth}lrr@{}}
+\toprule
+Antecedent & Consequent & Count / confidence & Lift \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Worthwhile (base rate 63.79\%)}} \\
+\{probabilistic, venue:kr\} & pref:worthwhile & 26/26 (100.0\%) & 1.57 \\
+\{logic, probabilistic\} & pref:worthwhile & 24/24 (100.0\%) & 1.57 \\
+\{programming, venue:kr\} & pref:worthwhile & 21/21 (100.0\%) & 1.57 \\
+\{answer, venue:kr\} & pref:worthwhile & 21/21 (100.0\%) & 1.57 \\
+\{asp, venue:lpnmr\} & pref:worthwhile & 17/17 (100.0\%) & 1.57 \\
+\{answer, program\} & pref:worthwhile & 16/16 (100.0\%) & 1.57 \\
+\{program, set\} & pref:worthwhile & 16/16 (100.0\%) & 1.57 \\
+\{network, neural\} & pref:worthwhile & 39/40 (97.5\%) & 1.53 \\
+\{answer, set\} & pref:worthwhile & 124/128 (96.9\%) & 1.52 \\
+\addlinespace
+\multicolumn{4}{@{}l}{\emph{Skip (base rate 36.21\%)}} \\
+\{conference\} & pref:skip & 58/58 (100.0\%) & 2.76 \\
+\{proceedings\} & pref:skip & 56/56 (100.0\%) & 2.76 \\
+\{th\} & pref:skip & 51/51 (100.0\%) & 2.76 \\
+\{july\} & pref:skip & 39/39 (100.0\%) & 2.76 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 100\%-skip rules involving \emph{conference}, \emph{proceedings}, \emph{th}, and
+\emph{july} are consistent with DBLP proceedings-volume headers and front-matter
+entries being labeled as skip. A broader metadata pattern,
+\texttt{\textbackslash b(proceedings|conference|front matter|preface|table of
+contents|symposium)\textbackslash b}, matches all 77 of 77 Label $=1$ rows in
+\texttt{train.csv}; it also flags 14 rows in \texttt{test\_clean.csv}. The test-set
+matches are pattern detections, not independently verified labels.
+
+\subsection{OOF Error Association Rules}
+\label{subsec:oof-error-rules}
+
+Among the out-of-fold predictions, \texttt{err:FP} had a base rate of 10.14\%
+($n=253$) and \texttt{err:FN} a base rate of 14.55\% ($n=363$). Here,
+\texttt{err:FP} denotes a Label $=1$ paper that was selected, and \texttt{err:FN} a
+Label $\geq 2$ paper that was excluded. Tables~\ref{tab:oof-fp-rules} and
+\ref{tab:oof-fn-rules} show selected rules with minimum support 5.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Selected OOF false-positive association rules ($N=2{,}494$; minimum support 5).}
+\label{tab:oof-fp-rules}
+\begin{tabular}{@{}p{0.39\textwidth}lrr@{}}
+\toprule
+Antecedent & Consequent & Count / confidence & Lift \\
+\midrule
+\{datalog, venue:kr\} & err:FP & 5/10 (50.0\%) & 4.93 \\
+\{semantic\} & err:FP & 5/15 (33.3\%) & 3.29 \\
+\{path\} & err:FP & 5/17 (29.4\%) & 2.90 \\
+\{datalog\} & err:FP & 5/18 (27.8\%) & 2.74 \\
+\{control\} & err:FP & 5/19 (26.3\%) & 2.59 \\
+\{quantitative\} & err:FP & 6/23 (26.1\%) & 2.57 \\
+\{learning, venue:cav\} & err:FP & 8/33 (24.2\%) & 2.39 \\
+\{belief, venue:kr\} & err:FP & 8/34 (23.5\%) & 2.32 \\
+\{multi-agent\} & err:FP & 6/27 (22.2\%) & 2.19 \\
+\{epistemic\} & err:FP & 7/36 (19.4\%) & 1.92 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Selected OOF false-negative association rules ($N=2{,}494$; minimum support 5).}
+\label{tab:oof-fn-rules}
+\begin{tabular}{@{}p{0.39\textwidth}lrr@{}}
+\toprule
+Antecedent & Consequent & Count / confidence & Lift \\
+\midrule
+\{first-order, venue:kr\} & err:FN & 7/10 (70.0\%) & 4.81 \\
+\{algorithm, venue:lics\} & err:FN & 5/8 (62.5\%) & 4.29 \\
+\{algebras, venue:lics\} & err:FN & 6/11 (54.5\%) & 3.75 \\
+\{pushdown\} & err:FN & 6/11 (54.5\%) & 3.75 \\
+\{timed\} & err:FN & 8/17 (47.1\%) & 3.23 \\
+\{bounded, venue:lics\} & err:FN & 7/15 (46.7\%) & 3.21 \\
+\{termination\} & err:FN & 6/13 (46.2\%) & 3.17 \\
+\{game, stochastic\} & err:FN & 6/13 (46.2\%) & 3.17 \\
+\{automata, venue:lics\} & err:FN & 11/28 (39.3\%) & 2.70 \\
+\{checking, venue:cav\} & err:FN & 12/40 (30.0\%) & 2.06 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These rules describe associations in the analyzed cohorts and do not by themselves
+establish that a keyword or venue causes a preference label or prediction error.

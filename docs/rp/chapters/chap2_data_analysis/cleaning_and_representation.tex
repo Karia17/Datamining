@@ -1,0 +1,15 @@
+\section{Cleaning and Representation Decisions}
+\label{sec:cleaning}
+
+% TODO: List each cleaning or representation decision together with the evidence that
+% motivated it.
+The data audit and exploratory findings motivate the following decisions for the final pipeline:
+
+\begin{itemize}
+    \item \textbf{Title normalization:} HTML entities are decoded and consecutive whitespace is collapsed using \texttt{clean\_title()} in \texttt{model/data.py}. This changes 42 training titles and none in the already-cleaned test file.
+    \item \textbf{Duplicate control:} Identical normalized title keys are assigned to the same validation fold. Records are retained, including those with conflicting labels, rather than selecting a preferred rating.
+    \item \textbf{Text representation:} Word-level TF-IDF captures topical terminology, character n-grams capture lexical variations, and pretrained MiniLM, MPNet and SPECTER2 embeddings provide complementary semantic representations. TF-IDF vocabularies are fitted on the training partition of each fold.
+    \item \textbf{Metadata exclusion:} The final model uses titles only. Venue and year distributions differ between splits, author information is incomplete, and repeated DOI-field values are ambiguous. These fields are retained for exploratory analysis but not used as final predictive features.
+\end{itemize}
+
+The EDA provides a rationale for these choices; the predictive advantage of the selected title-only ensemble must be assessed through validation. The subsequent frequent itemset and clustering analyses examine additional patterns for interpretation, not as direct features of the final submission model. Detailed implementation is presented in Section~\ref{sec:preprocessing}.

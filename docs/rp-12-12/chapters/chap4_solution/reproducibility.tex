@@ -1,0 +1,72 @@
+\section{Reproducibility}
+\label{sec:reproducibility}
+
+The project uses Python 3.12. Dependencies are pinned in \texttt{requirements.txt}.
+
+Run the following commands from the project root in Windows PowerShell to reproduce the environment and verify the stored inputs and results.
+
+\subsection{Environment Setup and Verification}
+
+\paragraph{Create a virtual environment.}
+
+\begin{verbatim}
+py -3.12 -m venv .venv
+\end{verbatim}
+
+\paragraph{Install the dependencies.}
+
+\begin{verbatim}
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+\end{verbatim}
+
+\paragraph{Verify the stored inputs and results.}
+
+\begin{verbatim}
+.\.venv\Scripts\python.exe run_model.py verify
+\end{verbatim}
+
+\paragraph{Run the test suite.}
+
+\begin{verbatim}
+.\.venv\Scripts\python.exe run_model.py test
+\end{verbatim}
+
+\subsection{Generating the Final Prediction}
+
+Fit the frozen final rule using all available training data and generate a submission file:
+
+\begin{verbatim}
+.\.venv\Scripts\python.exe run_model.py predict --out runs/local_predict
+\end{verbatim}
+
+Use a new output directory under \texttt{runs/} for each execution. By default, the prediction process checks the generated CSV against the saved submission.
+
+If a different execution environment introduces small numerical differences, the following command allows an absolute numerical tolerance of \(10^{-10}\), provided that the selected papers and their ranking order still match:
+
+\begin{verbatim}
+.\.venv\Scripts\python.exe run_model.py predict `
+    --allow-numerical-match `
+    --out runs/local_predict_numerical_match
+\end{verbatim}
+
+This option is supported by the \texttt{predict} command.
+
+\subsection{Replaying a Saved Validation Run}
+
+Replay a previously saved validation run with:
+
+\begin{verbatim}
+.\.venv\Scripts\python.exe run_model.py replay `
+    --seed 20261111 `
+    --out runs/local_replay_primary
+\end{verbatim}
+
+The replay process reuses the saved folds and selected rules. It recomputes the outer-fold predictions and validation scores, then refits the saved final rule using all available training data; it does not repeat the inner-fold search. Specify a new output directory for each execution to avoid overwriting existing results.
+
+\subsection{Verification and Environment Information}
+
+The replay process writes its results and verification information to the specified output directory, including \texttt{replay\_verification.json}.
+
+Environment and package-version information is recorded in \texttt{verification.json} for prediction and verification runs.
+
+These files provide information for checking the execution environment and the consistency of the generated results.

@@ -1,0 +1,109 @@
+\section{Reproducibility}
+\label{sec:reproducibility}
+
+The primary experiment uses seed \texttt{20261111}. A secondary replay
+uses seed \texttt{20261113}. The implementation is organized to allow the
+submitted priorities to be reproduced from the repository.
+
+The experiments were run with Python 3.12.10 on Windows 11. The package
+versions are recorded in \texttt{requirements.txt} and include NumPy
+2.3.5, pandas 2.2.3, SciPy 1.17.0, scikit-learn 1.8.0, ONNX Runtime
+1.23.2, Tokenizers 0.22.2, and threadpoolctl 3.6.0.
+
+From the repository root, the environment can be created and initialized
+with:
+
+\begin{verbatim}
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+\end{verbatim}
+
+On Linux or macOS, the corresponding commands are:
+
+\begin{verbatim}
+python3.12 -m venv .venv
+./.venv/bin/python -m pip install -r requirements.txt
+\end{verbatim}
+
+The repository contains \texttt{train.csv}, \texttt{test\_clean.csv}, and
+the cached embedding files required for prediction.
+
+The submitted priorities can be generated using:
+
+\begin{verbatim}
+.\.venv\Scripts\python.exe run_model.py verify
+.\.venv\Scripts\python.exe run_model.py test
+.\.venv\Scripts\python.exe run_model.py predict ^
+    --out runs/local_predict
+\end{verbatim}
+
+The \texttt{predict} command refits the frozen rule on all 2,494 training
+rows and generates \texttt{submission.csv}. The submitted submission
+contains 596 test papers: 336 have positive priorities and 260 have
+priority zero.
+
+The frozen rule is stored in \texttt{config/final\_model.json}. Its main
+settings are:
+
+\begin{itemize}
+    \item model family: \texttt{title\_only};
+    \item baseline weight: $0.5$;
+    \item SPECTER2 weight: $0.5$;
+    \item selection threshold: $-0.3$;
+    \item primary seed: \texttt{20261111};
+    \item secondary seed: \texttt{20261113}.
+\end{itemize}
+
+The out-of-fold procedure can be replayed with:
+
+\begin{verbatim}
+.\.venv\Scripts\python.exe run_model.py replay ^
+    --seed 20261111 --out runs/local_replay_primary
+
+.\.venv\Scripts\python.exe run_model.py replay ^
+    --seed 20261113 --out runs/local_replay_secondary
+\end{verbatim}
+
+Each replay uses five outer folds and three inner folds for each outer
+training set. Titles normalized to the same value are kept in the same
+fold. Replayed fold scores, out-of-fold predictions, and submissions are
+verified against saved manifests using SHA-256 hashes.
+
+The report assets can be generated with:
+
+\begin{verbatim}
+.\.venv\Scripts\python.exe run_model.py report-assets ^
+    --out runs/local_report_assets
+\end{verbatim}
+
+A new output directory should be selected for every replay or report
+generation run. Saved results should not be modified while reproducing
+a stored result.
+
+The main reproducibility files are:
+
+\begin{itemize}
+    \item \texttt{runs/specter2\_title\_focus\_round19/choices.json};
+    \item \texttt{runs/specter2\_title\_focus\_round19/final\_choices.json};
+    \item \texttt{runs/specter2\_title\_focus\_round19/run\_manifest.json};
+    \item \texttt{runs/specter2\_title\_focus\_round19/fold\_manifest.json};
+    \item \texttt{runs/specter2\_title\_focus\_round19/oof.csv};
+    \item \texttt{runs/project\_handoff\_20261113/refit/verification.json};
+    \item \texttt{runs/project\_handoff\_20261113/replay\_primary/replay\_verification.json}.
+\end{itemize}
+
+The manifests record input hashes, embedding-cache hashes, package
+versions, Python version, selected rules, and replay verification results.
+The submitted CSV can be checked against the recorded SHA-256 value:
+
+\[
+80ad8ac82e59291762793ec4c9fba771ea4272a0237c4b83b8cf65496867f63d.
+\]
+
+Minor numerical differences may occur on another operating system or
+hardware configuration. An alternative-platform replay can use
+\texttt{--allow-numerical-match} when the IDs, selected/excluded decisions,
+and ranking order match and the maximum numerical difference is at most
+$10^{-10}$.
+% TODO: Commands, random seeds and environment (details in the GitHub README), so the
+% submitted priorities can be regenerated.

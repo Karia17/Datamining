@@ -1,0 +1,62 @@
+\section{Preprocessing and Representation}
+\label{sec:preprocessing}
+
+The paper titles are cleaned before feature extraction. HTML entities are
+decoded, whitespace is normalized, and a \texttt{clean\_title} field is
+generated. The same preprocessing procedure is applied consistently to
+training and test titles.
+
+Identical titles after normalization are grouped using the paper ID.
+This grouping is used during validation to prevent near-duplicate titles
+from appearing in both the training and validation partitions.
+
+The following representations are considered:
+
+\begin{itemize}
+    \item \textbf{Word TF-IDF features:} Word unigrams capture scientific
+    terminology and frequently occurring concepts.
+
+    \item \textbf{Character TF-IDF features:} Character n-grams of length
+    three to five capture abbreviations, tool names, misspellings, and
+    morphological variations.
+
+    \item \textbf{MiniLM embeddings:} \texttt{all-MiniLM-L6-v2} represents
+    each title by a 384-dimensional vector.
+
+    \item \textbf{MPNet embeddings:} \texttt{all-mpnet-base-v2} represents
+    each title by a 768-dimensional vector.
+
+    \item \textbf{SPECTER2 embeddings:} The proximity and regression
+    adapters produce two 768-dimensional vectors. These vectors are
+    concatenated into a 1,536-dimensional representation.
+\end{itemize}
+
+The TF-IDF vectors are constructed from word and character features:
+
+\[
+X_{\text{TF-IDF}}
+=
+[X_{\text{word}},X_{\text{character}}].
+\]
+
+The TF-IDF word vocabulary is limited to 30,000 features, whereas the
+character vocabulary is limited to 40,000 features. Word features use
+minimum document frequency $1$, and character features use minimum
+document frequency $2$. Sublinear term-frequency scaling is enabled for
+both vectorizers.
+
+The SPECTER2 vectors are L2-normalized before kernel computation. For the
+TF-IDF, MiniLM, and MPNet branches, the output predictions are standardized
+using statistics calculated only from training predictions:
+
+\[
+z(x)=
+\frac{\hat{y}(x)-\mu_{\text{train}}}
+{\sigma_{\text{train}}+\epsilon},
+\]
+
+where $\mu_{\text{train}}$ and $\sigma_{\text{train}}$ are the mean and
+standard deviation of the corresponding branch on the training fold.
+This places the branches on comparable scales before ensemble averaging.
+% TODO: Cleaning steps, text representation (for example TF-IDF or embeddings), and the
+% encoding of venue, year and authors.

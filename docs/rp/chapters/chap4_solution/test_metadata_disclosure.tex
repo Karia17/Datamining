@@ -1,0 +1,36 @@
+\section{Use of Test Metadata}
+\label{sec:test-metadata}
+
+The venue, year, author, and DOI fields are used for exploratory analysis,
+fairness analysis, venue-level evaluation, and domain-shift analysis.
+These fields are not included as direct model features in the TF-IDF or
+embedding pipelines.
+
+Venue and year are therefore not used to create separate test rules or
+venue-specific thresholds. No test label or test prediction is used to
+adjust the model during cross-validation or final submission generation.
+
+Test metadata is still useful for post-hoc interpretation. Venue-level
+OOF predictions can be grouped to identify systematic behavior in CAV,
+LICS, KR, ICLP, and LPNMR papers. Year and venue can also help detect
+structural differences between the training and test distributions.
+
+A front-matter and proceedings pattern is used as an explicit metadata
+analysis rule:
+
+\[
+\texttt{\textbackslash b(proceedings|conference|front\ matter|preface|table\ of\ contents|symposium)\textbackslash b}.
+\]
+
+In the training data, this pattern identifies 77 rows, all labeled $1$.
+It also identifies 14 rows in the test data. These test matches are
+reported as pattern detections rather than assigned labels. They are not
+used to overwrite model predictions or modify the test submission.
+
+Duplicate-title groups in the training data are also retained for error
+analysis. If duplicate normalized titles receive different labels, their
+inconsistent labels are reported as a limitation rather than removed
+through a label-selection rule. The model may nevertheless rank all rows
+correctly when using the remaining title and venue context.
+% TODO: Disclose any unsupervised use of test metadata (for example fitting TF-IDF,
+% embeddings or clustering on train and test together).

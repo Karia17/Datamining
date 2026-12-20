@@ -1,0 +1,29 @@
+\section{Missing Values and Duplicates}
+\label{sec:missing-duplicates}
+
+% TODO: Missing authors, venue and doi values; duplicate or near-duplicate titles; the
+% different forms of doi values (real DOI versus other URLs).
+Table~\ref{tab:eda-quality} summarizes the data-quality checks. Author information is the only missing input attribute, affecting 192 training and 41 test records. Titles, venues, years, identifiers, and DOI-field values are complete; all training labels are valid. Paper IDs are unique within each split and do not overlap across splits.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Data-quality audit of the model input files.}
+\label{tab:eda-quality}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Measure & Train & Test \\
+\midrule
+Records & 2,494 & 596 \\
+Missing authors & 192 (7.70\%) & 41 (6.88\%) \\
+Missing ID, title, venue, year or DOI & 0 & 0 \\
+Duplicate IDs & 0 & 0 \\
+Records in normalized duplicate-title groups & 16 & 0 \\
+Records with repeated DOI-field values & 49 & 2 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Title grouping uses the \texttt{group\_key()} function in \texttt{optimize\_ensemble.py}, which applies HTML decoding, whitespace normalization, Unicode NFKC normalization, case folding and replacement of non-word characters. Six duplicate-title groups contain 16 training records; two groups have inconsistent labels. No normalized title keys overlap between train and test. Grouping identical keys within the same validation fold reduces exact-duplicate leakage, although it does not guarantee that near-duplicate titles are always assigned to the same fold.
+
+The \texttt{doi} field contains 1,458 DOI strings and 1,036 URLs in training, compared with 359 DOI strings and 237 URLs in testing. Three URL values occur in both splits and correspond to four test records. One CEUR URL is shared by 25 training records with different titles. Consequently, repeated DOI-field values do not necessarily identify duplicate papers, and are not used to transfer labels or deduplicate records automatically.

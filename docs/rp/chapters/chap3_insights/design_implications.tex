@@ -1,0 +1,18 @@
+\section{Implications for Design}
+\label{sec:design-implications}
+
+% TODO: For each finding, state which design choice in the solution chapter it motivates
+% and what result would confirm it.
+The preceding observations motivate the following design decisions, implemented in Chapter~\ref{chap:solution} and assessed in Chapter~\ref{chap:evaluation}.
+
+\paragraph{Regression with a separate selection threshold.}
+Because ratings express ordered preferences and the task rewards both relevance and coverage, the final pipeline predicts continuous scores using supervised regression rather than treating the five ratings as unrelated classes. The SPECTER2 branch additionally tests a worthwhile bonus to increase the distinction between Label 1 and Labels 2--5. The ensemble threshold is chosen by inner validation to maximize $S$, rather than fixing the selected proportion to match the training label distribution (Section~\ref{sec:ranking-threshold}). The expected benefit is a better balance between $Q$ and $R$.
+
+\paragraph{Title-only lexical and semantic ensemble.}
+The completeness of titles, topical keyword patterns, and differences in metadata distributions motivate using normalized titles as the sole predictive input. Word and character TF-IDF provide lexical signals, while MiniLM, MPNet and SPECTER2 provide semantic representations. Ridge regression and RBF support vector regression form complementary scoring branches, whose outputs are standardized using training predictions before combination (Section~\ref{sec:models}). The relevant comparison is the gain from adding SPECTER2 to the existing three-branch baseline under the same validation protocol; this comparison does not isolate the effect of excluding metadata.
+
+\paragraph{Leakage control and diagnostic analysis.}
+Exact normalized-title groups are kept together during validation. TF-IDF vocabularies, regression models, kernel widths and score-normalization statistics are fitted or calculated on the corresponding training partition. Venue, year, authors and DOI are retained for descriptive analysis, not used as final predictive features. The itemset rules and jointly clustered train--test embeddings support interpretation of topic distributions and OOF errors; neither cluster assignments nor association rules are used to override submission priorities. In particular, the 14 test records matching the front-matter pattern are not assigned labels by that rule (Section~\ref{sec:test-metadata}).
+
+\paragraph{Evidence and remaining limitations.}
+The recorded development results support the ensemble extension: mean $S$ increases from 0.64697 to 0.65377 for seed 20261111 and from 0.64680 to 0.65223 for seed 20261113. However, both seeds informed development, and the comparisons do not demonstrate that a title-only model is superior to every metadata-based alternative. The thematic OOF error patterns motivate future investigation of selection calibration, rather than unvalidated cluster-specific thresholds. Chapter~\ref{chap:evaluation} presents the detailed evaluation and error analysis.

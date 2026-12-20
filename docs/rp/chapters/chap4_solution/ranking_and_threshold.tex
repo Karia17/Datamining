@@ -1,0 +1,90 @@
+\section{Ranking and Selection Threshold}
+\label{sec:ranking-threshold}
+
+The final score $z_i$ is used both to rank and to select papers.
+A paper is selected when
+
+\[
+\text{selected}_i=
+\begin{cases}
+1,&z_i\geq\tau,\\
+0,&z_i<\tau,
+\end{cases}
+\]
+
+where $\tau$ is a threshold selected during cross-validation.
+
+Selected papers receive a priority in the range $(0,10]$:
+
+\[
+\text{priority}_i=
+10\cdot
+\frac{1}{
+1+\exp(-z_i)
+}.
+\]
+
+Papers below the threshold receive priority $0$ and are excluded from
+the ranked reading list. This sigmoid transformation preserves the
+ordering of the final scores while producing a bounded and interpretable
+priority range.
+
+Candidate thresholds are tested from $-0.6$ to $0.0$ in increments of
+$0.1$. The threshold is selected by inner cross-validation and is not
+taken from test labels or public leaderboard feedback.
+
+After priority assignment, papers are sorted by descending priority.
+When priorities are tied, paper IDs are sorted in ascending string order.
+This deterministic tie-breaking rule ensures a stable and reproducible
+ranking.
+
+For a paper at rank $r$, relevance is weighted by
+
+\[
+w_r=
+\frac{1}{\log_2(r+1)},
+\]
+
+with the first rank corresponding to $r=1$.
+
+The total relevance $Q$ is
+
+\[
+Q=
+\sum_{i}
+\frac{g_i}{
+\log_2(r_i+1)
+},
+\]
+
+where $g_i$ is the gain of the paper and $r_i$ is its rank.
+
+The coverage $R$ is
+
+\[
+R=
+\frac{
+\text{number of selected worthwhile papers}
+}{
+\text{total number of worthwhile papers}
+}.
+\]
+
+The final ranking metric is the harmonic mean of $Q$ and $R$:
+
+\[
+S=
+\frac{2QR}{Q+R}.
+\]
+
+A harmonic mean is used so that both relevance and coverage contribute
+to model selection. A model that selects only a few high-gain papers may
+achieve high relevance but low coverage and therefore receive a lower
+$S$ score.
+
+The inner cross-validation score is the mean $S$ across inner folds.
+The selected model, ensemble weight, and threshold are the combination
+with the highest mean inner $S$. The final rule is refitted on the complete
+training set and applied once to the test set.
+% TODO: How scores become priorities, and how the cut-off for priority 0 is chosen on
+% validation data.

@@ -1,0 +1,35 @@
+\section{Approach Overview}
+\label{sec:approach-overview}
+
+The proposed solution is formulated as a learning-to-rank problem.
+Each paper is assigned a continuous priority value instead of receiving
+only a discrete preference label. The priority determines whether a paper
+should be selected and, if selected, where it appears in the ranked
+reading list.
+
+The input consists of the paper title and optional metadata used for
+evaluation and error analysis. Training labels $y \in \{1,2,3,4,5\}$ are
+converted into gains
+
+\[
+g=\frac{y-1}{4}.
+\]
+
+Thus, label $1$ corresponds to gain $0$, while label $5$ corresponds to
+gain $1$. Labels $2$--$5$ are considered worthwhile, whereas label $1$ is
+considered not worthwhile.
+
+The system combines lexical and semantic representations. The baseline
+uses TF-IDF features together with MiniLM and MPNet embeddings. The final
+solution additionally integrates SPECTER2 embeddings. All components
+produce scores on the training data, after which the scores are normalized
+and combined. The combined score is filtered using a learned threshold and
+converted into a priority value.
+
+The main design principle is to improve semantic ranking while minimizing
+leakage. Vocabulary construction, model fitting, normalization statistics,
+kernel parameters, threshold selection, and ranking decisions are based
+only on the corresponding training observations in each validation fold.
+% TODO: The approach taught in class used as the foundation (classification, regression,
+% clustering or itemset-based recommendation) and how it produces the final priorities.
+% Describe the pipeline from raw data to id,priority.

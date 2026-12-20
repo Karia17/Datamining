@@ -1,0 +1,31 @@
+\section{Title Text Characteristics}
+\label{sec:title-text}
+
+% TODO: Title length, frequent terms, and terms that distinguish highly rated papers from
+% rating-1 papers.
+After title normalization, length was measured in whitespace-separated tokens. Both splits have a median length of eight tokens and an interquartile range of six to ten tokens. Mean lengths are 8.41 tokens in training and 8.26 in testing, with maximum lengths of 52 and 37, respectively. The short text sequences motivate the use of both lexical and semantic representations.
+
+To examine the association between title vocabulary and rating intensity, unigrams and bigrams were extracted from cleaned training titles using \texttt{CountVectorizer} with English stopword removal and binary term presence. Table~\ref{tab:eda-title-terms} compares the percentage of papers containing selected terms in the lowest rating group (Label 1) and the highest rating group (Labels 4--5).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Selected title terms by training rating group.}
+\label{tab:eda-title-terms}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Term or phrase & Label 1 ($n=903$) & Labels 4--5 ($n=639$) \\
+\midrule
+answer set & 4 (0.4\%) & 98 (15.3\%) \\
+set programming & 3 (0.3\%) & 74 (11.6\%) \\
+probabilistic & 10 (1.1\%) & 61 (9.5\%) \\
+asp & 3 (0.3\%) & 59 (9.2\%) \\
+neural & 2 (0.2\%) & 39 (6.1\%) \\
+verification & 49 (5.4\%) & 20 (3.1\%) \\
+proceedings & 56 (6.2\%) & 0 (0.0\%) \\
+conference & 58 (6.4\%) & 0 (0.0\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The high-rating group contains a greater proportion of terms associated with answer set programming, probabilistic reasoning and neural methods. In contrast, proceedings-related terms are more common in the lowest rating group. These descriptive differences indicate that titles contain preference-related signals, but may also reflect venue composition. The selected terms are exploratory rather than independently validated decision rules. Broader co-occurrence and preference patterns are examined in Section~\ref{sec:frequent-itemset-mining}.

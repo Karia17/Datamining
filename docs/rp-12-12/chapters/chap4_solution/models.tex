@@ -1,0 +1,140 @@
+
+\section{Models and Settings}
+\label{sec:models}
+
+The proposed system consists of three title-based regression branches forming the baseline ensemble, together with an additional SPECTER2 regression component.
+
+\subsection{Baseline Regression Models}
+
+The baseline consists of the following three branches.
+
+\subsubsection{Lexical Ridge Regression}
+
+The lexical branch applies Ridge regression to word-level and character-level TF--IDF features.
+
+The model uses the following configuration:
+
+\begin{itemize}
+    \item Regularization parameter: \texttt{alpha=12}.
+    \item Solver: \texttt{lsqr}.
+    \item Tolerance: \texttt{tol=1e-7}.
+\end{itemize}
+
+Ridge regression provides a regularized linear regression model for estimating relevance scores from lexical representations.
+
+\subsubsection{MiniLM and MPNet Regression}
+
+The MiniLM and MPNet branches independently use an RBF Support Vector Regressor (SVR).
+
+Both models use the following hyperparameters:
+
+\begin{itemize}
+    \item Regularization parameter: \texttt{C=1}.
+    \item Insensitive loss parameter: \texttt{epsilon=0.05}.
+\end{itemize}
+
+The RBF kernel parameter is calculated as:
+
+\[
+\gamma =
+\frac{2}
+{d \cdot \operatorname{Var}(X_{\mathrm{train}})},
+\]
+
+where \(d\) denotes the embedding dimension and \(\operatorname{Var}(X_{\mathrm{train}})\) represents the variance calculated from the corresponding training embeddings.
+
+\subsection{SPECTER2 Regression Model}
+
+The SPECTER2 branch uses a precomputed-kernel Support Vector Regressor.
+
+For each SPECTER2 adapter, the RBF kernel parameter is calculated as:
+
+\[
+\gamma =
+\frac{1}
+{d \cdot \operatorname{Var}(X_{\mathrm{train}})},
+\]
+
+where \(d=768\).
+
+The two adapter kernels are calculated independently and then averaged before being passed to the SVR.
+
+The final selected SPECTER2 configuration uses:
+
+\begin{itemize}
+    \item Regularization parameter: \texttt{C=3}.
+    \item Insensitive loss parameter: \(\epsilon=0.01\).
+    \item Worthwhile-paper bonus: \(0.5\).
+\end{itemize}
+
+The regression target is adjusted using the worthwhile-paper bonus as follows:
+
+\[
+g = \frac{\text{Label}-1}{4},
+\]
+
+\[
+y' =
+\frac{
+    g + 0.5\,\mathbb{I}(g>0)
+}{
+    1+0.5
+},
+\]
+
+where \(\mathbb{I}(g>0)\) is an indicator function that equals 1 when the paper has positive relevance gain and 0 otherwise.
+
+Consequently, papers with labels from 2 to 5 receive an additional contribution to their regression targets.
+
+\subsection{Prediction Standardization and Ensemble}
+
+Before combining the predictions, each regression branch is standardized using the mean and standard deviation of its predictions on the corresponding training data.
+
+Let \(\mu\) and \(\sigma\) denote the mean and standard deviation of a branch's training predictions. A prediction \(p\) is standardized as:
+
+\[
+z =
+\frac{
+    p-\mu
+}{
+    \max(\sigma,10^{-12})
+}.
+\]
+
+The lower bound of \(10^{-12}\) prevents division by zero when the standard deviation is extremely small.
+
+The baseline ensemble score is calculated as:
+
+\[
+s_{\mathrm{base}} =
+0.4z_{\mathrm{Ridge}}
++
+0.5z_{\mathrm{MiniLM}}
++
+0.1z_{\mathrm{MPNet}},
+\]
+
+where each \(z\) represents the standardized prediction of its corresponding regression branch.
+
+The final combined score incorporates the SPECTER2 prediction:
+
+\[
+s =
+0.5s_{\mathrm{base}}
++
+0.5z_{\mathrm{SPECTER2}}.
+\]
+
+This ensemble combines lexical information with dense semantic representations from the embedding-based regression models.
+
+\subsection{Hyperparameter Selection}
+
+The model settings were selected through development experiments using grouped cross-validation and the task's mean \(S\) score.
+
+For the SPECTER2 component, the development search evaluated 18 combinations of the regularization parameter \(C\), worthwhile-paper bonus, and insensitive loss parameter \(\epsilon\).
+
+Candidate ensemble weights and selection thresholds were also evaluated during the development process.
+
+The final configuration represents the selected combination among the evaluated candidates. Its performance is based on validation results within the development process and should not be interpreted as a guarantee of performance on an independent dataset.
+
+The baseline hyperparameters are retained as specified in the experimental configuration.

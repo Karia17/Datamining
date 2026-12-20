@@ -1,0 +1,107 @@
+\section{Clustering Analysis}
+\label{sec:clustering-analysis}
+
+\subsection{Embedding Methodology and Model Selection}
+\label{subsec:clustering-methodology}
+
+The joint train--test corpus contains $N=3{,}090$ papers. Raw SPECTER2 CLS vectors
+were L2-normalized and have 1,536 dimensions: 768 proximity dimensions and 768
+regression dimensions. These vectors showed strong anisotropy; at $k=4$, the mean
+cosine distance to the centroid was 0.0339. To address this, the joint
+$3{,}090\times1{,}536$ matrix was mean-centered and then L2-normalized before
+Spherical K-Means was run with $k$-means++ initialization and seed 20261111.
+
+MiniLM embeddings (384 dimensions) were evaluated for comparison. Table~\ref{tab:embedding-silhouettes}
+reports the exact cosine silhouette scores across the tested cluster counts.
+Centered SPECTER2 scores approximately 1.6--1.9 times the MiniLM score for each
+$k$. Although $k=4$ gives the highest silhouette (0.1036), $k=6$ was selected for
+thematic and error analysis: it separates LICS topics into logic and
+algebra/quantum/automata, and KR/ICLP topics into argumentation/agents and
+ASP/ontologies.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Exact cosine silhouette by embedding and cluster count.}
+\label{tab:embedding-silhouettes}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Representation & $k=4$ & $k=5$ & $k=6$ & $k=7$ & $k=8$ \\
+\midrule
+MiniLM (384 dimensions) & 0.0607 & 0.0530 & 0.0461 & 0.0503 & 0.0502 \\
+Centered SPECTER2 (1,536 dimensions) & 0.1036 & 0.0981 & 0.0855 & 0.0802 & 0.0784 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Cluster Profiles}
+\label{subsec:cluster-profiles}
+
+Tables~\ref{tab:cluster-themes} and~\ref{tab:cluster-performance} summarize the
+six clusters from centered SPECTER2 at $k=6$. Keyword counts and lifts describe
+the distinctive terms; venue counts are shown as train $\rightarrow$ test.
+
+\small
+\begin{longtable}{@{}r p{0.34\textwidth} p{0.17\textwidth} p{0.37\textwidth}@{}}
+\caption{Cluster themes, distinctive keywords, sizes, and dominant venues.}
+\label{tab:cluster-themes}\\
+\toprule
+Cluster & Theme and distinctive keywords (count, lift) & Total (train / test; test share) & Dominant venues (train $\rightarrow$ test) \\
+\midrule
+\endfirsthead
+\toprule
+Cluster & Theme and distinctive keywords (count, lift) & Total (train / test; test share) & Dominant venues (train $\rightarrow$ test) \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+0 & Proceedings Headers and Neural/Cyber-Physical; \texttt{proceedings} (59, 5.0$\times$), \texttt{conference} (59, 5.0$\times$), \texttt{network} (55, 3.6$\times$), \texttt{cav} (33, 5.6$\times$) & 520 (405 / 115; 22.1\%) & \texttt{cav} 191 $\rightarrow$ 79; \texttt{kr} 83 $\rightarrow$ 23; \texttt{iclp} 73 $\rightarrow$ 0 \\
+1 & Verification, Model Checking, and Synthesis; \texttt{verification} (99, 3.3$\times$), \texttt{synthesis} (82, 3.7$\times$), \texttt{checking} (45, 3.5$\times$), \texttt{timed} (21, 4.9$\times$) & 548 (428 / 120; 21.9\%) & \texttt{cav} 312 $\rightarrow$ 94; \texttt{lics} 42 $\rightarrow$ 14; \texttt{kr} 39 $\rightarrow$ 9 \\
+2 & Mathematical, First-Order, and Description Logic; \texttt{logic} (193, 2.8$\times$), \texttt{first-order} (33, 4.1$\times$), \texttt{description} (26, 4.1$\times$), \texttt{modal} (17, 4.8$\times$) & 520 (415 / 105; 20.2\%) & \texttt{lics} 199 $\rightarrow$ 64; \texttt{kr} 97 $\rightarrow$ 19; \texttt{iclp} 63 $\rightarrow$ 0 \\
+3 & Argumentation, Belief, Epistemic Logic, and Agents; \texttt{argumentation} (98, 6.5$\times$), \texttt{belief} (36, 5.8$\times$), \texttt{epistemic} (35, 5.3$\times$), \texttt{agent} (25, 6.3$\times$) & 468 (396 / 72; 15.4\%) & \texttt{kr} 233 $\rightarrow$ 51; \texttt{iclp} 91 $\rightarrow$ 0; \texttt{lpnmr} 27 $\rightarrow$ 7 \\
+4 & ASP, Knowledge Graphs, and Query Answering; \texttt{set} (111, 3.9$\times$), \texttt{answer} (102, 4.1$\times$), \texttt{asp} (51, 3.7$\times$), \texttt{ontology} (27, 5.4$\times$) & 519 (453 / 66; 12.7\%) & \texttt{iclp} 183 $\rightarrow$ 0; \texttt{kr} 169 $\rightarrow$ 39; \texttt{lpnmr} 43 $\rightarrow$ 15 \\
+5 & Quantum, Automata, Games, and Category Theory; \texttt{quantum} (30, 5.6$\times$), \texttt{game} (39, 3.0$\times$), \texttt{automata} (33, 2.7$\times$), \texttt{homotopy} (12, 6.0$\times$) & 515 (397 / 118; 22.9\%) & \texttt{lics} 279 $\rightarrow$ 86; \texttt{cav} 56 $\rightarrow$ 20; \texttt{kr} 40 $\rightarrow$ 10 \\
+\end{longtable}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Train preference and out-of-fold performance by cluster (centered SPECTER2, $k=6$).}
+\label{tab:cluster-performance}
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+Cluster & Train worthwhile (mean Label) & OOF selected (test selected) & OOF FPR / FNR & OOF S \\
+\midrule
+0 & 52.3\% (2.30) & 55.1\% (62.6\%) & 23.3\% / 16.0\% & 0.6817 \\
+1 & 53.0\% (1.97) & 36.4\% (42.5\%) & 16.4\% / 45.8\% & 0.5172 \\
+2 & 66.7\% (2.32) & 56.4\% (52.4\%) & 26.8\% / 28.9\% & 0.5937 \\
+3 & 76.5\% (2.77) & 83.8\% (87.5\%) & 57.0\% / 7.9\% & 0.6785 \\
+4 & 82.6\% (3.27) & 90.9\% (93.9\%) & 69.6\% / 4.5\% & 0.7780 \\
+5 & 49.9\% (1.91) & 31.2\% (28.0\%) & 15.1\% / 52.5\% & 0.4854 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\normalsize
+
+\subsection{Key Clustering Insights}
+\label{subsec:clustering-insights}
+
+\paragraph{Structural domain shift.}
+Cluster 4 has the smallest test share: 12.7\%, compared with 19.3\% overall.
+This cluster contains 183 ICLP papers among its 453 training papers, while no ICLP
+papers appear in its test portion. In contrast, clusters 0, 1, and 5, associated
+with CAV and LICS, have test shares of 22.1\%, 21.9\%, and 22.9\%, respectively.
+
+\paragraph{High-recall, high-false-positive clusters.}
+Clusters 3 and 4 have train worthwhile rates of 76.5\%--82.6\%, and the model
+selects 83.8\%--90.9\% of their papers. Their recall is 92.1\%--95.5\%, but their
+Label $=1$ false-positive rates are also high (57.0\%--69.6\%). Together, these
+clusters account for 108 of 253 false positives (42.7\%). At $k=4$, the unified
+ASP/KR/Argumentation Cluster 3 showed a similar 64.7\% false-positive rate and
+accounted for 90 of 253 false positives (35.6\%).
+
+\paragraph{Conservative, high-false-negative clusters.}
+Clusters 1 and 5 have train worthwhile rates near 50\% (49.9\%--53.0\%), while
+the model selects only 31.2\%--36.4\% of their papers. Each misses 104 worthwhile
+papers; together, they account for 208 of 363 false negatives (57.3\%), with
+false-negative rates of 45.8\%--52.5\%.

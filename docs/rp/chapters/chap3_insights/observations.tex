@@ -1,0 +1,17 @@
+\section{Observations}
+\label{sec:observations}
+
+% TODO: Specific findings supported by numbers or figures from the data analysis chapter.
+The analysis in Chapter~\ref{chap:data-analysis} identifies several patterns relevant to personalized paper recommendation.
+
+\paragraph{Reading preferences are selective and topic-dependent.}
+Label 1 accounts for 36.21\% of training records, while 63.79\% are worthwhile (Label $\geq 2$). Only 25.62\% receive ratings of 4 or 5 (Figure~\ref{fig:eda-labels}). Consequently, recommending every paper would maximize coverage but would also include many irrelevant records. Title vocabulary provides evidence of topical preference: \emph{answer set} occurs in 15.3\% of highly rated papers but only 0.4\% of Label 1 papers (Table~\ref{tab:eda-title-terms}). The association analysis further shows that 124 of 128 training transactions containing both \emph{answer} and \emph{set} are worthwhile (96.9\% confidence; lift 1.52). Conversely, all 56 training transactions containing \emph{proceedings} in that analysis have Label 1 (Table~\ref{tab:preference-rules}). These patterns reflect the preferences of the target reader, not the scientific quality of individual papers.
+
+\paragraph{Metadata and topic distributions differ between splits.}
+ICLP contributes 18.28\% of training records but is absent from the test set, whereas CAV and LICS have larger relative shares in testing (Table~\ref{tab:eda-venue-ratings}). Keyword--venue associations also reveal that venue and research topic are intertwined. For example, 65 of 85 joint-corpus transactions containing \emph{logic} and \emph{programming} belong to ICLP (Table~\ref{tab:keyword-venue-rules}). The shift is also visible in the clusters: the ASP and knowledge graph cluster has a test share of 12.7\%, compared with 19.3\% overall. Publication year distributions differ as well. These observations indicate a change in the observed input distribution; they do not establish a change in the relationship between topics and ratings.
+
+\paragraph{Short titles contain useful but incomplete information.}
+Titles have a median length of eight tokens in both splits. All titles are available, whereas author information is missing for 192 training and 41 test records. The DOI field is not a reliable unique identifier because some URLs refer to multiple records. Moreover, two normalized duplicate-title groups have conflicting ratings (Section~\ref{sec:missing-duplicates}). A title-only model therefore has an inherent information limitation: similar or identical titles may receive different ratings.
+
+\paragraph{Model errors vary across research themes.}
+The exploratory clustering in Section~\ref{sec:clustering-analysis} reveals uneven out-of-fold (OOF) behavior. The argumentation and ASP-related clusters account for 108 of 253 false positives, while the verification and quantum-themed clusters account for 208 of 363 false negatives. The model tends to select papers more readily in preferred thematic regions and more conservatively elsewhere. These are post-hoc findings from development predictions, rather than independent evidence of test performance.

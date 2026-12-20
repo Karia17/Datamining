@@ -1,0 +1,152 @@
+\section{Models and Settings}
+\label{sec:models}
+
+The baseline model combines three branches:
+
+\begin{enumerate}
+    \item A Ridge regression model trained on TF-IDF features.
+    \item An SVR with an RBF kernel trained on MiniLM embeddings.
+    \item An SVR with an RBF kernel trained on MPNet embeddings.
+\end{enumerate}
+
+The Ridge model uses:
+
+\[
+\alpha=12,\qquad
+\texttt{solver=lsqr},\qquad
+\texttt{tol}=10^{-7}.
+\]
+
+The word and character TF-IDF matrices are combined using sparse feature
+concatenation. The Ridge model is trained to predict the gain $g$.
+
+Each embedding branch uses support vector regression with:
+
+\[
+C=1,\qquad
+\epsilon=0.05.
+\]
+
+For an embedding of dimension $d$, the RBF kernel width is
+
+\[
+\gamma=
+\frac{2}
+{d\operatorname{Var}(X_{\text{train}})},
+\]
+
+where the variance is calculated from the training observations only.
+
+The standardized baseline prediction is
+
+\[
+z_{\text{baseline}}
+=
+0.4z_{\text{TF-IDF}}
++
+0.5z_{\text{MiniLM}}
++
+0.1z_{\text{MPNet}}.
+\]
+
+The SPECTER2 branch uses two RBF kernels. Let
+$X_{\text{proximity}}$ and $X_{\text{regression}}$ denote the two sets of
+768-dimensional vectors. Their kernels are calculated separately:
+
+\[
+K_{\text{proximity}}
+=
+k(X_{\text{proximity}},X_{\text{proximity}})
+\]
+
+and
+
+\[
+K_{\text{regression}}
+=
+k(X_{\text{regression}},X_{\text{regression}}).
+\]
+
+The kernel width for each adapter is
+
+\[
+\gamma=
+\frac{1}
+{768\operatorname{Var}(X_{\text{train}})},
+\]
+
+where the variance is calculated from the corresponding training adapter
+vectors. The final SPECTER2 kernel is
+
+\[
+K_{\text{SPECTER2}}
+=
+\frac{
+K_{\text{proximity}}+
+K_{\text{regression}}
+}{2}.
+\]
+
+An SVR with a precomputed kernel is fitted using:
+
+\[
+C\in\{3,10\},
+\qquad
+\epsilon\in\{0.01,0.05,0.1\}.
+\]
+
+To increase attention to worthwhile papers, the SPECTER2 target is adjusted
+using a worthwhile bonus $b$:
+
+\[
+t=
+\frac{
+g+b\mathbb{I}(g>0)
+}{
+1+b
+},
+\]
+
+where $\mathbb{I}(g>0)=1$ for labels $2$--$5$ and $0$ for label $1$.
+The tested bonus values are $0$, $0.25$, and $0.5$.
+
+Cross-validation therefore evaluates $18$ SPECTER2 configurations:
+
+\[
+C\in\{3,10\},
+\quad
+b\in\{0,0.25,0.5\},
+\quad
+\epsilon\in\{0.01,0.05,0.1\}.
+\]
+
+The SPECTER2 prediction is standardized before combination. The final
+score is
+
+\[
+z_{\text{final}}
+=
+(1-w)z_{\text{baseline}}
++
+wz_{\text{SPECTER2}},
+\]
+
+where the weight $w$ is selected from
+
+\[
+w\in\{0.1,0.25,0.5,1.0\}.
+\]
+
+The full-train rule selected with seed \texttt{20261111} uses
+
+\[
+z_{\text{final}}
+=
+0.5z_{\text{baseline}}
++
+0.5z_{\text{SPECTER2}},
+\]
+
+with threshold $\tau=-0.3$.
+% TODO: Algorithms and important hyperparameters. Justify each choice with the insights
+% chapter. Cite any pretrained model or third-party code.

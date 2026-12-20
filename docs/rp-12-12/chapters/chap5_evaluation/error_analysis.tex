@@ -1,0 +1,277 @@
+\section{Error Analysis}
+\label{sec:error-analysis}
+
+\subsection{Detailed OOF Error Analysis}
+\label{subsec:detailed-oof-errors}
+
+The following analyses use out-of-fold (OOF) predictions from the run with seed
+20261111. Unless otherwise noted, they compare \texttt{inner\_selected} (the final
+cross-validation selection) with the baseline.
+
+\subsubsection{Confusion and Label-Level Breakdown}
+\label{subsubsec:oof-confusion}
+
+Across the $N=2{,}494$ OOF rows, \texttt{inner\_selected} yields 26 fewer false
+positives than the baseline while recovering two additional true positives. Its
+overall Label $=1$ false-positive rate is 28.0\%, and its worthwhile-paper
+(Label $\geq 2$) false-negative rate is 22.8\%.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{OOF confusion counts and mean fold score.}
+\label{tab:oof-confusion-summary}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Method & TP & TN & FP & FN & Mean fold $S$ \\
+\midrule
+\texttt{inner\_selected} & 1,228 & 650 & 253 & 363 & 0.65377 \\
+Baseline & 1,226 & 624 & 279 & 365 & 0.64697 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Integrating SPECTER2 therefore reduces net false positives from 279 to 253 and
+increases mean fold $S$ by 0.00680. Table~\ref{tab:oof-label-breakdown} gives the
+selection breakdown for each true label. Mean positive priority is reported for
+\texttt{inner\_selected}.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{OOF selection by true label ($N=2{,}494$).}
+\label{tab:oof-label-breakdown}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+True label & Total & \shortstack{\texttt{inner\_selected}\\selected} & \shortstack{\texttt{inner\_selected}\\excluded} & \shortstack{Baseline\\selected} & \shortstack{Mean positive\\priority} \\
+\midrule
+1 (skip) & 903 & 253 (28.0\% FP) & 650 (72.0\%) & 279 (30.9\%) & 5.357 \\
+2 & 514 & 302 (58.8\%) & 212 (41.2\% FN) & 297 (57.8\%) & 5.533 \\
+3 & 438 & 317 (72.4\%) & 121 (27.6\% FN) & 328 (74.9\%) & 5.786 \\
+4 & 367 & 340 (92.6\%) & 27 (7.4\% FN) & 335 (91.3\%) & 6.475 \\
+5 & 272 & 269 (98.9\%) & 3 (1.1\% FN) & 266 (97.8\%) & 7.268 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Rank-Band Quality and Calibration}
+\label{subsubsec:oof-rank-bands}
+
+The 1,481 OOF-selected papers were ordered by descending \texttt{inner\_selected}
+priority, with ascending string ID breaking ties. Table~\ref{tab:oof-rank-bands}
+shows the resulting label composition by rank band.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Label composition of OOF-selected papers by rank band.}
+\label{tab:oof-rank-bands}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+OOF rank band & Count & Label $=1$ (FP) & Label 4--5 & Mean label \\
+\midrule
+Top 100 & 100 & 1.0\% (1) & 91.0\% (91) & 4.53 \\
+101--300 & 200 & 5.0\% (10) & 75.0\% (150) & 3.96 \\
+301--600 & 300 & 10.0\% (30) & 52.7\% (158) & 3.37 \\
+601--1,000 & 400 & 17.5\% (70) & 32.8\% (131) & 2.88 \\
+1,001--1,481 & 481 & 29.5\% (142) & 16.4\% (79) & 2.30 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Over half of all false positives (142/253, 56.1\%) fall in the bottom rank band
+(1,001--1,481), near the $-0.3$ cutoff. This pooled ranking describes where the
+errors occur; the evaluation code computes $Q$ separately within each fold and
+gives higher-ranked papers more weight. The pooled rank bands therefore do not
+directly determine the fold-level $Q$ values.
+
+\subsubsection{Venue and Metadata Error Slices}
+\label{subsubsec:oof-venue-metadata}
+
+For Table~\ref{tab:oof-venue-metrics}, OOF rows are pooled within each venue, and
+the selected papers are reranked within that venue to calculate $Q$ and $S$.
+FPR uses Label $=1$ papers as its denominator, and FNR uses Label $2$--$5$ papers.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Pooled OOF metrics by venue.}
+\label{tab:oof-venue-metrics}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Venue & $n$ & Selected & FP & FPR & FN & FNR & $Q$ & $R$ & $S$ & Baseline $S$ \\
+\midrule
+\texttt{lpnmr} & 116 & 101 (87.1\%) & 9 & 42.9\% & 3 & 3.2\% & 0.6590 & 0.9684 & 0.7843 & 0.7723 \\
+\texttt{iclp} & 456 & 385 (84.4\%) & 64 & 54.7\% & 18 & 5.3\% & 0.6075 & 0.9469 & 0.7401 & 0.7408 \\
+\texttt{kr} & 661 & 488 (73.8\%) & 75 & 42.4\% & 71 & 14.7\% & 0.5724 & 0.8533 & 0.6852 & 0.6770 \\
+\texttt{cav} & 657 & 294 (44.7\%) & 64 & 21.3\% & 127 & 35.6\% & 0.5241 & 0.6443 & 0.5780 & 0.5755 \\
+\texttt{lics} & 604 & 213 (35.3\%) & 41 & 14.2\% & 144 & 45.6\% & 0.4828 & 0.5443 & 0.5117 & 0.4895 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+LICS has the largest increase in pooled $S$, from 0.4895 to 0.5117 (+0.0222).
+Its false negatives decrease from 152 to 144, and its false positives decrease
+from 49 to 41. This is consistent with semantic representations recovering
+theoretical papers missed by lexical/MiniLM features.
+
+\paragraph{Proceedings and front matter.}
+The proceedings/front-matter title pattern flags 77 training rows, all labeled
+1; 75 are correctly excluded with priority 0. Two slip through in Fold 0 with low priority:
+\texttt{id=1268} (KR 2016 proceedings, 4.8263) and \texttt{id=1421}
+(ASPOCP@LPNMR 2017 proceedings, 4.6204). Their titles contain high-value domain
+phrases: \emph{Knowledge Representation and Reasoning} and \emph{Answer Set
+Programming}, respectively. All 14 test rows flagged by the same pattern receive
+priority 0 in the saved submission.
+
+\paragraph{Title word length.}
+Papers with at least 16 words ($n=101$) have a 23.8\% worthwhile rate, with 8 FP
+and 2 FN; this group is heavily skewed by long proceedings titles. Medium-long
+research titles of 12--15 words ($n=241$) have the highest Label $=1$ FPR:
+30/78 (38.5\%).
+
+\paragraph{Duplicate normalized titles.}
+Among the six duplicate groups (16 rows) in \texttt{train.csv}, four groups have
+identical labels and decisions. Two groups show label inconsistency for identical
+titles: \emph{Autonomous Task Completion Based on Goal-directed Answer Set
+Programming.} (labels 3 and 5 in ICLP 2024) and \emph{Gradient-Based Supported
+Model Computation in Vector Spaces.} (label 4 in ICLP 2021 and label 3 in LPNMR
+2022). All four rows from these two groups are correctly selected.
+
+\subsection{Fold 2 Regression Explained}
+\label{subsec:fold-two-regression}
+
+In \texttt{runs/specter2\_title\_focus\_round19}, $S$ improves on four of five
+folds and drops only on Fold 2, from 0.65888 to 0.65204 (a change of $-0.00684$).
+The saved rules and OOF predictions show how the selection decisions changed:
+
+\begin{itemize}
+    \item Folds 0, 1, 3, and 4 select threshold $-0.3$ (minimum positive priority
+    4.2567--4.2609), yielding 293--312 selections and 61--73 FNs.
+    \item In Fold 2, \texttt{inner\_selected} combines the baseline and SPECTER2
+    scores and applies a threshold of $-0.2$. It selects 268 papers, with a
+    minimum positive priority of 4.5197. The baseline uses a threshold of $-0.3$
+    and selects 294 papers. Because both the scores and the threshold change,
+    this comparison does not isolate the effect of the threshold.
+    \item In Fold 2, 32 papers flip from baseline selected to final excluded;
+    18 are worthwhile (3 Label 2, 12 Label 3, and 3 Label 4), and 24 of the 32
+    have baseline priority below 4.65, near the cutoff. Only 6 papers flip from
+    excluded to selected.
+\end{itemize}
+
+As a result, Fold 2 FPs decrease from 47 to 37 and $Q$ improves from 0.5734 to
+0.5930, but FNs increase from 72 to 88. Recall $R$ falls from 0.7743 to 0.7241,
+driving the decrease in $S$.
+
+\subsection{Error Taxonomy and Representative Examples}
+\label{subsec:error-taxonomy}
+
+\subsubsection{False Positives}
+\label{subsubsec:false-positives}
+
+Among Label $=1$ papers (FPR: 28.0\% for \texttt{inner\_selected} and 30.9\% for
+the baseline), topic-trigger keywords that strongly correlate with Label $\geq 2$
+globally are associated with high false-positive rates in small groups:
+\emph{probabilistic}, 9/10 (90.0\%); \emph{belief}, 8/9 (88.9\%);
+\emph{learning}, 14/18 (77.8\%); \emph{planning}, 6/8 (75.0\%);
+\emph{rule}, 8/11 (72.7\%); \emph{multi-agent}, 6/9 (66.7\%); and
+\emph{language}, 9/23 (39.1\%). Keywords are matched as whole words, ignoring case
+and allowing a plural \emph{s}. The FPRs correspond to 253/903 and 279/903
+Label $=1$ papers, respectively. Representative false positives include:
+
+\paragraph{ASP, logic programming, and AI buzzword overlap.}
+These examples combine ASP and logic-programming vocabulary with high priorities:
+\begin{itemize}
+    \item \texttt{id=184} (ICLP 2023, Fold 1, priority 8.2170, baseline 8.3377):
+    ``ABA Learning via ASP.''
+    \item \texttt{id=344} (ICLP 2020, Fold 0, priority 8.1109, baseline 7.9588):
+    ``Logic Programming and Machine Ethics.''
+    \item \texttt{id=206} (ICLP 2023, Fold 0, priority 7.9358, baseline 7.5867):
+    ``Explainable and Trustworthy Traffic Sign Detection for Safe Autonomous
+    Driving: An Inductive Logic Programming Approach.''
+    \item \texttt{id=174} (ICLP 2023, Fold 3, priority 7.4767, baseline 7.6441):
+    ``Argument analysis using Answer Set Programming and Semantics-guided Large
+    Language Models.''
+\end{itemize}
+
+\paragraph{Education, ethics, and application-specific tools.}
+These titles contain high-value terms such as logic programming, probabilistic
+programs, ML models, and generative AI, although they may fall outside the
+reader's main interests:
+\begin{itemize}
+    \item \texttt{id=109} (ICLP 2024, Fold 4, priority 7.7454): ``On Teaching
+    Logic Programming in the Era of Generative AI.''
+    \item \texttt{id=108} (ICLP 2024, Fold 4, priority 7.5669): ``From Logic
+    Programming to Programming in Logica: A First-Course in Declarative Data
+    Science \& Engineering.''
+    \item \texttt{id=1763} (CAV 2021, Fold 0, priority 7.7576): ``PAYNT: A Tool
+    for Inductive Synthesis of Probabilistic Programs.''
+    \item \texttt{id=622} (KR 2024, Fold 0, priority 7.4818): ``Explaining
+    Decisions in ML Models: A Parameterized Complexity Analysis.''
+\end{itemize}
+
+\subsubsection{False Negatives}
+\label{subsubsec:false-negatives}
+
+Among worthwhile papers (Label $\geq 2$, with an FNR of 22.8\% for
+\texttt{inner\_selected} and 22.9\% for the baseline), misses are concentrated
+in formal theory, automata, bounded/timed verification, and specialized tool
+names. These rates correspond to 363/1{,}591 and 365/1{,}591 papers,
+respectively. Selected keyword-level FNRs are: \emph{finite}, 15/22
+(68.2\%); \emph{bounded}, 10/16 (62.5\%); \emph{automata}, 17/29 (58.6\%);
+\emph{reachability}, 11/20 (55.0\%); \emph{game}, 16/32 (50.0\%);
+\emph{first-order}, 12/25 (48.0\%); and \emph{type}, 13/28 (46.4\%), using the
+same matching rule.
+Representative high-label false negatives include:
+
+\paragraph{All three Label 5 misses.}
+All three are in KR and also receive priority 0 in the baseline; their titles
+contain few of the ASP and probabilistic terms that mark many highly rated papers:
+\begin{itemize}
+    \item \texttt{id=1073} (KR 2018, Fold 1): ``Better Eager Than Lazy? How
+    Agent Types Impact the Successfulness of Implicit Coordination.''
+    \item \texttt{id=519} (KR 2025, Fold 2): ``Non-deterministic Action
+    Reversibility: Complexity Results.''
+    \item \texttt{id=664} (KR 2023, Fold 3): ``On Conflict-free Labellings -
+    Realizability, Construction and Patterns of Redundancy.''
+\end{itemize}
+
+\paragraph{Concise tool names and specialized verification.}
+These Label 4 examples are from CAV:
+\begin{itemize}
+    \item \texttt{id=1926} (CAV 2020, Fold 2): ``The Move Prover.'' (three
+    words, with little semantic context without an abstract or venue.)
+    \item \texttt{id=2281} (CAV 2016, Fold 2, baseline priority 4.6073,
+    \texttt{inner\_selected} priority 0): ``BigraphER: Rewriting and Analysis
+    Engine for Bigraphs.'' The baseline selected this paper, while
+    \texttt{inner\_selected} excluded it.
+    \item \texttt{id=1580} (CAV 2024, Fold 4): ``Towards Benchmarking of
+    Solidity Verification Tools.''
+    \item \texttt{id=1607} (CAV 2023, Fold 4): ``MDPs as Distribution
+    Transformers: Affine Invariant Synthesis for Safety Objectives.''
+    \item \texttt{id=1693} (CAV 2022, Fold 3): ``Abstraction Modulo Stability
+    for Reverse Engineering.''
+    \item \texttt{id=2011} (CAV 2019, Fold 3): ``Interpolating Strong
+    Induction.''
+\end{itemize}
+
+The keyword-level rates describe associations in this OOF sample. Each is based
+on a small group and does not establish why the model made a particular
+prediction.
+
+\subsection{Reproducibility}
+\label{subsec:error-reproducibility}
+
+{\sloppy
+The reported inputs are the saved OOF predictions
+(\texttt{runs/\allowbreak specter2\_\allowbreak title\_\allowbreak focus\_\allowbreak round19/\allowbreak oof.csv}), fold scores
+(\texttt{runs/\allowbreak specter2\_\allowbreak title\_\allowbreak focus\_\allowbreak round19/\allowbreak fold\_\allowbreak scores.csv}), fold settings
+(\texttt{runs/\allowbreak specter2\_\allowbreak title\_\allowbreak focus\_\allowbreak round19/\allowbreak choices.json}), training data
+(\texttt{train.csv}), and submission
+(\texttt{submissions/\allowbreak submission\_\allowbreak next\_\allowbreak 067\_\allowbreak 20261113.csv}). The
+\texttt{report-assets} command in \texttt{scripts/\allowbreak validation/\allowbreak project\_\allowbreak support.py}
+(line 113) exports selection counts by label, selected error examples, and
+metrics by fold and venue. Tables~\ref{tab:oof-rank-bands} and
+\ref{tab:oof-venue-metrics} are calculated from the pooled OOF rows using the
+ranking and grouping procedures described above.
+\par}
