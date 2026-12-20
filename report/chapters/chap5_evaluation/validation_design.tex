@@ -16,13 +16,9 @@ $\tau$ by mean inner $S$. The search covers 18 SPECTER2 configurations, four wei
 and seven thresholds; the baseline control keeps $\tau=-0.3$. The outer fold takes no
 part in this selection and is used only for scoring.
 
-\paragraph{Final rule.} The rule applied to the test set is selected by a separate
-four-fold cross-validation on the full training set, and the models are then refitted
-on all 2{,}494 papers.
+\paragraph{Final rule.} A separate four-fold cross-validation with seed 20261111 selected the submission rule (index 6, weight 0.5, threshold $-0.3$). We refit on all 2{,}494 papers.
 
-\paragraph{Two seeds.} The whole procedure is run with seeds \texttt{20261111} and
-\texttt{20261113}, which give different partitions. Both were used while the design
-was being developed, so neither is an untouched holdout.
+\paragraph{Two seeds.} The filename suffix 20261113 marks the date we chose the model (13 November 2026). We ran seed 20261113 to check sensitivity to the split. We used both seeds during development, so neither provides an untouched holdout.
 
 \paragraph{Difference from the competition setting.} An outer fold has about 500
 papers, whereas the Public and Private test sets have 298 each. We did not simulate

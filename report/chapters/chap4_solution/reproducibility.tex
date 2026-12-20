@@ -47,11 +47,12 @@ Use a new output directory under \texttt{runs/} for each execution. By default, 
 
 If a different execution environment introduces small numerical differences, the following command allows an absolute numerical tolerance of \(10^{-10}\), provided that the selected papers and their ranking order still match:
 
+\begingroup
+\fontsize{7.6}{11}\selectfont
 \begin{verbatim}
-.\.venv\Scripts\python.exe run_model.py predict `
-    --allow-numerical-match `
-    --out runs/local_predict_numerical_match
+.\.venv\Scripts\python.exe run_model.py predict --allow-numerical-match --out runs/local_predict_numerical_match
 \end{verbatim}
+\endgroup
 
 This option is supported by the \texttt{predict} command.
 
@@ -59,11 +60,12 @@ This option is supported by the \texttt{predict} command.
 
 Replay a previously saved validation run with:
 
+\begingroup
+\fontsize{9}{11}\selectfont
 \begin{verbatim}
-.\.venv\Scripts\python.exe run_model.py replay `
-    --seed 20261111 `
-    --out runs/local_replay_primary
+.\.venv\Scripts\python.exe run_model.py replay --seed 20261111 --out runs/local_replay_primary
 \end{verbatim}
+\endgroup
 
 The replay process reuses the saved folds and selected rules. It recomputes the outer-fold predictions and validation scores, then refits the saved final rule using all available training data; it does not repeat the inner-fold search. Specify a new output directory for each execution to avoid overwriting existing results.
 
