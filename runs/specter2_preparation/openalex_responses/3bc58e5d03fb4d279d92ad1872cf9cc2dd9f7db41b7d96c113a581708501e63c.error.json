@@ -1,6 +1,0 @@
-{
-  "status": 504,
-  "retry_after": null,
-  "detail": "HTTP 504; Retry-After=None; {\"error\":\"Gateway timeout\",\"message\":\"Your query took longer than 9 seconds and was stopped before completing. This usually means a very broad search (e.g. many OR/AND/NOT terms). Please narrow the query and try again. You were not charged for this request.\",\"reason\":\"query_timeout\",\"timeout_seconds\":9}",
-  "retrieved_utc": "2026-11-13T07:09:09.554003+00:00"
-}

@@ -19,7 +19,7 @@ CONFIG = ROOT / 'config/final_model.json'
 def setup():
     """Thiết lập đường dẫn cho các công cụ kiểm chứng lịch sử."""
     os.chdir(ROOT)
-    for folder in ['scripts/validation', 'scripts/history', 'scripts/experiments', 'scripts/preparation', 'tests']:
+    for folder in ['scripts/validation', 'scripts/history', 'scripts/preparation', 'tests']:
         sys.path.insert(0, str(ROOT / folder))
     sys.path.insert(0, str(ROOT))
 
@@ -110,10 +110,6 @@ def verify():
             'public_evidence': 'User screenshot; remote file bytes not independently verified.'}
 
 
-
-
-
-
 def report_assets(output):
     """Xuất bảng cho nhóm viết report từ OOF và dữ liệu đã có."""
     import numpy as np
@@ -173,7 +169,3 @@ def report_assets(output):
                          'Venue scores rerank within each fold/venue; they are diagnostics, not additive score components.',
                          'Both seeds are development CV; public feedback is not an independent generalization test.']})
     return {'output': str(out.relative_to(ROOT)), 'csv_tables': len(list(out.glob('*.csv')))}
-
-
-
-

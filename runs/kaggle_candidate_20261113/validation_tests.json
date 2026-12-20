@@ -1,8 +1,0 @@
-{
-  "command": "python -m unittest test_refined_blend.RefinedBlendTests -v",
-  "passed": 2,
-  "checks": [
-    "validation labels do not affect predictions",
-    "old blend priorities reproduced exactly at original weights"
-  ]
-}

@@ -1,15 +1,20 @@
+# Local environment and private inputs
 .venv/
-.venv_specter/
-__pycache__/
-cache/
-*.pyc
-runs/colab_setup_check/env/
-runs/colab_setup_check/app-data/
-.secrets/
 .env
-tmp/
+.secrets/
+__pycache__/
+*.py[cod]
 *.log
-specter2_cache.zip
-specter2_regression_cache.zip
-colab_inputs/*.zip
-handoff/colab/final_model_inputs.zip
+/cache/
+AGENTS.md
+
+# Only the eight evidence directories belong in the submitted repository.
+/runs/*
+!/runs/kaggle_public_0_67610/
+!/runs/project_handoff_20261113/
+!/runs/report_assets_0_67610/
+!/runs/specter2_preparation/
+!/runs/specter2_regression_preparation/
+!/runs/specter2_title_focus_round19/
+!/runs/specter2_title_focus_round19_replay/
+!/runs/specter2_title_focus_seed20261113/

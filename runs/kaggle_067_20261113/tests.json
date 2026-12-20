@@ -1,8 +1,0 @@
-{
-  "passed": 24,
-  "coverage": [
-    "22 combined regression and pipeline tests passed",
-    "stable selection ignores outer validation labels",
-    "title-only evaluator selects only baseline/title models and matches SVR grid"
-  ]
-}
