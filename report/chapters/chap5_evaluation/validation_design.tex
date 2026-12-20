@@ -1,0 +1,29 @@
+\section{Validation Design}
+\label{sec:validation-design}
+
+All local results use grouped, stratified nested cross-validation on the 2{,}494
+training papers. The metric of Section~\ref{sec:evaluation-metric} is computed on each
+outer validation fold separately and then averaged over the folds.
+
+\paragraph{Fold construction.} Folds are built with \texttt{StratifiedGroupKFold}.
+Stratification by \texttt{Label} keeps the rating mix similar across folds. The group
+of a paper is its normalised title, so records with the same normalised title never appear on both sides of
+a split. Near-duplicates whose normalised titles differ are not detected.
+
+\paragraph{Nested structure.} There are five outer folds of 498--499 papers. Inside
+each outer training set, three inner folds select the model family, the SPECTER2 configuration, its weight $w$ and the threshold
+$\tau$ by mean inner $S$. The search covers 18 SPECTER2 configurations, four weights
+and seven thresholds; the baseline control keeps $\tau=-0.3$. The outer fold takes no
+part in this selection and is used only for scoring.
+
+\paragraph{Final rule.} The rule applied to the test set is selected by a separate
+four-fold cross-validation on the full training set, and the models are then refitted
+on all 2{,}494 papers.
+
+\paragraph{Two seeds.} The whole procedure is run with seeds \texttt{20261111} and
+\texttt{20261113}, which give different partitions. Both were used while the design
+was being developed, so neither is an untouched holdout.
+
+\paragraph{Difference from the competition setting.} An outer fold has about 500
+papers, whereas the Public and Private test sets have 298 each. We did not simulate
+evaluation sets of 298 papers.

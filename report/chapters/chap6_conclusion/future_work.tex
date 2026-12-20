@@ -1,0 +1,23 @@
+\section{Future Work}
+\label{sec:future-work}
+
+Several lessons are likely to carry over to similar small, single-user
+recommendation tasks: evaluate with the target metric itself, treat the selection
+threshold as part of the model, keep duplicate titles in one fold, and report $Q$ and
+$R$ separately. The specific weights, threshold and favoured topics are unlikely to
+transfer.
+
+The following questions remain open:
+
+\begin{enumerate}
+    \item How much does $S$ vary on evaluation sets of 298 papers? Repeated sampling
+    from the out-of-fold predictions would give a first estimate without retraining.
+    \item Abstracts from external sources were tried during development and lowered the
+    validation score. Can a different way of using them, declared as such, reduce the errors
+    on short or uninformative titles?
+    \item Can venue or author information help without making the model depend on the
+    training venue mix?
+    \item Does a simpler fixed configuration perform as well as the configuration
+    selected in each run?
+    \item Do the results hold on newly rated papers that played no part in the design?
+\end{enumerate}

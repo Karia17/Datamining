@@ -20,6 +20,13 @@ def read_json(path):
     with open(path, "r", encoding="utf-8-sig") as f:
         return json.load(f)
 
+
+def read_inputs():
+    """Đọc bảng train và test gốc, giữ toàn bộ cột ở dạng chuỗi."""
+    train = pd.read_csv(TRAIN_CSV, dtype=str, keep_default_na=False)
+    test = pd.read_csv(TEST_CSV, dtype=str, keep_default_na=False)
+    return train, test
+
 def clean_title(title):
     """Giải mã ký tự HTML và gộp khoảng trắng trong tiêu đề."""
     text = str(title)
@@ -68,8 +75,7 @@ def load_specter_cache(zip_path, train, test):
 def load_data():
     """Đọc dữ liệu và embedding, luôn xếp train trước rồi đến test."""
     # 1. Đọc hai bảng dữ liệu, giữ ID ở dạng chuỗi.
-    train = pd.read_csv(TRAIN_CSV, dtype=str, keep_default_na=False)
-    test = pd.read_csv(TEST_CSV, dtype=str, keep_default_na=False)
+    train, test = read_inputs()
 
     # 2. Nối train và test theo chiều dọc, rồi làm sạch tiêu đề.
     frame = pd.concat([train, test], ignore_index=True)
@@ -101,17 +107,6 @@ def load_data():
         "mpnet": mpnet,
     }
     return data
-
-
-def settings_for_rules(rules, grid):
-    """Đổi mã như title_only:6 thành bộ C/epsilon/bonus đã lưu."""
-    settings = {}
-    for rule in rules.values():
-        name = rule["model"]
-        if name != "baseline":
-            index = int(name.split(":")[1])
-            settings[name] = grid[index]
-    return settings
 
 
 def save_submission(ids, priorities, path):

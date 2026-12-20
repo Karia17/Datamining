@@ -1,0 +1,40 @@
+\section{Variability and Uncertainty}
+\label{sec:variability}
+
+\paragraph{Across folds.} For the final procedure, $S$ ranges from 0.648 to 0.658
+with seed \texttt{20261111} and from 0.648 to 0.655 with seed \texttt{20261113}. The
+baseline varies more, with a lowest fold of about 0.630 in both runs. The coverage of
+the final procedure moves more than its score, from 0.724 to 0.808 with seed
+\texttt{20261111}.
+
+\paragraph{Across seeds.} Mean $S$ of the final procedure is 0.6538 and 0.6522, a
+difference of 0.0016, which is smaller than the gain over the baseline.
+
+\paragraph{Stability of the selected rule.} The selected configuration is not stable,
+as Table~\ref{tab:selected-rules} shows. The threshold is usually $-0.3$, but the
+SPECTER2 configuration changes from fold to fold and the weight alternates between
+0.25 and 0.5. Several settings therefore perform similarly, and the particular final
+choice should not be interpreted as optimal.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Rules selected in the ten outer folds and for the final fit.}
+\label{tab:selected-rules}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Seed \texttt{20261111} & Seed \texttt{20261113} \\
+\midrule
+Configuration index, folds 0--4 & 17, 1, 13, 16, 10 & 8, 0, 1, 1, 6 \\
+Weight $w$, folds 0--4 & .5, .25, .25, .5, .25 & .25, .25, .5, .5, .25 \\
+Threshold $\tau$, folds 0--4 & $-.3, -.3, -.2, -.3, -.3$ & $-.3, -.3, -.4, -.3, -.3$ \\
+Final rule (index, $w$, $\tau$) & 6, 0.5, $-0.3$ & 7, 0.25, $-0.3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What is not measured.} The standard deviations come from only five folds,
+which share much of their training data, so they are indications rather than
+confidence intervals. The variation of $S$ on evaluation sets of 298 papers, the size
+of the Public and Private sets, was not estimated and is probably larger than the
+fold-to-fold variation reported here.

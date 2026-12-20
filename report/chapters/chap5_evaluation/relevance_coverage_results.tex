@@ -1,0 +1,32 @@
+\section{Relevance and Coverage Results}
+\label{sec:results}
+
+Table~\ref{tab:qrs-results} reports relevance $Q$, coverage $R$ and score $S$
+separately. Each entry is the mean and standard deviation over the five outer folds.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Relevance, coverage and score on the outer folds (mean $\pm$ SD).}
+\label{tab:qrs-results}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Seed & Method & $Q$ & $R$ & $S$ \\
+\midrule
+\texttt{20261111} & Baseline & $0.558 \pm 0.014$ & $0.771 \pm 0.013$ & $0.647 \pm 0.011$ \\
+\texttt{20261111} & Final    & $0.568 \pm 0.015$ & $0.772 \pm 0.031$ & $0.654 \pm 0.004$ \\
+\texttt{20261113} & Baseline & $0.557 \pm 0.003$ & $0.771 \pm 0.025$ & $0.647 \pm 0.010$ \\
+\texttt{20261113} & Final    & $0.558 \pm 0.011$ & $0.786 \pm 0.026$ & $0.652 \pm 0.003$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The source of the improvement depends on the partition. With seed \texttt{20261111}
+it comes mainly from relevance: $Q$ rises by about 0.010 and $R$ by only 0.001. In contrast,
+with seed \texttt{20261113} it comes mainly from coverage: $R$ rises by about 0.015 and $Q$ by only 0.001. We therefore do not claim that SPECTER2 specifically improves
+ranking or specifically improves recall.
+
+In both runs $R$ is clearly higher than $Q$. Because $S$ is a harmonic mean, $Q$ is
+the term that limits the score. The value of $Q$ should be judged with the definition
+in mind: it averages the gains of the selected papers, so it cannot reach 1 unless
+every selected paper is rated 5.

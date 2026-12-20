@@ -1,0 +1,35 @@
+\section{Baseline Comparison}
+\label{sec:baseline}
+
+The local baseline is the three-branch ensemble of Section~\ref{sec:models}: TF-IDF
+with Ridge regression and SVR on MiniLM and MPNet
+embeddings, with threshold $-0.3$. The final procedure may add a SPECTER2 branch.
+Both are scored on identical outer folds with the same metric.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Mean $S$ over five outer folds: baseline and final procedure.}
+\label{tab:baseline-comparison}
+\begin{tabular}{@{}lrrrc@{}}
+\toprule
+Seed & Baseline & Final & Difference (mean $\pm$ SD) & Folds improved \\
+\midrule
+\texttt{20261111} & 0.6470 & 0.6538 & $+0.0068 \pm 0.0098$ & 4 of 5 \\
+\texttt{20261113} & 0.6468 & 0.6522 & $+0.0054 \pm 0.0078$ & 4 of 5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The inner cross-validation chose the SPECTER2 ensemble over the baseline in all ten
+outer folds. The gain is consistent in sign on average but small: for both seeds the
+standard deviation of the per-fold difference is larger than its mean, and one fold
+out of five gets worse. We read this as a modest improvement, not as a clearly
+established one.
+
+% Baseline source: ac36f76, docs/ke_hoach_bai_tap_lon.md, section 3.
+The team recorded a Public score of 0.67610 from a Kaggle submission screenshot.
+Our project notes list 0.60953 for the instructor's baseline on the Public leaderboard.
+Both scores cover the same 298 papers. The instructor's method differs from the local
+baseline in Table~\ref{tab:baseline-comparison}. We therefore use the paired results in that table to assess the
+gain from adding SPECTER2.

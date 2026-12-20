@@ -1,0 +1,35 @@
+\section{Leakage, Bias and Leaderboard Overfitting}
+\label{sec:leakage-bias}
+
+\paragraph{Controls against leakage.}
+\begin{itemize}
+    \item Test labels are not available to the pipeline and are never inferred.
+    \item TF-IDF vocabularies, regression models, kernel widths and score
+    standardisation are fitted on the training rows of each split only.
+    \item The pretrained encoders are frozen and encode each title independently, so
+    no representation is fitted on the evaluation rows.
+    \item Records with the same normalised title stay in the same fold, and the code
+    checks this for both outer and inner splits.
+\end{itemize}
+
+\paragraph{Remaining risks.} The decision to restrict SPECTER2 to titles was taken
+after inspecting out-of-fold results, and several rounds of experiments were judged on
+cross-validation scores. Nested cross-validation protects the choice of weight and
+threshold within one run, but not these design decisions. The reported scores are
+therefore development estimates and are likely to be somewhat optimistic. Using a
+second seed changes the partition but not the papers, so it is not independent
+confirmation. Near-duplicate titles may also still cross folds.
+
+\paragraph{Sampling bias.} All labels come from one reader and five venues. The test
+set contains no ICLP papers, while ICLP makes up 18.3\% of the training set, and CAV
+and LICS have larger shares in the test set.
+Cross-validation reproduces the training mix rather than the test mix, and therefore
+may not reflect test performance.
+
+\paragraph{Leaderboard overfitting.} Several versions were submitted to the Public
+leaderboard during development, with recorded scores including 0.65785, 0.66969 and
+0.67610. No Public score was used to fit a model or to infer labels, but the project
+was stopped when the Public score reached its target, so the leaderboard did
+influence which version became final. The local target of 0.666 was not reached. With
+only 298 Public papers, a gain such as $0.66969 \rightarrow 0.67610$ may well be
+noise, and 0.67610 should not be taken as an estimate of the Private score.

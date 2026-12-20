@@ -13,9 +13,17 @@ class SubmissionVerificationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             actual = Path(folder) / "actual.csv"
             expected = Path(folder) / "expected.csv"
-            pd.DataFrame({"id": ids or ["001", "2", "10"], "priority": values}).to_csv(actual, index=False)
-            pd.DataFrame({"id": ["001", "2", "10"],
-                          "priority": reference if reference is not None else [0, 5, 6]}).to_csv(expected, index=False)
+            actual_frame = pd.DataFrame(
+                {"id": ids or ["001", "2", "10"], "priority": values}
+            )
+            actual_frame.to_csv(actual, index=False)
+            expected_frame = pd.DataFrame(
+                {
+                    "id": ["001", "2", "10"],
+                    "priority": reference if reference is not None else [0, 5, 6],
+                }
+            )
+            expected_frame.to_csv(expected, index=False)
             return compare_submissions(actual, expected)
 
     def test_tiny_error_is_accepted(self):

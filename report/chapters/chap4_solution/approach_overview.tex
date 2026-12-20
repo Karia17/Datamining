@@ -1,0 +1,13 @@
+
+\section{Approach Overview}
+\label{sec:approach-overview}
+
+The system uses a regression-based approach to estimate the relevance score of each test paper. The predicted scores are subsequently standardized and combined using an ensemble strategy. A selection threshold determines which papers are retained, while a sigmoid transformation converts the selected scores into positive priorities for final ranking.
+
+The overall pipeline consists of several stages. First, the system preprocesses paper titles and loads the corresponding precomputed title embeddings. Next, multiple regression models estimate relevance scores based on the labeled training papers. Their predictions are standardized using statistics calculated from the training data and then combined to produce an ensemble score.
+
+The combined score is compared against a predefined threshold to determine whether a paper should be selected. Selected papers receive positive priorities through a sigmoid transformation and are ranked in descending order of priority. Papers below the selection threshold receive a priority of zero.
+
+The pipeline takes the labeled training file and the unlabeled test file as input. Each model is fitted using training labels only and generates predictions for the test papers. The final output is a two-column submission file containing the paper identifier (\texttt{id}) and its predicted reading priority (\texttt{priority}).
+
+The final selected configuration combines a title-only SPECTER2 component with the baseline ensemble. The model configuration and selection threshold were chosen through development experiments using grouped cross-validation. Therefore, the reported cross-validation results represent development performance rather than an independent holdout estimate.

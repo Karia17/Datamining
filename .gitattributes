@@ -1,15 +1,13 @@
-# Preserve the line endings used by the frozen source and evidence hashes.
-* text=auto eol=lf
-/config/final_model.json text eol=crlf
-/evaluate_specter2.py text eol=crlf
-/evaluate_title_focus.py text eol=crlf
-/runs/specter2_title_focus*/** text eol=crlf
-/runs/specter2_title_focus*/**/submission_*.csv text eol=lf
-/runs/kaggle_public_0_67610/*.json text eol=crlf
-/runs/kaggle_public_0_67610/feedback.json text eol=lf
-/runs/kaggle_public_0_67610/fold_scores.csv text eol=crlf
-/runs/report_assets_0_67610/*.csv text eol=crlf
-/runs/report_assets_0_67610/*.json text eol=crlf
-/runs/*_preparation/model_lock.json text eol=crlf
-/cache/*.npy binary
-/cache/*.zip binary
+# Store the original bytes, including the mixed LF/CRLF conventions across files.
+# The checksums apply to both Git checkouts and downloaded source archives.
+*.csv -text whitespace=cr-at-eol
+*.json -text whitespace=cr-at-eol
+/evaluate_dual_adapter.py -text
+/evaluate_kernel_loss.py -text
+/evaluate_specter2.py -text whitespace=cr-at-eol
+/evaluate_title_focus.py -text whitespace=cr-at-eol
+/optimize_ensemble.py -text
+/runs/report_assets_0_67610/generator_snapshot.py -text
+*.pdf binary
+*.npy binary
+*.zip binary

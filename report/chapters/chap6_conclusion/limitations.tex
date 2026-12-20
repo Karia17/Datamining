@@ -1,0 +1,19 @@
+\section{Limitations}
+\label{sec:limitations}
+
+\begin{itemize}
+    \item \textbf{One reader.} All ratings express the preferences of a single person,
+    so the model and the findings need not apply to other readers or research areas.
+    \item \textbf{Titles only.} Short titles give little context, especially when they
+    consist mainly of a tool name.
+    \item \textbf{Small sample.} With 2{,}494 labelled papers and 298 papers in each
+    part of the test set, differences of a few thousandths in $S$ cannot be separated
+    from noise with confidence.
+    \item \textbf{Distribution shift.} The venue and year mix of the test set differs
+    from that of the training set, and cross-validation does not reproduce this shift.
+    \item \textbf{Optimistic estimates.} Design decisions were made after looking at
+    validation results, and the Public score influenced which version became final.
+    No untouched holdout set remains.
+    \item \textbf{Unstable settings.} The selected SPECTER2 configuration changes
+    between folds, so the final choice is one of several that perform similarly.
+\end{itemize}

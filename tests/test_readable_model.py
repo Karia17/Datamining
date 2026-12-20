@@ -8,11 +8,12 @@ import pandas as pd
 from threadpoolctl import threadpool_limits
 
 import evaluate_title_focus as original
-from model.data import load_specter_cache, settings_for_rules
+from model.data import load_specter_cache
 from model.evaluation import calculate_metrics
-from scripts.history.rule_selection import select_rule
 from model.pipeline import make_priorities, predict_components
-import test_specter_pipeline as fixtures
+from model.workflows import settings_for_rules
+from scripts.history.rule_selection import select_rule
+from tests.helpers import build_cache_fixture
 
 
 class ReadableModelTests(unittest.TestCase):
@@ -57,7 +58,9 @@ class ReadableModelTests(unittest.TestCase):
         predictions = {"baseline": np.linspace(-1, 1, 5), "title_only:6": np.linspace(2, -2, 5)}
         for weight in [0, 0.5, 1]:
             rule = {"model": "title_only:6", "weight": weight, "threshold": -0.3}
-            np.testing.assert_array_equal(make_priorities(predictions, rule), original.priority(predictions, rule))
+            np.testing.assert_array_equal(
+                make_priorities(predictions, rule), original.priority(predictions, rule)
+            )
 
     def test_inner_selection_matches_original(self):
         random = np.random.default_rng(4)
@@ -82,7 +85,7 @@ class ReadableModelTests(unittest.TestCase):
         for options in [{}, {"corrupt": True}, {"complete": False}]:
             with self.subTest(options=options), tempfile.TemporaryDirectory() as folder:
                 path = Path(folder) / "cache.zip"
-                vectors = fixtures.CacheTests().fixture(path, **options)
+                vectors = build_cache_fixture(path, **options)
                 actual = load_specter_cache(path, train, test)
                 expected = vectors[::-1].astype(np.float64)
                 expected /= np.linalg.norm(expected, axis=1, keepdims=True)

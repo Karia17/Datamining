@@ -11,6 +11,8 @@ from sklearn.linear_model import Ridge
 from sklearn.metrics.pairwise import rbf_kernel
 from sklearn.svm import SVR
 
+from model.evaluation import labels_to_gain
+
 def standardize_predictions(train_predictions, new_predictions):
     """Đưa điểm các nhánh về cùng thang đo bằng mean/std của dự đoán train."""
     mean = train_predictions.mean()
@@ -143,9 +145,8 @@ def predict_components(data, train_indices, new_indices, settings_by_name):
     # 1. Lấy đúng hàng cần học và cần dự đoán; chỉ đọc nhãn train.
     train_titles = data["titles"].iloc[train_indices]
     titles_to_predict = data["titles"].iloc[new_indices]
-    train_gain = (data["labels"][train_indices] - 1) / 4
+    train_gain = labels_to_gain(data["labels"][train_indices])
 
-    # Gain đổi nhãn 1–5 thành 0, 0.25, 0.5, 0.75, 1.
     # 2. Tính điểm ba nhánh baseline (mỗi nhánh đã chuẩn hóa điểm).
     lexical_scores = predict_with_tfidf(train_titles, titles_to_predict, train_gain)
     minilm_scores = predict_with_embedding(

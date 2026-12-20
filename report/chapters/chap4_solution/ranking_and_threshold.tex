@@ -1,0 +1,81 @@
+
+\section{Ranking and Selection Threshold}
+\label{sec:ranking-and-threshold}
+
+After obtaining the final combined score \(s_i\) for each paper, the system applies a selection threshold of \(-0.3\).
+
+A paper is selected if its combined score is greater than or equal to this threshold. Otherwise, its priority is set to zero.
+
+For selected papers, the priority is calculated using a sigmoid transformation:
+
+\[
+\operatorname{priority}_i =
+\begin{cases}
+0, & s_i < -0.3, \\[6pt]
+\dfrac{10}{1+\exp(-s_i)},
+& s_i \geq -0.3.
+\end{cases}
+\]
+
+The sigmoid function is strictly increasing. Therefore, it preserves the ordering of selected papers according to their combined scores.
+
+All selected papers are ranked in descending order of their predicted priorities. When two papers have identical priorities, their paper IDs are used as a secondary sorting criterion in ascending order.
+
+\subsection{Validation Metric}
+
+The validation metric evaluates the quality of the selected papers and their ranking.
+
+First, the relevance gain of each paper is defined as:
+
+\[
+g_i =
+\frac{\text{Label}_i-1}{4}.
+\]
+
+Therefore, the gain ranges from 0 to 1, where higher values indicate greater relevance.
+
+Let \(A\) denote the set of selected papers, ordered by their predicted priority, with rank \(r=1,\ldots,|A|\).
+
+The discount weight at rank \(r\) is defined as:
+
+\[
+w_r =
+\frac{1}{\log_2(r+1)}.
+\]
+
+The weighted relevance score \(Q\) is calculated as:
+
+\[
+Q =
+\frac{
+    \displaystyle\sum_{r=1}^{|A|} w_r g_r
+}{
+    \displaystyle\sum_{r=1}^{|A|} w_r
+}.
+\]
+
+Here, \(g_r\) represents the relevance gain of the paper occupying rank \(r\).
+
+Recall \(R\) measures the proportion of worthwhile papers that have been selected:
+
+\[
+R =
+\frac{
+    \#\{i\in A : g_i>0\}
+}{
+    \#\{i : g_i>0\}
+}.
+\]
+
+A paper is considered worthwhile when its original label is between 2 and 5.
+
+Finally, the overall validation metric \(S\) is defined as the harmonic mean of \(Q\) and \(R\):
+
+\[
+S =
+\frac{2QR}{Q+R}.
+\]
+
+When \(Q+R=0\), the metric is defined as \(S=0\).
+
+During cross-validation, the reported \(Q\), \(R\), and \(S\) values are calculated as the means of their corresponding per-fold results.
