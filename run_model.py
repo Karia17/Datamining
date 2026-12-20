@@ -4,27 +4,20 @@ import json
 import sys
 import unittest
 
-from model.workflows import predict, replay
-from scripts.validation import project_support as support
+from model.workflows import PRIMARY_SEED, SECONDARY_SEED, predict, replay
+from scripts.validation import common
+from scripts.validation.report_assets import report_assets
+from scripts.validation.verify import verify
 
 
 def run_tests():
-    """Chạy mỗi test một lần, kể cả khi class bị import qua module khác."""
+    """Chạy toàn bộ bộ kiểm thử trong thư mục tests/ trên một luồng."""
     from threadpoolctl import threadpool_limits
 
-    test_folder = str(support.ROOT / "tests")
-    discovered_tests = unittest.defaultTestLoader.discover(test_folder, pattern="test_*.py")
-    unique_tests = {}
-
-    def collect_tests(item):
-        if isinstance(item, unittest.TestSuite):
-            for child in item:
-                collect_tests(child)
-        else:
-            unique_tests.setdefault(item.id(), item)
-
-    collect_tests(discovered_tests)
-    suite = unittest.TestSuite(unique_tests.values())
+    suite = unittest.defaultTestLoader.discover(
+        str(common.ROOT / "tests"),
+        pattern="test_*.py",
+    )
     with threadpool_limits(limits=1):
         result = unittest.TextTestRunner(verbosity=2).run(suite)
     if not result.wasSuccessful():
@@ -42,10 +35,18 @@ def read_arguments():
         command = commands.add_parser(name)
         command.add_argument("--out", required=True, help="Thư mục MỚI trong runs/.")
         if name == "predict":
-            command.add_argument("--allow-numerical-match", action="store_true",
-                                 help="Chấp nhận sai số <=1e-10 nếu giữ nguyên chọn/bỏ và thứ tự đọc.")
+            command.add_argument(
+                "--allow-numerical-match",
+                action="store_true",
+                help="Chấp nhận sai số <=1e-10 nếu giữ nguyên chọn/bỏ và thứ tự đọc.",
+            )
         if name == "replay":
-            command.add_argument("--seed", type=int, choices=[20261111, 20261113], default=20261111)
+            command.add_argument(
+                "--seed",
+                type=int,
+                choices=[PRIMARY_SEED, SECONDARY_SEED],
+                default=PRIMARY_SEED,
+            )
     return parser.parse_args()
 
 
@@ -54,7 +55,7 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     sys.stderr.reconfigure(encoding="utf-8")
     # Mọi đường dẫn dữ liệu được hiểu tính từ gốc project.
-    support.setup()
+    common.setup()
     args = read_arguments()
 
     if args.command == "predict":
@@ -62,13 +63,13 @@ def main():
     elif args.command == "replay":
         result = replay(args.out, args.seed)
     elif args.command == "verify":
-        result = support.verify()
+        result = verify()
     elif args.command == "report-assets":
-        result = support.report_assets(args.out)
+        result = report_assets(args.out)
     elif args.command == "test":
         result = run_tests()
     else:
-        from prepare_embeddings import run
+        from scripts.preparation.prepare_embeddings import run
         run("train.csv", "test_clean.csv", "cache")
         result = {"cache": "cache", "next": "run_model.py verify"}
 

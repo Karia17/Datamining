@@ -1,42 +1,57 @@
-"""Frozen encoder embeddings, identical to previous experiment. Cache keyed by data/revisions."""
-import argparse, hashlib
+"""Tạo cache embedding MiniLM và MPNet cho tiêu đề; khóa theo dữ liệu và phiên bản."""
+import argparse
+import hashlib
 from pathlib import Path
 
-import pandas as pd, numpy as np
-import compare_mpnet as c
-import optimize_ensemble as b
+import numpy as np
+import pandas as pd
+
+import optimize_ensemble as original
+from scripts.preparation import mpnet_encoder
 
 
 def run(train_path, test_path, cache):
     cache = Path(cache)
     cache.mkdir(parents=True, exist_ok=True)
-    tr = pd.read_csv(train_path, dtype=str, keep_default_na=False)
-    te = pd.read_csv(test_path, dtype=str, keep_default_na=False)
-    b.check_inputs(tr, te)
-    for df in [tr, te]:
-        df.title = df.title.map(b.clean_title)
-    frame = pd.concat([tr, te], ignore_index=True)
-    key = hashlib.sha256(('\n'.join(frame.title) + c.REV + b.MODEL_REVISION).encode()).hexdigest()[:16]
-    assert key == '74ac9e973bcd0e15', (
-        'This package is pinned to the validated competition input; unexpected data.'
-    )
+    train = pd.read_csv(train_path, dtype=str, keep_default_na=False)
+    test = pd.read_csv(test_path, dtype=str, keep_default_na=False)
+    original.check_inputs(train, test)
+    for frame in [train, test]:
+        frame.title = frame.title.map(original.clean_title)
+    combined = pd.concat([train, test], ignore_index=True)
+    signature = "\n".join(combined.title) + mpnet_encoder.REV + original.MODEL_REVISION
+    key = hashlib.sha256(signature.encode()).hexdigest()[:16]
+    if key != "74ac9e973bcd0e15":
+        raise ValueError(
+            "This package is pinned to the validated competition input; unexpected data."
+        )
 
-    for name in ['minilm', 'mpnet']:
-        p = cache / f'{name}_{key}.npy'
-        if p.exists():
+    for name in ["minilm", "mpnet"]:
+        output_path = cache / f"{name}_{key}.npy"
+        if output_path.exists():
             continue
-        if name == 'minilm':
-            tok, sess = b.load_minilm(cache / 'minilm')
-            e = np.vstack([b._encode_titles(df.title.tolist(), tok, sess) for df in [tr, te]])
+        if name == "minilm":
+            tokenizer, session = original.load_minilm(cache / "minilm")
+            embeddings = np.vstack(
+                [
+                    original._encode_titles(frame.title.tolist(), tokenizer, session)
+                    for frame in [train, test]
+                ]
+            )
         else:
-            e = np.vstack([c.encode_mpnet(df.title.tolist(), cache) for df in [tr, te]])
-        np.save(p, e)
+            embeddings = np.vstack(
+                [
+                    mpnet_encoder.encode_mpnet(frame.title.tolist(), cache)
+                    for frame in [train, test]
+                ]
+            )
+        np.save(output_path, embeddings)
 
 
-if __name__ == '__main__':
-    p = argparse.ArgumentParser()
-    p.add_argument('--train', default='train.csv')
-    p.add_argument('--test', default='test_clean.csv')
-    p.add_argument('--cache', default='cache')
-    a = p.parse_args()
-    run(a.train, a.test, a.cache)
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--train", default="train.csv")
+    parser.add_argument("--test", default="test_clean.csv")
+    parser.add_argument("--cache", default="cache")
+    args = parser.parse_args()
+    run(args.train, args.test, args.cache)

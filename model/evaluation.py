@@ -2,6 +2,11 @@
 import numpy as np
 
 
+def labels_to_gain(labels):
+    """Đổi nhãn đánh giá 1–5 sang điểm gain 0, 0.25, 0.5, 0.75, 1."""
+    return (np.asarray(labels, dtype=float) - 1) / 4
+
+
 def calculate_metrics(gain, priorities, ids):
     gain = np.asarray(gain)
     priorities = np.asarray(priorities)

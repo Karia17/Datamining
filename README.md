@@ -12,15 +12,14 @@ Which papers would one researcher want to read, and in what order? We use the re
 
 | Location | Purpose |
 |---|---|
-| [run_model.py](run_model.py) | Entry point for verification, tests, prediction, validation replay and table export |
+| [run_model.py](run_model.py) | Entry point for verification, prediction, validation replay and table export |
 | [model/](model/) | [Input loading](model/data.py), [regression and ranking](model/pipeline.py), [scoring](model/evaluation.py) and [workflows](model/workflows.py) |
 | [config/final_model.json](config/final_model.json) | Selected rule, source runs and expected file fingerprints |
-| [scripts/](scripts/) | Encoder preparation, historical rule selection and validation checks |
-| [tests/](tests/) | Checks for model equivalence, data separation, cache alignment and CSV comparisons |
+| [scripts/](scripts/) | [Encoder preparation](scripts/preparation/), [historical rule selection](scripts/history/) and [validation checks](scripts/validation/) |
 | [results/](results/) and [runs/](runs/) | Original split definitions, saved predictions, evaluation tables and verification records |
 | [submissions/](submissions/) and [report/](report/) | Selected local CSV and assignment report |
 
-The five original Python modules at the repository root (`optimize_ensemble.py` and four `evaluate_*.py` files) serve as references for verification and testing. Keep their names and contents unchanged. Use `run_model.py` for the commands below.
+The five original Python modules at the repository root (`optimize_ensemble.py` and four `evaluate_*.py` files) serve as references for verification. Keep their names and contents unchanged. Use `run_model.py` for the commands below.
 
 ## 3. Dataset and external resources
 
@@ -77,7 +76,6 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip check
 .\.venv\Scripts\python.exe run_model.py verify
-.\.venv\Scripts\python.exe run_model.py test
 ```
 
 `verify` prints its results to the terminal without fitting the model. Check the following before prediction.
@@ -85,7 +83,6 @@ py -3.12 -m venv .venv
 | Command | Expected result |
 |---|---|
 | `verify` | `checks_passed = 18`, `environment.match = true`, 596 rows and all three `saved_replay_matches` values set to `true` |
-| `test` | `OK` and `tests_passed = 17` |
 
 For `Missing required artifact`, check the path printed in the error. A common cause is an extra folder such as `cache/cache/`. For `SHA-256 mismatch`, restore the original version of the named file and run `verify` again. Keep [.gitattributes](.gitattributes) with the repository to preserve line endings in files checked byte for byte.
 
@@ -171,7 +168,7 @@ The links below identify the pretrained models used to prepare the cached vector
 | Encoder | Pinned source | Preparation record |
 |---|---|---|
 | MiniLM | [sentence-transformers/all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41) | [MiniLM loader](optimize_ensemble.py) |
-| MPNet | [sentence-transformers/all-mpnet-base-v2](https://huggingface.co/sentence-transformers/all-mpnet-base-v2/tree/e8c3b32edf5434bc2275fc9bab85f82640a19130) | [MPNet loader](scripts/preparation/compare_mpnet.py) |
+| MPNet | [sentence-transformers/all-mpnet-base-v2](https://huggingface.co/sentence-transformers/all-mpnet-base-v2/tree/e8c3b32edf5434bc2275fc9bab85f82640a19130) | [MPNet loader](scripts/preparation/mpnet_encoder.py) |
 | SPECTER2 | [Base](https://huggingface.co/allenai/specter2_base/tree/3447645e1def9117997203454fa4495937bfbd83), [proximity](https://huggingface.co/allenai/specter2/tree/2081559630a80fc5851d8f798a05ba81e9468089) and [regression](https://huggingface.co/allenai/specter2_regression/tree/a9d105def7a081c8f7c5a88ab4145646901c6003) | [Proximity versions](runs/specter2_preparation/model_lock.json) and [regression versions](runs/specter2_regression_preparation/model_lock.json) |
 
 The [baseline preparation script](scripts/preparation/prepare_embeddings.py) and [SPECTER2 encoder](scripts/preparation/encode_specter2.py) document how the vectors were produced. The encoder uses a separate preparation environment. The reproduction instructions above start from the saved vectors.

@@ -7,6 +7,7 @@ __pycache__/
 *.log
 /cache/
 AGENTS.md
+tests/
 
 # Only the eight evidence directories belong in the submitted repository.
 /runs/*
