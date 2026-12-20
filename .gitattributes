@@ -1,10 +1,11 @@
-# Preserve original file bytes for the frozen model and its evidence.
-*.csv -text
-*.json -text
+# Store the original bytes, including the mixed LF/CRLF conventions across files.
+# The checksums apply to both Git checkouts and downloaded source archives.
+*.csv -text whitespace=cr-at-eol
+*.json -text whitespace=cr-at-eol
 /evaluate_dual_adapter.py -text
 /evaluate_kernel_loss.py -text
-/evaluate_specter2.py -text
-/evaluate_title_focus.py -text
+/evaluate_specter2.py -text whitespace=cr-at-eol
+/evaluate_title_focus.py -text whitespace=cr-at-eol
 /optimize_ensemble.py -text
 /runs/report_assets_0_67610/generator_snapshot.py -text
 *.pdf binary

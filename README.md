@@ -12,7 +12,8 @@ Which papers would one researcher want to read, and in what order? We use the re
 
 | Location | Purpose |
 |---|---|
-| [run_model.py](run_model.py) | Entry point for verification, prediction, validation replay and table export |
+| [run_model.py](run_model.py) | Entry point for verification, tests, prediction, validation replay and table export |
+| [tests/](tests/) | Checks for model equivalence, separation of training and validation labels, cache alignment and submission comparisons |
 | [model/](model/) | [Input loading](model/data.py), [regression and ranking](model/pipeline.py), [scoring](model/evaluation.py) and [workflows](model/workflows.py) |
 | [config/final_model.json](config/final_model.json) | Selected rule, source runs and expected file fingerprints |
 | [scripts/](scripts/) | [Encoder preparation](scripts/preparation/), [historical rule selection](scripts/history/) and [validation checks](scripts/validation/) |
@@ -76,6 +77,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip check
 .\.venv\Scripts\python.exe run_model.py verify
+.\.venv\Scripts\python.exe run_model.py test
 ```
 
 `verify` prints its results to the terminal without fitting the model. Check the following before prediction.
@@ -83,6 +85,7 @@ py -3.12 -m venv .venv
 | Command | Expected result |
 |---|---|
 | `verify` | `checks_passed = 18`, `environment.match = true`, 596 rows and all three `saved_replay_matches` values set to `true` |
+| `test` | `OK` and `tests_passed = 17` |
 
 For `Missing required artifact`, check the path printed in the error. A common cause is an extra folder such as `cache/cache/`. For `SHA-256 mismatch`, restore the original version of the named file and run `verify` again. Keep [.gitattributes](.gitattributes) with the repository to preserve line endings in files checked byte for byte.
 
@@ -145,7 +148,7 @@ These [saved development results](runs/report_assets_0_67610/local_comparison.cs
 | 20261113 | Baseline | 0.557471 | 0.770548 | 0.646799 | 0.009782 |
 | 20261113 | Selected procedure | 0.558043 | 0.785626 | **0.652226** | 0.002619 |
 
-Mean S improved on both partitions. On [primary fold 2](runs/report_assets_0_67610/fold_scores.csv), Q increased but R fell from 0.784 to 0.724, reducing S by 0.00684.
+Mean S improved on both partitions. On [primary fold 2](runs/report_assets_0_67610/fold_scores.csv), Q increased but R fell from 0.774 to 0.724, reducing S by 0.00684.
 
 Each [out-of-fold prediction](runs/specter2_title_focus_round19/oof.csv) comes from a model trained without that record. On the primary partition the procedure [selected 253 papers rated 1 and missed 363 rated 2–5](runs/report_assets_0_67610/selection_by_label.csv). For example, it selected paper 344 despite a rating of 1 and excluded paper 1073 despite a rating of 5. See [representative errors](runs/report_assets_0_67610/oof_error_examples.csv) and [venue diagnostics](runs/report_assets_0_67610/oof_venue_metrics.csv).
 
